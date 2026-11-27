@@ -1,0 +1,1137 @@
+{
+  "id": "daily-2026-11-27",
+  "type": "daily",
+  "date": "2026-11-27",
+  "title": "Rapport quotidien - vendredi 27 novembre 2026",
+  "summary": "Sur les dernières 24 heures, la veille recense 26 vulnérabilités critiques, 43 incidents ou compromissions et 17 signaux de fond. Acteurs et produits les plus exposés : GitHub, Google et Juniper.",
+  "generatedAt": "2026-11-27T05:01:22.372Z",
+  "sections": [
+    {
+      "id": "vulns",
+      "items": [
+        {
+          "title": "CVE-2026-115867 — The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerab…",
+          "cve": "CVE-2026-115867",
+          "severity": "critical",
+          "score": 74,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-115867 (score CVSS 9.8).\n\nThe Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.5.5 via the copy_files function. This is due to missing file extension validation in the copy_files function, which accepts attacker-controlled stream wrapper URIs as the file source and derives the destination filename without restricting executable extensions.",
+          "detail": "Vulnérabilité critique CVE-2026-115867 (score CVSS 9.8).\n\nThe Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.5.5 via the copy_files function. This is due to missing file extension validation in the copy_files function, which accepts attacker-controlled stream wrapper URIs as the file source and derives the destination filename without restricting executable extensions. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. The plugin places an .htaccess file in its uploads directory to block PHP execution, but this mitigation is ineffective on Nginx, LiteSpeed in certain configurations, and Apache servers with AllowOverride None, and the file is not restored if deleted.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-434",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115867",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-115867/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115867",
+          "pubDate": "2026-11-27T02:16:43.770Z"
+        },
+        {
+          "title": "CVE-2026-106125 — The Sneeit Framework plugin for WordPress is vulnerable to Remote Code Execution in versio…",
+          "cve": "CVE-2026-106125",
+          "severity": "critical",
+          "score": 74,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-106125 (score CVSS 9.8).\n\nThe Sneeit Framework plugin for WordPress is vulnerable to Remote Code Execution in versions up to, and including, 8.7 via the 'callback' parameter of the sneeit_compact_menu_mega_content AJAX action. The handler sneeit_compact_menu_mega_content_callback() is registered on the wp_ajax_nopriv_ hook and passes the attacker-supplied 'callback' value directly into call_user_func() after only a function_exists() check, with the single argument also attacker-con…",
+          "detail": "Vulnérabilité critique CVE-2026-106125 (score CVSS 9.8).\n\nThe Sneeit Framework plugin for WordPress is vulnerable to Remote Code Execution in versions up to, and including, 8.7 via the 'callback' parameter of the sneeit_compact_menu_mega_content AJAX action. The handler sneeit_compact_menu_mega_content_callback() is registered on the wp_ajax_nopriv_ hook and passes the attacker-supplied 'callback' value directly into call_user_func() after only a function_exists() check, with the single argument also attacker-controlled via a JSON-decoded 'args' parameter. There is no authentication, no capability check, no nonce, and no allow-list of callable functions. This makes it possible for unauthenticated attackers to execute arbitrary existing PHP/WordPress functions with controlled arguments.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-94",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106125",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-106125/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106125",
+          "pubDate": "2026-11-27T02:16:43.460Z"
+        },
+        {
+          "title": "CVE-2026-104998 — The Product Input Fields for WooCommerce plugin for WordPress is vulnerable to Arbitrary F…",
+          "cve": "CVE-2026-104998",
+          "severity": "critical",
+          "score": 74,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-104998 (score CVSS 9.8).\n\nThe Product Input Fields for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.1.0 via the process_file_input_field function. This is due to missing file type validation in the process_file_input_field function, which accepts the client-supplied multipart Content-Type header as the sole type gate and writes the uploaded file to the unprotected pif_temp directory using the verbatim client-supplie…",
+          "detail": "Vulnérabilité critique CVE-2026-104998 (score CVSS 9.8).\n\nThe Product Input Fields for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.1.0 via the process_file_input_field function. This is due to missing file type validation in the process_file_input_field function, which accepts the client-supplied multipart Content-Type header as the sole type gate and writes the uploaded file to the unprotected pif_temp directory using the verbatim client-supplied filename. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. Exploitation requires that an administrator has configured at least one product with a File-type Product Input Field with the \"Show thumbnail\" option enabled, which is a standard use of the feature; additionally, the pif_temp/ upload directory is created without .htaccess or index.php restrictions, leaving written files directly web-accessible and executable on default Apache/mod_php configurations.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-434",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104998",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-104998/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104998",
+          "pubDate": "2026-11-26T15:17:22.833Z"
+        },
+        {
+          "title": "CVE-2026-136240 — The PDF Invoice for WooCommerce + Drag and Drop Template Builder plugin for WordPress is v…",
+          "cve": "CVE-2026-136240",
+          "severity": "critical",
+          "score": 72,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-136240 (score CVSS 9.1).\n\nThe PDF Invoice for WooCommerce + Drag and Drop Template Builder plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 7.2.0 via deserialization of untrusted input . This makes it possible for unauthenticated attackers to inject a PHP Object.",
+          "detail": "Vulnérabilité critique CVE-2026-136240 (score CVSS 9.1).\n\nThe PDF Invoice for WooCommerce + Drag and Drop Template Builder plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 7.2.0 via deserialization of untrusted input . This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. The incomplete remediation in version 7.2.0 applied escape_pdf_note() only to the customer_note path; the billing address path at woocommerce/shortcodes.php:975–978 remains unpatched, and exploitation requires guest checkout to be enabled along with a payment method that transitions orders to on-hold status (such as the stock WooCommerce Direct Bank Transfer option).\n\nScore CVSS : 9.1\n\nType de faiblesse (CWE) : CWE-502",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136240",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-136240/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136240",
+          "pubDate": "2026-11-26T15:17:26.867Z"
+        },
+        {
+          "title": "CVE-2026-134173 — The WordPress File Upload plugin for WordPress is vulnerable to Arbitrary File Deletion in…",
+          "cve": "CVE-2026-134173",
+          "severity": "critical",
+          "score": 72,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-134173 (score CVSS 9.1).\n\nThe WordPress File Upload plugin for WordPress is vulnerable to Arbitrary File Deletion in versions up to, and including, 5.3.1 via the 'wfu_ajax_action_handshake' and 'wfu_ajax_action_send_email_notification' AJAX Actions. This is due to the unauthenticated handshake accepting a 'sid' parameter sanitized only with sanitize_text_field(), which does not strip '[', ']', '{', or '}', allowing the sid to be crafted as an item name containing embedded delimiter…",
+          "detail": "Vulnérabilité critique CVE-2026-134173 (score CVSS 9.1).\n\nThe WordPress File Upload plugin for WordPress is vulnerable to Arbitrary File Deletion in versions up to, and including, 5.3.1 via the 'wfu_ajax_action_handshake' and 'wfu_ajax_action_send_email_notification' AJAX Actions. This is due to the unauthenticated handshake accepting a 'sid' parameter sanitized only with sanitize_text_field(), which does not strip '[', ']', '{', or '}', allowing the sid to be crafted as an item name containing embedded delimiter pairs that plant forged records for arbitrary other item names — including the per-session file path list and the consent flag — in the plugin's shared concatenated user-state option store, combined with the notification handler being gated only by a nonce freely minted by the same nopriv handshake. This makes it possible for unauthenticated attackers to delete arbitrary files on the affected site's server which may make remote code execution possible.\n\nScore CVSS : 9.1\n\nType de faiblesse (CWE) : CWE-22",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134173",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-134173/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134173",
+          "pubDate": "2026-11-26T15:17:25.647Z"
+        },
+        {
+          "title": "CVE-2026-133951 — The Simple Membership plugin for WordPress is vulnerable to Privilege Escalation in versio…",
+          "cve": "CVE-2026-133951",
+          "severity": "critical",
+          "score": 72,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-133951 (score CVSS 9.1).\n\nThe Simple Membership plugin for WordPress is vulnerable to Privilege Escalation in versions up to, and including, 4.8.9 This is due to the site-wide signing secret `swpm_private_key_one` being generated at install time with PHP's non-cryptographic `uniqid('', true)` function in `SwpmInstallation::installer()`, whose timestamp-derived keyspace (~10^15 candidates / ~50 bits) can be constrained via the public WordPress REST API date of the plugin's auto-crea…",
+          "detail": "Vulnérabilité critique CVE-2026-133951 (score CVSS 9.1).\n\nThe Simple Membership plugin for WordPress is vulnerable to Privilege Escalation in versions up to, and including, 4.8.9 This is due to the site-wide signing secret `swpm_private_key_one` being generated at install time with PHP's non-cryptographic `uniqid('', true)` function in `SwpmInstallation::installer()`, whose timestamp-derived keyspace (~10^15 candidates / ~50 bits) can be constrained via the public WordPress REST API date of the plugin's auto-created registration page, combined with a single-MD5 oracle (`md5(key|level)`) that the public registration form prints as `swpm_level_hash` and a non-constant-time `!=` comparison in `SwpmFrontRegistration::register_front_end()` as the sole authorization gate on which membership level a visitor may register into; `SwpmUtils::get_free_level()` then honors an attacker-posted `level_identifier=md5(level)` regardless of the configured free-membership setting, and `prepare_and_create_wp_user_front_end()` creates the WordPress account with whatever role the level is configured to grant (only the `administrator` role is refused). This makes it possible for unauthenticated attackers, after an offline brute-force recovery of the install-time secret against the public MD5 oracle, to forge a valid `swpm_level_hash` for any configured membership level and self-register into that level, elevating their newly created WordPress account to the level's assigned role — e. Successful exploitation causes the attacker's own account to receive the complete editor role.\n\nScore CVSS : 9.1\n\nType de faiblesse (CWE) : CWE-269",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133951",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-133951/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133951",
+          "pubDate": "2026-11-26T15:17:25.487Z"
+        },
+        {
+          "title": "Remus malware steals Gmail messages via fake Google Sheets extension",
+          "cve": null,
+          "severity": "critical",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique affectant Google.\n\nThe Remus infostealer is stealing Gmail messages through a stealthy malicious Chrome extension, a capability the malware operators marketed as a zero-day exploit in Google's email service.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November u…",
+          "detail": "Vulnérabilité critique affectant Google.\n\nThe Remus infostealer is stealing Gmail messages through a stealthy malicious Chrome extension, a capability the malware operators marketed as a zero-day exploit in Google's email service.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November updates\n\nOpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug\n\nFake paid expert interviews impersonate brands to steal Google logins",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/25/Gmail.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/",
+          "pubDate": "2026-11-26T15:23:28.000Z"
+        },
+        {
+          "title": "CISA Warns of 10 Actively Exploited Vulnerabilities in Juniper, Mitel, Danfoss, and Vates Products",
+          "cve": null,
+          "severity": "critical",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique affectant Juniper.\n\nThe U.S. Cybersecurity and Infrastructure Security Agency (CISA) added 10 vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog on November 25, 2026, citing evidence of in-the-wild exploitation. The CISA alert covers five flaws in Mitel MiCollab, three in the Danfoss AK-SM 800A Series, one in HPE Juniper Session Smart products, and one in Vates Xen [&#8230;] The post CISA Warns of 10 Actively Exploited Vulnerabilities in Juniper, Mitel, Danf…",
+          "detail": "Vulnérabilité critique affectant Juniper.\n\nThe U.S. Cybersecurity and Infrastructure Security Agency (CISA) added 10 vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog on November 25, 2026, citing evidence of in-the-wild exploitation. The CISA alert covers five flaws in Mitel MiCollab, three in the Danfoss AK-SM 800A Series, one in HPE Juniper Session Smart products, and one in Vates Xen [&#8230;] The post CISA Warns of 10 Actively Exploited Vulnerabilities in Juniper, Mitel, Danfoss, and Vates Products appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://gbhackers.com/cisa-warns-of-10-actively-exploited-vulnerabilities/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/cisa-warns-of-10-actively-exploited-vulnerabilities/",
+          "pubDate": "2026-11-26T09:33:17.000Z"
+        },
+        {
+          "title": "CVE-2026-137706 — Smart Portal developed by Direk Tech has a Missing Authorization vulnerability. Authentica…",
+          "cve": "CVE-2026-137706",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137706 (score CVSS 9.9).\n\nSmart Portal developed by Direk Tech has a Missing Authorization vulnerability. Authenticated remote attackers can add a specified account to the Active Directory Domain Admins group, thereby obtaining domain administrator privileges.",
+          "detail": "Vulnérabilité critique CVE-2026-137706 (score CVSS 9.9).\n\nSmart Portal developed by Direk Tech has a Missing Authorization vulnerability. Authenticated remote attackers can add a specified account to the Active Directory Domain Admins group, thereby obtaining domain administrator privileges.\n\nScore CVSS : 9.9\n\nType de faiblesse (CWE) : CWE-862",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137706",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137706/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137706",
+          "pubDate": "2026-11-27T03:17:04.263Z"
+        },
+        {
+          "title": "CVE-2026-137550 — Frappe Framework before 15.122.0 and 16.x before 16.50.0 contains a missing authorization …",
+          "cve": "CVE-2026-137550",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137550 (score CVSS 9.8).\n\nFrappe Framework before 15.122.0 and 16.x before 16.50.0 contains a missing authorization vulnerability in Document.update() that fails to validate whether the caller is permitted to submit or modify the target document. Attackers can invoke document update operations to submit or alter documents they are not authorized to change.",
+          "detail": "Vulnérabilité critique CVE-2026-137550 (score CVSS 9.8).\n\nFrappe Framework before 15.122.0 and 16.x before 16.50.0 contains a missing authorization vulnerability in Document.update() that fails to validate whether the caller is permitted to submit or modify the target document. Attackers can invoke document update operations to submit or alter documents they are not authorized to change.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-862",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137550",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137550/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137550",
+          "pubDate": "2026-11-26T16:18:08.660Z"
+        },
+        {
+          "title": "CVE-2026-137536 — ToolJet before 3.21.94-beta contains an authentication bypass in its server OAuth SSO sign…",
+          "cve": "CVE-2026-137536",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137536 (score CVSS 9.8).\n\nToolJet before 3.21.94-beta contains an authentication bypass in its server OAuth SSO sign-in module, which resolves Google and Git SSO logins solely by the provider-asserted email without checking email_verified or binding the SSO subject. Unauthenticated attackers can submit a trusted-issuer token carrying a victim's unverified email to the SSO callback to obtain the victim's session, including admin accounts.",
+          "detail": "Vulnérabilité critique CVE-2026-137536 (score CVSS 9.8).\n\nToolJet before 3.21.94-beta contains an authentication bypass in its server OAuth SSO sign-in module, which resolves Google and Git SSO logins solely by the provider-asserted email without checking email_verified or binding the SSO subject. Unauthenticated attackers can submit a trusted-issuer token carrying a victim's unverified email to the SSO callback to obtain the victim's session, including admin accounts.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-290",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137536",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137536/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137536",
+          "pubDate": "2026-11-26T16:18:06.410Z"
+        },
+        {
+          "title": "CVE-2026-137499 — Budibase from 3.41.0 before 4.0.0 contains an authentication bypass vulnerability that all…",
+          "cve": "CVE-2026-137499",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137499 (score CVSS 9.8).\n\nBudibase from 3.41.0 before 4.0.0 contains an authentication bypass vulnerability that allows unauthenticated attackers to take over password-less global Builder accounts via unverified-email OIDC/SSO account linking. Attackers can assert a victim's email with email_verified=false at a trusted IdP, bypassing the isAccountLinkable allowlist to control all apps, datasources, and automations.",
+          "detail": "Vulnérabilité critique CVE-2026-137499 (score CVSS 9.8).\n\nBudibase from 3.41.0 before 4.0.0 contains an authentication bypass vulnerability that allows unauthenticated attackers to take over password-less global Builder accounts via unverified-email OIDC/SSO account linking. Attackers can assert a victim's email with email_verified=false at a trusted IdP, bypassing the isAccountLinkable allowlist to control all apps, datasources, and automations.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-287",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137499",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137499/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137499",
+          "pubDate": "2026-11-26T16:18:01.160Z"
+        },
+        {
+          "title": "CVE-2026-137498 — Budibase Server from 3.39.18 before 4.0.0 contains a prototype pollution vulnerability tha…",
+          "cve": "CVE-2026-137498",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137498 (score CVSS 10).\n\nBudibase Server from 3.39.18 before 4.0.0 contains a prototype pollution vulnerability that allows unauthenticated attackers to erase MongoDB query filters by supplying __proto__ as a dynamic JSON key in PUBLIC queries. Attackers can send a single request to the query execution endpoint, reducing the filter to {} to read, update, or delete every document in the collection.",
+          "detail": "Vulnérabilité critique CVE-2026-137498 (score CVSS 10).\n\nBudibase Server from 3.39.18 before 4.0.0 contains a prototype pollution vulnerability that allows unauthenticated attackers to erase MongoDB query filters by supplying __proto__ as a dynamic JSON key in PUBLIC queries. Attackers can send a single request to the query execution endpoint, reducing the filter to {} to read, update, or delete every document in the collection.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-943",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137498",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137498/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137498",
+          "pubDate": "2026-11-26T16:18:01.000Z"
+        },
+        {
+          "title": "CVE-2026-137494 — Budibase before 4.0.0 contains a broken object-level authorization vulnerability that allo…",
+          "cve": "CVE-2026-137494",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137494 (score CVSS 9.9).\n\nBudibase before 4.0.0 contains a broken object-level authorization vulnerability that allows authenticated users with table write access to reference other tenants' files by supplying arbitrary attachment keys on row save. Attackers can inject a victim app's attachment key into a row, then update or delete the row to delete that object from the shared APPS bucket or read it via presigned URLs.",
+          "detail": "Vulnérabilité critique CVE-2026-137494 (score CVSS 9.9).\n\nBudibase before 4.0.0 contains a broken object-level authorization vulnerability that allows authenticated users with table write access to reference other tenants' files by supplying arbitrary attachment keys on row save. Attackers can inject a victim app's attachment key into a row, then update or delete the row to delete that object from the shared APPS bucket or read it via presigned URLs.\n\nScore CVSS : 9.9\n\nType de faiblesse (CWE) : CWE-639",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137494",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137494/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137494",
+          "pubDate": "2026-11-26T16:17:59.980Z"
+        },
+        {
+          "title": "CVE-2026-137567 — llama.cpp b11450 before b12658 contains an out-of-bounds write vulnerability in the ggml R…",
+          "cve": "CVE-2026-137567",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137567 (score CVSS 9.8).\n\nllama.cpp b11450 before b12658 contains an out-of-bounds write vulnerability in the ggml RPC server that allows unauthenticated attackers to write to arbitrary heap addresses via zero-element destination tensors. Attackers can learn buffer bases with BUFFER_GET_BASE, then send RPC_CMD_COPY_TENSOR with a destination pointer below the buffer base to crash the server or execute code.",
+          "detail": "Vulnérabilité critique CVE-2026-137567 (score CVSS 9.8).\n\nllama.cpp b11450 before b12658 contains an out-of-bounds write vulnerability in the ggml RPC server that allows unauthenticated attackers to write to arbitrary heap addresses via zero-element destination tensors. Attackers can learn buffer bases with BUFFER_GET_BASE, then send RPC_CMD_COPY_TENSOR with a destination pointer below the buffer base to crash the server or execute code.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-787",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137567",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137567/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137567",
+          "pubDate": "2026-11-26T14:17:24.800Z"
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "items": [
+        {
+          "title": "Indonesia's national passport database — rançongiciel HYFLOCK (ID)",
+          "cve": null,
+          "severity": "news",
+          "score": 71,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel HYFLOCK. Pays : ID. Secteur : Government & Defense. We hacked into Imigarasi's internal network and obtained information on over 90 million passports, as well as fingerprint data and biometric information.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel HYFLOCK.\n\nPays : ID.\n\nSecteur : Government & Defense.\n\nWe hacked into Imigarasi's internal network and obtained information on over 90 million passports, as well as fingerprint data and biometric information. Feel free to follow us; we will consider selling the data rather than just releasing it randomly.If major security agencies suspect that our data is just for show, like questioning its authenticity, you can add me on our session, and I’ll prove it to you. Especially checkpoint, I noticed you’ve been quite rude to our organization, and I’ll prove it to you.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/victims/d4efc77f075eaf0484bef52c9130e4bf.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/SW5kb25lc2lhJ3MgbmF0aW9uYWwgcGFzc3BvcnQgZGF0YWJhc2VASFlGTE9DSw==",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/SW5kb25lc2lhJ3MgbmF0aW9uYWwgcGFzc3BvcnQgZGF0YWJhc2VASFlGTE9DSw==",
+          "pubDate": "2026-11-26T08:04:39.000Z"
+        },
+        {
+          "title": "Jackson District Library — rançongiciel rhysida (États-Unis)",
+          "cve": null,
+          "severity": "news",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel rhysida. Pays : États-Unis. Secteur : Education. Jackson District Library Jackson District Library is a public library system in Jackson County, Michigan. Address: 244 W Michigan Ave, Jackson, MI 49201. EIN 38-2184437. The system includes the main library and 12 branches: Brooklyn, Concord, Eastern, Grass Lake, Hanover, Henrietta, Meijer, Napoleon, Parma, Spring Arbor, Springport and Summit.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel rhysida.\n\nPays : États-Unis.\n\nSecteur : Education.\n\nJackson District Library Jackson District Library is a public library system in Jackson County, Michigan. Address: 244 W Michigan Ave, Jackson, MI 49201. EIN 38-2184437. The system includes the main library and 12 branches: Brooklyn, Concord, Eastern, Grass Lake, Hanover, Henrietta, Meijer, Napoleon, Parma, Spring Arbor, Springport and Summit. Departments cover collection development and cataloguing, adult and youth services, outreach, interlibrary loan, administration, finance, HR and IT.The data set holds 423,220 files, about 1.87 TB, dated 2014�2026. The newest records: finance through July 2026, payroll through August 2026.Finance: monthly balance sheets and income statements, budgets for 2024�2027, payroll registers, taxes, MERS, invoices and payment orders, bank reconciliations, grants, audit files. Assets in July 2026 are $13.9 million; the tax levy plan is $11.1 million.HR: administrative salary table, position control, 2026 offer letters, 2025 W-2 forms, wage statements, personnel committee minutes, disciplinary files from 2019, performance reviews, FMLA, MEA and Teamsters contracts for 2022�2025, 2025 negotiations, BCBS health insurance.Governance: board minutes and packets for 2014�2024, committees, contracts with SirsiDynix, Jackson College, JPS and Woodlands, strategic plans, millage, state aid reports, incident log.Operations: policies and procedures, branch reports, cash reports and deposits, programs, marketing, media archive, patron services.Plain-text credentials: logins and passwords, safe codes, EFTPS PIN. A lawyer's letter of 24.04.2026 covers a termination and alleged discrimination.    More",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/TW9ub2xpdGhpYyBQb3dlciBTeXN0ZW1zIChOQVNEQVE6IE1QV1IsIG1wcy5jb20pQFBpeGVsTGVha3M=",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/TW9ub2xpdGhpYyBQb3dlciBTeXN0ZW1zIChOQVNEQVE6IE1QV1IsIG1wcy5jb20pQFBpeGVsTGVha3M=",
+          "pubDate": "2026-11-26T23:32:01.482Z"
+        },
+        {
+          "title": "Australia’s Flight Centre Data Breach Exposes Customer Records and Passport Details",
+          "cve": null,
+          "severity": "high",
+          "score": 68,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Register.\n\nAustralia&#8217;s Flight Centre is investigating a third-party breach that exposed customer travel records and limited passport details. Australia’s Flight Centre Travel Group is investigating a cyber incident involving a third-party accommodation booking system that may have exposed a significant number of customer records.",
+          "detail": "Incident de sécurité rapporté par The Register.\n\nAustralia&#8217;s Flight Centre is investigating a third-party breach that exposed customer travel records and limited passport details. Australia’s Flight Centre Travel Group is investigating a cyber incident involving a third-party accommodation booking system that may have exposed a significant number of customer records. The company disclosed the incident on November 26, saying it had detected unusual activity in a platform used by several of its leisure travel brands. The breach affects the accommodation system used by Flight Centre, Travel Associates, Cruiseabout and some independent agents. Flight bookings and corporate travel bookings, which rely on separate systems, haven&#8217;t been affected. According to Reuters, the company has not yet determined how many records were taken. Its initial investigation found that most of the accessed records contained customer names, while some also included basic travel details. &#8220;Flight ⁠Centre said some of its leisure travel brands — the Flight ​Centre brand, Travel Associates and Cruiseabout — and some independent agents ​used the third-party accommodation booking system. The company said the unusual activity did not affect flight bookings.&#8221; Reuters states . &#8220;The company said it had not yet ​determined how many records the activity extracted, but its initial ​review showed most accessed records contained only cus",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://image.theregister.com/259334.jpg?imageId=259334&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/security/2026/11/26/significant-number-of-customer-records-pwned-in-flight-centre-travel-group-breach/5312360",
+              "label": "The Register"
+            },
+            {
+              "url": "https://securityaffairs.com/204049/data-breach/australias-flight-centre-data-breach-exposes-customer-records-and-passport-details.html",
+              "label": "Security Affairs"
+            }
+          ],
+          "url": "https://www.theregister.com/security/2026/11/26/significant-number-of-customer-records-pwned-in-flight-centre-travel-group-breach/5312360",
+          "pubDate": "2026-11-26T15:29:00.000Z"
+        },
+        {
+          "title": "2 milliards d’identifiants exposés : un chercheur découvre une fuite de données sans précédent",
+          "cve": null,
+          "severity": "news",
+          "score": 67,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nPrès de deux milliards d'identifiants ont été découverts dans une gigantesque base de données accessible librement sur Internet, sans mot de passe ni\n\nLe 24 novembre 2026, le chercheur en cybersécurité Jeremiah Fowler a dévoilé la plus importante collection d&rsquo;identifiants qu&rsquo;il ait découverte depuis le début de ses investigations. Réparties dans 8 471 dossiers, les données étaient stockées en clair.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nPrès de deux milliards d'identifiants ont été découverts dans une gigantesque base de données accessible librement sur Internet, sans mot de passe ni\n\nLe 24 novembre 2026, le chercheur en cybersécurité Jeremiah Fowler a dévoilé la plus importante collection d&rsquo;identifiants qu&rsquo;il ait découverte depuis le début de ses investigations. Réparties dans 8 471 dossiers, les données étaient stockées en clair. Leur origine semble principalement liée à différents logiciels malveillants spécialisés dans le vol d&rsquo;informations, appelés infostealers. L&rsquo;identité du propriétaire de cette base de données demeure inconnue.\n\nEn interrogeant les documents exposés, le chercheur a établi une estimation du nombre d&rsquo;enregistrements associés aux principaux services numériques. Les adresses Gmail arrivent largement en tête, avec plus de 608 millions d&rsquo;occurrences.\n\nCes chiffres ne correspondent toutefois pas à un nombre de comptes uniques piratés. Ils reposent sur le comptage des lignes contenant certains noms de domaine. Une même adresse email peut apparaître dans plusieurs fichiers ou être associée à différents services. La collection peut également contenir d&rsquo;anciens mots de passe, des doublons et des données provenant de fuites antérieures. Rien n&rsquo;indique à ce stade que Google, Meta, Netflix ou les autres plateformes citées aient directement subi une intrusion dans leurs systèmes informatiques.\n\nCertains documents étaient organisés géographiquement, avec des noms de fichiers comportant les abréviations US, UK, FR, DE, ES ou MX, correspondant notamment aux États-Unis, au Royaume-Uni, à la France, à l&rsquo;Allemagne, à l&rsquo;Espagne et au Mexique. Cette classification suggère que certaines col",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/fuite-mondiale-une.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/2-milliards-identifiants-exposes-un-chercheur-decouvre-une-fuite-de-donnees-sans-precedent/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/2-milliards-identifiants-exposes-un-chercheur-decouvre-une-fuite-de-donnees-sans-precedent/",
+          "pubDate": "2026-11-26T07:08:55.000Z"
+        },
+        {
+          "title": "Keyes Financial Strategies Inc. — rançongiciel PixelLeaks",
+          "cve": null,
+          "severity": "news",
+          "score": 65,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel PixelLeaks. Secteur : Financial Services. This disclosure concerns a verified set of records from an organization in the Financial advisory practice (Manulife Wealth dealer representative) sector. The material scheduled for publication comprises a set of business records, including personnel, financial, client, legal, and operational material. Deadline: 2026-11-30 22:21 UTC",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel PixelLeaks.\n\nSecteur : Financial Services.\n\nThis disclosure concerns a verified set of records from an organization in the Financial advisory practice (Manulife Wealth dealer representative) sector. The material scheduled for publication comprises a set of business records, including personnel, financial, client, legal, and operational material.\nDeadline: 2026-11-30 22:21 UTC",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/S2V5ZXMgRmluYW5jaWFsIFN0cmF0ZWdpZXMgSW5jLkBQaXhlbExlYWtz",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/S2V5ZXMgRmluYW5jaWFsIFN0cmF0ZWdpZXMgSW5jLkBQaXhlbExlYWtz",
+          "pubDate": "2026-11-26T23:31:40.261Z"
+        },
+        {
+          "title": "The Law Firm of Kavesh, Minor & Otis, Inc. — rançongiciel PixelLeaks (Canada)",
+          "cve": null,
+          "severity": "news",
+          "score": 65,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel PixelLeaks. Pays : Canada. Secteur : Professional Services. This disclosure concerns a verified set of records from an organization in the Estate planning, trust administration and probate law firm sector. The material scheduled for publication comprises a set of business records, including financial, client, and operational material. Deadline: 2026-11-30 22:21 UTC",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel PixelLeaks.\n\nPays : Canada.\n\nSecteur : Professional Services.\n\nThis disclosure concerns a verified set of records from an organization in the Estate planning, trust administration and probate law firm sector. The material scheduled for publication comprises a set of business records, including financial, client, and operational material.\nDeadline: 2026-11-30 22:21 UTC",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/VGhlIExhdyBGaXJtIG9mIEthdmVzaCwgTWlub3IgJiBPdGlzLCBJbmMuQFBpeGVsTGVha3M=",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/VGhlIExhdyBGaXJtIG9mIEthdmVzaCwgTWlub3IgJiBPdGlzLCBJbmMuQFBpeGVsTGVha3M=",
+          "pubDate": "2026-11-26T23:31:20.487Z"
+        },
+        {
+          "title": "LockeBridge Capital Partners — rançongiciel PixelLeaks",
+          "cve": null,
+          "severity": "news",
+          "score": 65,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel PixelLeaks. Secteur : Financial Services. This disclosure concerns a verified set of records from an organization in the Financial services (middle-market M&A investment banking) sector. The material scheduled for publication comprises a set of business records, including financial, client, legal, and operational material. Deadline: 2026-11-30 22:21 UTC",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel PixelLeaks.\n\nSecteur : Financial Services.\n\nThis disclosure concerns a verified set of records from an organization in the Financial services (middle-market M&A investment banking) sector. The material scheduled for publication comprises a set of business records, including financial, client, legal, and operational material.\nDeadline: 2026-11-30 22:21 UTC",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/TG9ja2VCcmlkZ2UgQ2FwaXRhbCBQYXJ0bmVyc0BQaXhlbExlYWtz",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/TG9ja2VCcmlkZ2UgQ2FwaXRhbCBQYXJ0bmVyc0BQaXhlbExlYWtz",
+          "pubDate": "2026-11-26T23:30:40.723Z"
+        },
+        {
+          "title": "babaiai — rançongiciel medusalocker",
+          "cve": null,
+          "severity": "news",
+          "score": 65,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel medusalocker. Secteur : Technology. Personal workstation archive (owner tag dhwanit): self-signed TLS certificates for pythontestdotnet and Microsoft Windows Store digital-license records (machine-bound licenses, lease renewals, app package manifests).",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel medusalocker.\n\nSecteur : Technology.\n\nPersonal workstation archive (owner tag dhwanit): self-signed TLS certificates for pythontestdotnet and Microsoft Windows Store digital-license records (machine-bound licenses, lease renewals, app package manifests).",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/victims/c67f993c0f4c37c2195c7157aa4b727f.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/YmFiYWlhaUBtZWR1c2Fsb2NrZXI=",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/YmFiYWlhaUBtZWR1c2Fsb2NrZXI=",
+          "pubDate": "2026-11-26T22:54:28.942Z"
+        },
+        {
+          "title": "Groupe Antilles-Glaces — rançongiciel rhysida (GP)",
+          "cve": null,
+          "severity": "news",
+          "score": 65,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel rhysida. Pays : GP. Secteur : Agriculture and Food Production. Groupe Antilles-Glaces 6,033 files, 237.6 GBMANAGEMENT, REMUNERATION, STRUCTURE 2025 plaque with the quote 'annus horribilis' and management remuneration.TAX AUDIT 2025�2026 Tax audit records with amounts and topics (recent, August 2026).QUALITY, SANITATION, PRODUCT RECALLS Product safety package: listeriosis, batch recall, Vaval intoxication.EM…",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel rhysida.\n\nPays : GP.\n\nSecteur : Agriculture and Food Production.\n\nGroupe Antilles-Glaces 6,033 files, 237.6 GBMANAGEMENT, REMUNERATION, STRUCTURE 2025 plaque with the quote 'annus horribilis' and management remuneration.TAX AUDIT 2025�2026 Tax audit records with amounts and topics (recent, August 2026).QUALITY, SANITATION, PRODUCT RECALLS Product safety package: listeriosis, batch recall, Vaval intoxication.EMPLOYEE PERSONAL DATA (HR block) HR personal data (contracts with NIR and addresses).MAIL Correspondence on Heineken and E.Leclerc.    More",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/victims/140303c7419419979b41143c72d1f031.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/R3JvdXBlIEFudGlsbGVzLUdsYWNlc0ByaHlzaWRh",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/R3JvdXBlIEFudGlsbGVzLUdsYWNlc0ByaHlzaWRh",
+          "pubDate": "2026-11-26T12:21:36.862Z"
+        },
+        {
+          "title": "Fake paid expert interviews impersonate brands to steal Google logins",
+          "cve": null,
+          "severity": "news",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par BleepingComputer.\n\nAn ongoing phishing campaign dubbed \"GoodGuys\" impersonates major brands, including Google, Nvidia, Accenture, and SpaceX, to steal corporate Google and Okta credentials using fake invitations to paid expert interviews and webinars.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft con…",
+          "detail": "Incident de sécurité rapporté par BleepingComputer.\n\nAn ongoing phishing campaign dubbed \"GoodGuys\" impersonates major brands, including Google, Nvidia, Accenture, and SpaceX, to steal corporate Google and Okta credentials using fake invitations to paid expert interviews and webinars.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November updates\n\nOpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug\n\nFake paid expert interviews impersonate brands to steal Google logins",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/06/Phishing.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/apple/fake-paid-expert-interviews-impersonate-brands-to-steal-google-logins/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/apple/fake-paid-expert-interviews-impersonate-brands-to-steal-google-logins/",
+          "pubDate": "2026-11-26T17:15:27.000Z"
+        },
+        {
+          "title": "Wyoming uranium operation shuts down after cyberattack",
+          "cve": null,
+          "severity": "news",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Register.\n\nPeninsula Energy has temporarily shut down its Wyoming uranium operation after a \"cybersecurity incident\" affected plant and wellfield control systems. The Australian uranium producer said on Wednesday that it had activated its response procedures and brought in outside specialists following the attack on its US subsidiary, Strata Energy, which operates the Lance uranium project.",
+          "detail": "Incident de sécurité rapporté par The Register.\n\nPeninsula Energy has temporarily shut down its Wyoming uranium operation after a \"cybersecurity incident\" affected plant and wellfield control systems. The Australian uranium producer said on Wednesday that it had activated its response procedures and brought in outside specialists following the attack on its US subsidiary, Strata Energy, which operates the Lance uranium project. Peninsula Energy said it believes the attack is \"confined to the plant and wellfield operating and control systems,\" and that back-office functions, such as payroll and other corporate systems, in both the US and Australia, remain unaffected. \"The company's immediate priorities have been to protect the safety of its employees, secure its operating systems, and work towards the restoration of operations in a safe and controlled manner,\" it said in an update to the Australian Securities Exchange. The notification [PDF] went on to say that Peninsula Energy's investigations into the attack, including whether any data was compromised, remain ongoing. Peninsula has not given a restart date and says it cannot yet assess the impact on its 2027 production guidance. Operations will remain suspended until recovery and safety checks are complete. \"Peninsula will provide further updates to the market as material information becomes available,\" it said. The disclosure of additional information came two days after Pe",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://image.theregister.com/5312346.jpg?imageId=5312346&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/security/2026/11/26/wyoming-uranium-operation-shuts-down-after-cyberattack/5312323",
+              "label": "The Register"
+            }
+          ],
+          "url": "https://www.theregister.com/security/2026/11/26/wyoming-uranium-operation-shuts-down-after-cyberattack/5312323",
+          "pubDate": "2026-11-26T14:02:00.000Z"
+        },
+        {
+          "title": "SYS010 malware abuses browser management to spy on Gmail, Outlook",
+          "cve": null,
+          "severity": "high",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par BleepingComputer.\n\nA new version of the SYS01 infostealer malware delivered through Meta ads is enrolling browsers into enterprise-style management to force the installation of an extension that steals sensitive data, including Gmail and Outlook emails.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft c…",
+          "detail": "Incident de sécurité rapporté par BleepingComputer.\n\nA new version of the SYS01 infostealer malware delivered through Meta ads is enrolling browsers into enterprise-style management to force the installation of an extension that steals sensitive data, including Gmail and Outlook emails.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November updates\n\nOpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug\n\nFake paid expert interviews impersonate brands to steal Google logins",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/26/Gmail,Outlook_browser_inboxe.png",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/sys010-malware-abuses-browser-management-to-spy-on-gmail-outlook/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/sys010-malware-abuses-browser-management-to-spy-on-gmail-outlook/",
+          "pubDate": "2026-11-26T11:50:17.000Z"
+        },
+        {
+          "title": "Company was religious about backups but sinned by leaving them exposed",
+          "cve": null,
+          "severity": "news",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Register.\n\nWelcome, once again, to PWNED, where we’re thankful every time someone leaves a password sticky note on a monitor or fails to delete a terminated employee’s admin account. But neither of those common occurrences is what we’ll be talking about today. Instead, our subject broke the number-one rule of backups: you gotta keep ’em separated.",
+          "detail": "Incident de sécurité rapporté par The Register.\n\nWelcome, once again, to PWNED, where we’re thankful every time someone leaves a password sticky note on a monitor or fails to delete a terminated employee’s admin account. But neither of those common occurrences is what we’ll be talking about today. Instead, our subject broke the number-one rule of backups: you gotta keep ’em separated. Our story comes courtesy of Da Li, who serves as global alliance manager at Info2Soft, a company that provides data protection and recovery software. At one point, a partner called him into a case where a Chinese vehicle parts manufacturer fell victim to a ransomware gang. Unfortunately, its backup was compromised too. The manufacturer had religiously backed up its manufacturing execution system (MES) and SAP orders, inventory, and finance systems every night. There was even a green dashboard that showed the backup process had succeeded, and someone checked that every morning. However, one Friday evening, crims broke into the network and found out that the backup server was joined to the same Windows domain as the rest of the network. The hackers found a plaintext password for the backup service account in a maintenance script on a file share and discovered that someone had used the very same password for a domain admin account. So the first thing the crooks did was delete every restore point on that backup server. Then they started encrypting t",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://image.theregister.com/5312239.jpg?imageId=5312239&x=0&y=10.73&cropw=100&croph=72.88&panox=0&panoy=10.73&panow=100&panoh=72.88&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/security/2026/11/26/company-was-religious-about-backups-but-sinned-by-leaving-them-exposed/5312234",
+              "label": "The Register"
+            }
+          ],
+          "url": "https://www.theregister.com/security/2026/11/26/company-was-religious-about-backups-but-sinned-by-leaving-them-exposed/5312234",
+          "pubDate": "2026-11-26T13:22:00.000Z"
+        },
+        {
+          "title": "A**** S*** — rançongiciel netrunner",
+          "cve": null,
+          "severity": "news",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nRansomware.live discovered on 2026-11-26 that A**** S*** has been claimed by Netrunner ransomware group\n\nSponsored by Hudson Rock – Use Hudson Rock's free cybercrime intelligence tools to learn how Infostealer infections are leading to ransomware attacks\n\nLegal Disclaimer: Ransomware.live indexes information that ransomware groups publish on their publicly reachable leak sites, along with open sources.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nRansomware.live discovered on 2026-11-26 that A**** S*** has been claimed by Netrunner ransomware group\n\nSponsored by Hudson Rock – Use Hudson Rock's free cybercrime intelligence tools to learn how Infostealer infections are leading to ransomware attacks\n\nLegal Disclaimer: Ransomware.live indexes information that ransomware groups publish on their publicly reachable leak sites, along with open sources. We do not download, host or redistribute stolen data, and we take steps to redact sensitive content from screenshots. Listings reflect claims made by criminal groups and have not been verified by Ransomware.live. Inclusion does not mean an organisation was breached or acted wrongly. Affected organisations can request a review or takedown . This service supports public awareness, research, law enforcement and cyber-resilience.\n\nSession: 057726c909af65969646b040bbbfa5c4df67f5166a33cbac6cd9e1302b0b3ca148\n\nTox: 50DADDED26D859469371938B793456D8210A5AE02DD3C42979F5E52411BCB648F1CA68A5EDE5",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/QSoqKiogUyoqKkBuZXRydW5uZXI=",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/QSoqKiogUyoqKkBuZXRydW5uZXI=",
+          "pubDate": "2026-11-26T10:17:09.224Z"
+        },
+        {
+          "title": "Koch Law Firm — rançongiciel rhysida",
+          "cve": null,
+          "severity": "news",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel rhysida. Secteur : Professional Services. Koch Law Firm Larry A. Koch, P.A., doing business as Koch Law Firm, is a private law practice in Chanhassen, Minnesota, serving companies, executives and families across Minneapolis and the Twin Cities metropolitan area. The firm was founded in 1993 by Larry A.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel rhysida.\n\nSecteur : Professional Services.\n\nKoch Law Firm Larry A. Koch, P.A., doing business as Koch Law Firm, is a private law practice in Chanhassen, Minnesota, serving companies, executives and families across Minneapolis and the Twin Cities metropolitan area. The firm was founded in 1993 by Larry A. Koch, J.D., LL.M., an attorney with more than thirty years of experience in business law and estate planning.The firm acts as outside general counsel to mid-sized and small companies. Its business practice covers business and securities law, mergers and acquisitions, management buyouts and rollovers, venture finance, the formation and governance of corporations, LLCs and partnerships, family limited partnerships, intellectual property counseling and licensing, trademark management, commercial contracts, manufacturing, distribution and supply agreements, and commercial real estate and oil and gas leases.For business owners, executives and high-net-worth individuals, the firm provides asset protection and estate planning: wills, revocable and irrevocable trusts, powers of attorney, health care directives, probate avoidance and probate administration, business succession planning, and executive employment and deferred compensation arrangements.Before founding the firm, Larry A. Koch was a partner at Maslon Edelman Borman & Brand and served as a judge advocate in the United States Air Force. He is licensed to practice in Minnesota and North Dakota.The firm is deliberately small. Clients work directly with the attorney, without handoffs between departments. This approach delivers fast decisions, confidentiality and practical results: documents and transactions are completed, not left in draft.Contact: P.O. Box 1119, Chanhassen, MN 55317. Phone 612-210-5001. Email lkoch@kochlawfirm.us. Web www.lkochlaw.com.    More",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/victims/f5cbd55685d4296f90e04f15d8668da6.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/S29jaCBMYXcgRmlybUByaHlzaWRh",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/S29jaCBMYXcgRmlybUByaHlzaWRh",
+          "pubDate": "2026-11-26T09:38:43.806Z"
+        },
+        {
+          "title": "Cyberattaque chez Interservices : des milliers de personnes touchées par une fuite de données",
+          "cve": null,
+          "severity": "news",
+          "score": 57,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nInterservices, l&#8217;une des principales coopératives françaises de services à la personne, confirme être victime d&#8217;une cyberattaque ayant potentiellement... L’article Cyberattaque chez Interservices : des milliers de personnes touchées par une fuite de données est apparu en premier sur Cyberattaque.org .",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nInterservices, l&#8217;une des principales coopératives françaises de services à la personne, confirme être victime d&#8217;une cyberattaque ayant potentiellement... L’article Cyberattaque chez Interservices : des milliers de personnes touchées par une fuite de données est apparu en premier sur Cyberattaque.org .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/04/cyberattaque_30.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/cyberattaque-chez-interservices-des-milliers-de-personnes-touchees-par-une-fuite-de-donnees/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/cyberattaque-chez-interservices-des-milliers-de-personnes-touchees-par-une-fuite-de-donnees/",
+          "pubDate": "2026-11-26T21:29:19.000Z"
+        },
+        {
+          "title": "Buffalo Grill : la cyberattaque chez Brevo pousse l’enseigne à alerter tous ses clients",
+          "cve": null,
+          "severity": "news",
+          "score": 56,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nBuffalo Grill confirme un incident de sécurité ayant exposé des données personnelles de clients à la suite d'un accès non autorisé chez son prestataire\n\nAttaque Mis à jour le 26 novembre 2026 à 22h31 Buffalo Grill : la cyberattaque chez Brevo pousse l’enseigne à alerter tous ses clients Buffalo Grill confirme un incident de sécurité ayant exposé des données personnelles de clients à la suite d&rsquo;un accès non autorisé chez son prestataire Brevo.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nBuffalo Grill confirme un incident de sécurité ayant exposé des données personnelles de clients à la suite d'un accès non autorisé chez son prestataire\n\nAttaque Mis à jour le 26 novembre 2026 à 22h31 Buffalo Grill : la cyberattaque chez Brevo pousse l’enseigne à alerter tous ses clients Buffalo Grill confirme un incident de sécurité ayant exposé des données personnelles de clients à la suite d&rsquo;un accès non autorisé chez son prestataire Brevo. Dans un email dont Cyberattaque.org s&rsquo;est procuré une copie, la chaîne française de restaurants indique qu&rsquo;environ une dizaine de clients seraient concernés. Mais l&rsquo;entreprise reconnaît ne pas être capable de déterminer précisément l&rsquo;identité des personnes touchées. Elle a donc décidé d&rsquo;informer l&rsquo;ensemble de sa clientèle. Les données concernées comprennent notamment les noms, prénoms, adresses email et numéros de téléphone. Aucune information bancaire ni aucun mot de passe n&rsquo;aurait été compromis.\n\nFondé en 1980, Buffalo Grill est l&rsquo;un des principaux réseaux français de restauration à table, spécialisé dans les grillades et les plats inspirés de la cuisine américaine. L&rsquo;enseigne exploite plus de 325 restaurants en France et accueille plusieurs millions de clients chaque année. Pour gérer certaines communications et informations clients, elle s&rsquo;appuie notamment sur Brevo, une entreprise française spécialisée dans l’emailing, le marketing et la gestion de la relation client.\n\nDans son courrier, Buffalo Grill explique qu&rsquo;un accès non autorisé à l&rsquo;outil de son sous-traitant Brevo a entraîné l&rsquo;exposition d&rsquo;informations personnelles. L&rsquo;enseigne estime que l&rsquo;incident concerne un nombre",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/IMG_4213.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/buffalo-grill-la-cyberattaque-chez-brevo-pousse-lenseigne-a-alerter-tous-ses-clients/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/buffalo-grill-la-cyberattaque-chez-brevo-pousse-lenseigne-a-alerter-tous-ses-clients/",
+          "pubDate": "2026-11-26T20:30:10.000Z"
+        },
+        {
+          "title": "L’AFP frappée par une cyberattaque : son portail d’information mis hors service",
+          "cve": null,
+          "severity": "high",
+          "score": 52,
+          "corroboration": 2,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Global Sec Mag.\n\nAn attacker can force a read at an invalid memory address of GIMP, via DDS Plug-in Uncompressed Loader, in order to trigger a denial of service, or to obtain sensitive information.\n\nCybersécurité Sécurité informatique Global Security Mag Magazine Online antivirus spywares offres emploi sécurité télécom réseau SOC CERT CSIRT DATA CENTERS Stockage Sauvegarde Archivage Restauration\n\nAn attacker can force a read at an invalid memory address of GIMP, via DDS Pl…",
+          "detail": "Incident de sécurité rapporté par Global Sec Mag.\n\nAn attacker can force a read at an invalid memory address of GIMP, via DDS Plug-in Uncompressed Loader, in order to trigger a denial of service, or to obtain sensitive information.\n\nCybersécurité Sécurité informatique Global Security Mag Magazine Online antivirus spywares offres emploi sécurité télécom réseau SOC CERT CSIRT DATA CENTERS Stockage Sauvegarde Archivage Restauration\n\nAn attacker can force a read at an invalid memory address of GIMP, via DDS Plug-in Uncompressed Loader, in order to trigger a denial of service, or to obtain sensitive information.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/vigilance-fr-gimp-out-of-bounds-memory-reading-via-dds-plug-in-uncompressed.html",
+              "label": "Global Sec Mag"
+            },
+            {
+              "url": "https://www.cyberattaque.org/cyberattaque-afp-agence-france-presse/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/vigilance-fr-gimp-out-of-bounds-memory-reading-via-dds-plug-in-uncompressed.html",
+          "pubDate": "2026-11-27T05:01:09.738Z"
+        },
+        {
+          "title": "Pagès : une cyberattaque expose les données clients et menace les paiements en ligne",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nPagès, la célèbre maison française de thés et d'infusions, confirme une cyberattaque ayant touché sa boutique en ligne entre le 20 et le 23 novembre 2026.\n\nAttaque Mis à jour le 26 novembre 2026 à 22h04 Pagès : une cyberattaque expose les données clients et menace les paiements en ligne Pagès, la célèbre maison française de thés et d&rsquo;infusions, confirme une cyberattaque ayant touché sa boutique en ligne entre le 20 et le 23 novembre 2026.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nPagès, la célèbre maison française de thés et d'infusions, confirme une cyberattaque ayant touché sa boutique en ligne entre le 20 et le 23 novembre 2026.\n\nAttaque Mis à jour le 26 novembre 2026 à 22h04 Pagès : une cyberattaque expose les données clients et menace les paiements en ligne Pagès, la célèbre maison française de thés et d&rsquo;infusions, confirme une cyberattaque ayant touché sa boutique en ligne entre le 20 et le 23 novembre 2026. Dans un email adressé à ses clients, dont Cyberattaque.org s&rsquo;est procuré une copie, l&rsquo;entreprise révèle qu&rsquo;un pirate a exploité une faille de sécurité chez l&rsquo;un de ses prestataires techniques pour accéder à des informations personnelles et aux historiques de commandes. Plus inquiétant, un script malveillant a été injecté sur certaines pages du site marchand pendant cette période. Bien que Pagès affirme que ses serveurs et ses systèmes de paiement n&rsquo;ont pas été compromis, elle recommande aux clients ayant effectué un achat de surveiller leurs relevés bancaires.\n\nFondée en 1859 au Puy-en-Velay, en Haute-Loire, Pagès est la plus ancienne marque française d&rsquo;infusions. Spécialisée dans la fabrication de thés, tisanes et infusions, cette maison historique commercialise ses produits dans la grande distribution et sur sa boutique en ligne pages.fr. Ses activités de production sont implantées en Auvergne, où elle perpétue un savoir-faire français depuis plus de 160 ans.\n\nL&rsquo;intrusion remonte au 20 novembre 2026. Selon la notification transmise aux clients, un cybercriminel a exploité une vulnérabilité chez un prestataire technique de Pagès pour accéder à certaines informations commerciales.\n\nCette compromission a également permis l&rsquo;injectio",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/IMG_4217.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/pages-une-cyberattaque-expose-les-donnees-clients-et-menace-les-paiements-en-ligne/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/pages-une-cyberattaque-expose-les-donnees-clients-et-menace-les-paiements-en-ligne/",
+          "pubDate": "2026-11-26T21:04:02.000Z"
+        },
+        {
+          "title": "La FIFA confirme une cyberattaque : plus de 12 Go de documents confidentiels revendiqués",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 2,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par IT-Connect.\n\nLa FIFA confirme un vol de données personnelles et professionnelles, revendiqué par le Handsome Boy Hacking Club : voici ce que l'on sait.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux soci…",
+          "detail": "Incident de sécurité rapporté par IT-Connect.\n\nLa FIFA confirme un vol de données personnelles et professionnelles, revendiqué par le Handsome Boy Hacking Club : voici ce que l'on sait.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Actu Cybersécurité » La FIFA confirme une cyberattaque : le Handsome Boy Hacking Club revendique le vol de données Actu Cybersécurité La FIFA confirme une cyberattaque : le Handsome Boy Hacking Club revendique le vol de données 26/11/2026 Florian BURNEL 0 commentaire Cyberattaque , Cybersécurité La FIFA confirme avoir été victime d'une cyberattaque ayant permis à des pirates d'accéder à des données personnelles et professionnelles. L'intrusion est revendiquée par le Handsome Boy Hacking Club, un groupe de pirates apparu ce mois-ci, qui affirme avoir dérobé plus de 12 Go de documents avant de les diffuser sur un forum cybercriminel. Voici ce que l'on sait sur cette cyberattaque.\n\nHier, la FIFA a reconnu, dans une déclaration transmise à The Record , avoir été la cible d'une cyberattaque. D'après l'organisation, les pirates ont obtenu un \"accès non autorisé à un ensemble limité d'informations personnelles et professionnelles\" . La FIFA n'en dit pas plus sur le déroulement de l'attaque.\n\nPour rappel, la sécurité de la FIFA avait déjà fait parler d'elle en juin dernier. Il y avait eu une énorme faille qui permettait de détourner les flux TV de la Coupe du monde 2026 : un simple compte d'agent de foot",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/11/fuite-de-donnees-fifa-novembre-2026.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/fifa-cyberattaque-handsome-boy-hacking-club-fuite-donnees/",
+              "label": "IT-Connect"
+            },
+            {
+              "url": "https://www.cyberattaque.org/la-fifa-confirme-une-cyberattaque-plus-de-12-go-de-documents-confidentiels-revendiques/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.it-connect.fr/fifa-cyberattaque-handsome-boy-hacking-club-fuite-donnees/",
+          "pubDate": "2026-11-26T15:22:58.000Z"
+        },
+        {
+          "title": "Cyberattaque chez OPCO EP : l’organisme qui accompagne 442 700 entreprises françaises suspend ses services",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nOPCO EP, l&#8217;un des principaux acteurs du financement de la formation professionnelle et de l&#8217;apprentissage en France, confirme... L’article Cyberattaque chez OPCO EP : l&rsquo;organisme qui accompagne 442 700 entreprises françaises suspend ses services est apparu en premier sur Cyberattaque.org .",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nOPCO EP, l&#8217;un des principaux acteurs du financement de la formation professionnelle et de l&#8217;apprentissage en France, confirme... L’article Cyberattaque chez OPCO EP : l&rsquo;organisme qui accompagne 442 700 entreprises françaises suspend ses services est apparu en premier sur Cyberattaque.org .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/IMG_4208.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/cyberattaque-chez-opco-ep-lorganisme-qui-accompagne-442-700-entreprises-francaises-suspend-ses-services/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/cyberattaque-chez-opco-ep-lorganisme-qui-accompagne-442-700-entreprises-francaises-suspend-ses-services/",
+          "pubDate": "2026-11-26T12:43:37.000Z"
+        },
+        {
+          "title": "Recommandations de sécurisation des liaisons inter-sites (25 novembre 2026)",
+          "cve": null,
+          "severity": "news",
+          "score": 45,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Global Sec Mag.\n\nObjet : Recommandations de sécurisation des liaisons inter-sites, à destination des clients de ces offres. Annexe : Liens et références Depuis plusieurs années, l'Agence nationale de la sécurité des systèmes d'information (ANSSI) a constaté de multiples compromissions de réseaux de... Voir en ligne : https://www.cert.cyber.gouv.fr/dur/...",
+          "detail": "Incident de sécurité rapporté par Global Sec Mag.\n\nObjet : Recommandations de sécurisation des liaisons inter-sites, à destination des clients de ces offres. Annexe : Liens et références Depuis plusieurs années, l'Agence nationale de la sécurité des systèmes d'information (ANSSI) a constaté de multiples compromissions de réseaux de... Voir en ligne : https://www.cert.cyber.gouv.fr/dur/...",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/recommandations-de-securisation-des-liaisons-inter-sites-25-novembre-2026.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/recommandations-de-securisation-des-liaisons-inter-sites-25-novembre-2026.html",
+          "pubDate": "2026-11-27T05:01:09.737Z"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "items": [
+        {
+          "title": "OpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nOpenAI confirmed that it fixed a 'bug' that incorrectly discounted GPT-6.2 usage, which means you'll now hit GPT usage limits 40% faster than before.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November updates\n\nOpenAI warns GPT-6.2 Astra will…",
+          "detail": "Signal de veille — BleepingComputer.\n\nOpenAI confirmed that it fixed a 'bug' that incorrectly discounted GPT-6.2 usage, which means you'll now hit GPT usage limits 40% faster than before.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November updates\n\nOpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug\n\nFake paid expert interviews impersonate brands to steal Google logins",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/hl-images/2023/04/11/OpenAI-headpic.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/",
+          "pubDate": "2026-11-26T21:06:22.000Z"
+        },
+        {
+          "title": "NordVPN Black Friday Deal: Get 78% off VPN plans in 2026",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nNordVPN's 2026 Black Friday and Cyber Monday deal is now live, offering savings of up to 78% on VPN subscriptions, plus three extra months of protection.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November updates\n\nOpenAI warns GPT-6.2 Astra…",
+          "detail": "Signal de veille — BleepingComputer.\n\nNordVPN's 2026 Black Friday and Cyber Monday deal is now live, offering savings of up to 78% on VPN subscriptions, plus three extra months of protection.\n\n1Password customer data stolen after employee GitHub account breach\n\nPalo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks\n\nInfraTrust warns of exploited supply chain flaws in network appliances\n\nMicrosoft confirms authentication issues after November updates\n\nOpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug\n\nFake paid expert interviews impersonate brands to steal Google logins",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/posts/2026/11/26/nordvpn-blackfriday-2026.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/nordvpn-black-friday-deal-get-78-percent-off-vpn-plans-in-2026/",
+              "label": "BleepingComputer"
+            },
+            {
+              "url": "https://www.helpnetsecurity.com/2026/11/26/black-friday-2026-cybersecurity-deals/",
+              "label": "Help Net Security"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/nordvpn-black-friday-deal-get-78-percent-off-vpn-plans-in-2026/",
+          "pubDate": "2026-11-26T17:58:42.000Z"
+        },
+        {
+          "title": "UK privacy watchdog faces probe into its workplace culture",
+          "cve": null,
+          "severity": "high",
+          "score": 60,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — The Register.\n\nBritain's privacy watchdog is getting a taste of its own medicine, with an independent review set to examine the culture, governance, and accountability surrounding the events that led to former Information Commissioner John Edwards' resignation. Karon Monaghan KC will examine whether the regulator's culture and governance allowed problems to develop or made concerns harder to raise.",
+          "detail": "Signal de veille — The Register.\n\nBritain's privacy watchdog is getting a taste of its own medicine, with an independent review set to examine the culture, governance, and accountability surrounding the events that led to former Information Commissioner John Edwards' resignation. Karon Monaghan KC will examine whether the regulator's culture and governance allowed problems to develop or made concerns harder to raise. Edwards quit in June after an independent workplace investigation found there was a \"case to answer\" over his behavior and that his conduct fell short of what was expected of a public official. He disagreed with some of its findings, but ultimately conceded that he had shown \"poor judgment.\" That investigation, however, focused on Edwards alone. According to the terms of reference published on Thursday, it \"did not consider the wider conditions in which that conduct occurred, and it was not designed to.\" The new review will cast a wider net. Monaghan wants to know whether staff could call out bad behavior further up the food chain, and what awaited those who tried. It will also poke around the regulator's leadership and governance arrangements and its relationship with its sponsoring government department, including whether there were adequate ways for concerns to be escalated and those at the top to be challenged. Current and former staff can give evidence confidentially and voluntarily, while Mon",
+          "action": null,
+          "image": "https://image.theregister.com/237639.jpg?imageId=237639&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/public-sector/2026/11/26/uk-privacy-watchdog-faces-probe-into-its-workplace-culture/5312380",
+              "label": "The Register"
+            }
+          ],
+          "url": "https://www.theregister.com/public-sector/2026/11/26/uk-privacy-watchdog-faces-probe-into-its-workplace-culture/5312380",
+          "pubDate": "2026-11-26T16:16:00.000Z"
+        },
+        {
+          "title": "Chinese, North Korean Hackers Adopt ARTEX AI Offensive Framework",
+          "cve": null,
+          "severity": "culture",
+          "score": 60,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Infosecurity Mag.\n\nMicrosoft has confirmed nation-state actors’ deployment of the ARTEX in their tooling, while the CSA described the emergence of the tool as part of a “third wave” of AI-driven threats\n\nReported cases of ARTEX being used in cyber-attack campaigns:\n\nThe ARTEX AI offensive framework is now being widely deployed in cyber campaigns by both allowing both nation-state and cybercriminal groups, new research reports have documented.\n\nThe tool has been linked to num…",
+          "detail": "Signal de veille — Infosecurity Mag.\n\nMicrosoft has confirmed nation-state actors’ deployment of the ARTEX in their tooling, while the CSA described the emergence of the tool as part of a “third wave” of AI-driven threats\n\nReported cases of ARTEX being used in cyber-attack campaigns:\n\nThe ARTEX AI offensive framework is now being widely deployed in cyber campaigns by both allowing both nation-state and cybercriminal groups, new research reports have documented.\n\nThe tool has been linked to numerous high-profile incidents in recent months, and more information is emerging about its use.\n\nMicrosoft revealed on November 25 that a number of Chinese and North Korean state groups had integrated ARTEX into their toolkits.\n\nThe tech giant said it had observed Chinese-nexus actors Salt Typhoon , Crystal Typhoon, Storm-0940 and Storm-3358 leveraging ARTEX in campaigns, in addition to Democratic People’s Republic of Korea (DPRK)-linked actors Onyx Sleet and Pearl Sleet.\n\nThe named groups have used the framework to automate various stages of the attack chain, including network reconnaissance, credential attacks, and web application exploitation.",
+          "action": null,
+          "image": "https://assets.infosecurity-magazine.com/webpage/og/2dc5f0ed-5f66-40f6-aca0-051100e65771.jpg",
+          "sources": [
+            {
+              "url": "https://www.infosecurity-magazine.com/news/chinese-north-korea-artex/",
+              "label": "Infosecurity Mag"
+            }
+          ],
+          "url": "https://www.infosecurity-magazine.com/news/chinese-north-korea-artex/",
+          "pubDate": "2026-11-26T11:05:00.000Z"
+        },
+        {
+          "title": "ThreatsDay: 10M NGINX Services at Risk, 250+ Malicious Extensions, AI Server Hijacking + 17 More Stories",
+          "cve": null,
+          "severity": "culture",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — The Hacker News.\n\nA website can look perfectly fine to the person running it. Log out, visit the same page, and things might look different. Something similar is happening with browser extensions, where even the way you find and install one can change what it does. Checking whether software works as expected only tells you so much. Then there’s the question of who gets to use what. Stolen logins are opening",
+          "detail": "Signal de veille — The Hacker News.\n\nA website can look perfectly fine to the person running it. Log out, visit the same page, and things might look different. Something similar is happening with browser extensions, where even the way you find and install one can change what it does. Checking whether software works as expected only tells you so much. Then there’s the question of who gets to use what. Stolen logins are opening",
+          "action": null,
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhlwb4cL2xbF38yynT-hp8rHaGntsYzuQwL4-68g3SxEW4Taw6_Kl4WFfL4CuNRNXGxO_KS9prZaqk0A6SA6fib3k8j9miTymP8PzABv9OA21eSDsRv1j9NEgbIEVMR7u1C7VmFyFxdBf0Zcj2sckIyHDkRSjm76oFMDd10drUHa1ctv6190vdYHhuVuRPk/s1600/thday.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/11/threatsday-250-rogue-extensions-10m.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/11/threatsday-250-rogue-extensions-10m.html",
+          "pubDate": "2026-11-26T19:39:57.000Z"
+        },
+        {
+          "title": "L’IA redistribue les cartes entre éditeurs de logiciels et cabinets de conseil",
+          "cve": null,
+          "severity": "high",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Silicon.fr.\n\nEn mai 2026, Anthropic s&rsquo;est associé à Blackstone, Hellman &amp; Friedman et Goldman Sachs pour lancer une société de services spécialisée dans l&rsquo;IA, dotée d&rsquo;environ 1,5 milliard $. Quelques semaines plus tard, OpenAI créait sa propre Deployment Company. Les acteurs qui développent les technologies les plus avancées au monde investissent massivement dans ce que la tech a longtemps méprisé : le service.",
+          "detail": "Signal de veille — Silicon.fr.\n\nEn mai 2026, Anthropic s&rsquo;est associé à Blackstone, Hellman &amp; Friedman et Goldman Sachs pour lancer une société de services spécialisée dans l&rsquo;IA, dotée d&rsquo;environ 1,5 milliard $. Quelques semaines plus tard, OpenAI créait sa propre Deployment Company. Les acteurs qui développent les technologies les plus avancées au monde investissent massivement dans ce que la tech a longtemps méprisé : le service. Pourquoi ce revirement, et que dit-il de l&rsquo;avenir des éditeurs comme des cabinets de conseil ? Pendant dix ans, les deux mondes ont évolué séparément. D&rsquo;un côté, les éditeurs de logiciels, dont le modèle reposait sur les revenus récurrents et les multiples de valorisation associés. Souvent sous l&rsquo;influence de leurs investisseurs, beaucoup s&rsquo;interdisaient de développer une activité de services pour préserver leur statut de « boîte tech ». La règle était connue : trop de services, et la valorisation en pâtissait. Paradoxe, ces mêmes éditeurs entretenaient presque tous des équipes de Customer Success Managers, autrement dit des consultants qui n&rsquo;en portaient pas le nom. De l&rsquo;autre côté, les sociétés de services vendaient de l&rsquo;expertise et du temps-homme, mais dépendaient des logiciels développés par d&rsquo;autres, faute de moyens pour construire leur propre technologie. Deux modèles, deux cultures, deux grilles de valorisa",
+          "action": null,
+          "image": "https://www.silicon.fr/wp-content/uploads/2026/11/1778595119390.png",
+          "sources": [
+            {
+              "url": "https://www.silicon.fr/business-1367/lia-redistribue-les-cartes-entre-editeurs-de-logiciels-et-cabinets-de-conseil-230700",
+              "label": "Silicon.fr"
+            }
+          ],
+          "url": "https://www.silicon.fr/business-1367/lia-redistribue-les-cartes-entre-editeurs-de-logiciels-et-cabinets-de-conseil-230700",
+          "pubDate": "2026-11-26T15:04:40.000Z"
+        },
+        {
+          "title": "Après Riemann, ce chercheur de renom est « quasiment certain » que l’IA a trouvé autre chose, et ça concerne vos données",
+          "cve": null,
+          "severity": "culture",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Numerama.\n\nHypothèse de Riemann, multiplication de matrices… Dans un billet survolté publié le 25 novembre 2026, l'informaticien Scott Aaronson raconte une semaine de percées mathématiques signées par l'IA. Avant de lâcher une phrase qui fait trembler la tech et les cryptos : les labos détiendraient aussi de quoi menacer nos systèmes de chiffrement.",
+          "detail": "Signal de veille — Numerama.\n\nHypothèse de Riemann, multiplication de matrices… Dans un billet survolté publié le 25 novembre 2026, l'informaticien Scott Aaronson raconte une semaine de percées mathématiques signées par l'IA. Avant de lâcher une phrase qui fait trembler la tech et les cryptos : les labos détiendraient aussi de quoi menacer nos systèmes de chiffrement.",
+          "action": null,
+          "image": "https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/holy-shit-1.png?resize=1600,900&key=d4b73c4f",
+          "sources": [
+            {
+              "url": "https://www.numerama.com/tech/2385329-apres-riemann-ce-chercheur-de-renom-est-quasiment-certain-que-lia-a-trouve-autre-chose-et-ca-concerne-vos-donnees.html",
+              "label": "Numerama"
+            }
+          ],
+          "url": "https://www.numerama.com/tech/2385329-apres-riemann-ce-chercheur-de-renom-est-quasiment-certain-que-lia-a-trouve-autre-chose-et-ca-concerne-vos-donnees.html",
+          "pubDate": "2026-11-26T13:52:00.000Z"
+        },
+        {
+          "title": "CISA Issues Alert After Danfoss Reveals Critical Flaw in Fridge Controllers",
+          "cve": null,
+          "severity": "critical",
+          "score": 52,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Infosecurity Mag.\n\nFood retailers are in the firing line again after manufacturer Danfoss issued an alert about a critical new flaw\n\nSupermarkets and other operators of industrial refrigeration units have been advised to take action to mitigate a critical new flaw for which there is currently no patch.\n\nThe US Cybersecurity and Infrastructure Security Agency (CISA) issued an ICS advisory on November 24 about CVE-2026-129713, which has a CVSS score of 9.8 and requires no auth…",
+          "detail": "Signal de veille — Infosecurity Mag.\n\nFood retailers are in the firing line again after manufacturer Danfoss issued an alert about a critical new flaw\n\nSupermarkets and other operators of industrial refrigeration units have been advised to take action to mitigate a critical new flaw for which there is currently no patch.\n\nThe US Cybersecurity and Infrastructure Security Agency (CISA) issued an ICS advisory on November 24 about CVE-2026-129713, which has a CVSS score of 9.8 and requires no authentication to exploit.\n\nIt said: “A stack-based buffer overflow in an unauthenticated CGI handler of the Danfoss AK-SM 8xxA Series controller allows remote attackers to send specially crafted HTTP/S POST requests, leading to memory corruption, webserver restart and hypothetically potential arbitrary code execution with webserver privileges.”\n\nDespite the criticality of the flaw, Danfoss confirmed in an advisory on November 20 that it would not be addressed immediately, but in “upcoming software version 5.5.x.”\n\nRead more on Danfoss flaws: France: Internet-Exposed Danfoss Controllers Drop 71% After Cyber-Attack\n\nUntil a patch is issued, the guidance from Danfoss, also shared by CISA, is as follows:",
+          "action": null,
+          "image": "https://assets.infosecurity-magazine.com/webpage/og/8224bb3b-30c6-428c-ac32-a69bf0873ef8.jpg",
+          "sources": [
+            {
+              "url": "https://www.infosecurity-magazine.com/news/cisa-alert-danfoss-critical-flaw/",
+              "label": "Infosecurity Mag"
+            }
+          ],
+          "url": "https://www.infosecurity-magazine.com/news/cisa-alert-danfoss-critical-flaw/",
+          "pubDate": "2026-11-26T14:15:00.000Z"
+        },
+        {
+          "title": "Google Cloud Requires AI Agents to Access Workspace Through Approved Methods",
+          "cve": null,
+          "severity": "high",
+          "score": 52,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Signal de veille — Help Net Security.\n\nGoogle introduces AI agent security controls across Workspace and Cloud, including access restrictions and human approval policies.\n\nThe measures include dedicated agent identities, human approval controls for sensitive operations, prompt injection screening, and restrictions on how third-party AI tools access and process organizational data.\n\nThe company also announced the general availability of its Workspace Model Context Protocol (MCP) servers and comm…",
+          "detail": "Signal de veille — Help Net Security.\n\nGoogle introduces AI agent security controls across Workspace and Cloud, including access restrictions and human approval policies.\n\nThe measures include dedicated agent identities, human approval controls for sensitive operations, prompt injection screening, and restrictions on how third-party AI tools access and process organizational data.\n\nThe company also announced the general availability of its Workspace Model Context Protocol (MCP) servers and command-line interface (CLI), along with new requirements for AI agents connecting to its productivity services.\n\n“Policy checks, data boundaries, and human confirmation have to live in the request path,” Chandu Thota , VP of Engineering at Google Workspace, and Brad Calder , President of Google Cloud Platform and SRE, wrote .\n\nUnder the new Workspace AI Tools Addendum, AI agents must connect through Google’s Workspace MCP servers or CLI. Technical enforcement is scheduled to begin on February 1, 2027, while conventional applications can continue using existing REST APIs.\n\nThe MCP servers support Gmail, Google Drive, Docs, Sheets, Slides, Calendar, Chat, and Tasks, with support for Google Keep planned. Agent requests are checked against organizational permissions, DLP policies, and classification labels.\n\nThe Workspace CLI supports locally deployed agents and terminal-based automation through scoped OAuth authentication.",
+          "action": null,
+          "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/05/10114938/google-ai-robot.webp",
+          "sources": [
+            {
+              "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+              "label": "Help Net Security"
+            },
+            {
+              "url": "https://www.infosecurity-magazine.com/news/google-cloud-ai-agents-workspace/",
+              "label": "Infosecurity Mag"
+            }
+          ],
+          "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+          "pubDate": "2026-11-26T13:15:00.000Z"
+        },
+        {
+          "title": "Black Friday TerraMaster : jusqu’à 30 % de remise sur les NAS et boîtiers de stockage sur Amazon",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nBlack Friday TerraMaster : jusqu'au 30 novembre, NAS et boîtiers de stockage jusqu'à -30 % sur Amazon.fr. Le NAS F2-425 passe à 255,99 € au lieu de 319,99 €.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Ma…",
+          "detail": "Signal de veille — IT-Connect.\n\nBlack Friday TerraMaster : jusqu'au 30 novembre, NAS et boîtiers de stockage jusqu'à -30 % sur Amazon.fr. Le NAS F2-425 passe à 255,99 € au lieu de 319,99 €.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Bons Plans » Black Friday TerraMaster : jusqu’à 30 % de remise sur les NAS et boîtiers de stockage sur Amazon Bons Plans Black Friday TerraMaster : jusqu’à 30 % de remise sur les NAS et boîtiers de stockage sur Amazon 26/11/2026 La Rédaction 0 commentaire Black Friday , Bon plan , Hardware , Matériel , NAS , TerraMaster À l'occasion du Black Friday, TerraMaster baisse les prix de ses NAS et de ses boîtiers de stockage externes sur Amazon.fr, jusqu'au 30 novembre 2026. Les remises atteignent 20 % sur la plupart des modèles et 30 % sur le boîtier USB4 D1 SSD Plus. Du NAS deux baies pour la maison au modèle quatre baies avec trois emplacements M.2 NVMe et deux ports 5 GbE, voici les meilleures offres à ne pas manquer.\n\nTerraMaster est un fabricant spécialisé dans le stockage présent sur le marché depuis 2010. Sa gamme couvre aussi bien les NAS, pilotés par son système maison TOS, que les boîtiers externes à brancher directement sur un ordinateur (type DAS). Nous avons déjà testé plusieurs de leurs produits sur IT-Connect, notamment le NAS TerraMaster F8 SSD , le F4 SSD et le F2-423 .\n\nAvant de choisir, il faut savoir quel usage vous visez. Un NAS se connecte au réseau local : il centralise les données et les",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/11/BlackFriday-TERRAMASTER-IT-CONNECT.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/bon-plan-terramaster-black-friday-2026/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/bon-plan-terramaster-black-friday-2026/",
+          "pubDate": "2026-11-26T17:08:59.000Z"
+        },
+        {
+          "title": "AdGuard Home passe en version 1.0 : découvrez la nouvelle interface !",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nAdGuard Home passe en version 1.0 avec une interface reconstruite et Cloudflare comme DNS par défaut à la place de Quad9. Voici ce qu'il faut savoir.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel R…",
+          "detail": "Signal de veille — IT-Connect.\n\nAdGuard Home passe en version 1.0 avec une interface reconstruite et Cloudflare comme DNS par défaut à la place de Quad9. Voici ce qu'il faut savoir.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Logiciel - OS » AdGuard Home passe en version 1.0 : découvrez la nouvelle interface ! Logiciel - OS AdGuard Home passe en version 1.0 : découvrez la nouvelle interface ! 26/11/2026 Florian BURNEL 0 commentaire cloudflare , DNS , Open Source Vous utilisez AdGuard Home pour bloquer les publicités sur votre réseau ? Après des années passées sur la branche 0.X, la solution vient enfin de passer en version 1.0, avec une interface entièrement reconstruite. Le DNS utilisé par défaut change lui aussi, en raison du départ de Quad9 de France. Voici ce qu'il faut savoir.\n\nIl y a quelques jours, AdGuard a publié la version 1.0 d'AdGuard Home . Pour rappel, AdGuard Home est un serveur DNS open source qui filtre les requêtes de tous les appareils du réseau (PC, smartphones, TV, etc.), afin de bloquer les publicités, les traqueurs et les sites malveillants, sans rien installer sur chaque machine. Si vous ne l'avez jamais déployé, j'avais détaillé son installation dans mon tutoriel sur AdGuard Home .\n\nCette version 1.0 n'est pas qu'un changement de numéro. D'après AdGuard, l'ancienne interface rendait difficile l'ajout de fonctionnalités majeures sans risquer de casser les installations existantes. L'équipe s'est do",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/11/adguard-home-v1.0-nouveautes.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/adguard-home-1-0-nouvelle-interface-dns-cloudflare/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/adguard-home-1-0-nouvelle-interface-dns-cloudflare/",
+          "pubDate": "2026-11-26T17:00:00.000Z"
+        },
+        {
+          "title": "Windows NTLM Security Update Causes Authentication Failures in Third-Party Apps and Devices",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — GBHackers.\n\nMicrosoft has confirmed that Windows security updates released on or after November 10, 2026, can cause authentication failures in some third-party applications and devices that rely on NT LAN Manager (NTLM). Affected products can include authentication proxy servers, single sign-on (SSO) solutions, and application packaging tools.",
+          "detail": "Signal de veille — GBHackers.\n\nMicrosoft has confirmed that Windows security updates released on or after November 10, 2026, can cause authentication failures in some third-party applications and devices that rely on NT LAN Manager (NTLM). Affected products can include authentication proxy servers, single sign-on (SSO) solutions, and application packaging tools. Microsoft documented the issue in KB5135557 after rolling out [&#8230;] The post Windows NTLM Security Update Causes Authentication Failures in Third-Party Apps and Devices appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://gbhackers.com/windows-ntlm-security-update-causes-authentication-failures/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/windows-ntlm-security-update-causes-authentication-failures/",
+          "pubDate": "2026-11-26T12:10:20.000Z"
+        },
+        {
+          "title": "Claude : les artefacts peuvent désormais être installés comme des applications sur Windows et Mac",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nAnthropic lance Install as app : les artefacts de Claude s'installent comme des applications Mac et Windows, avec un accès complet possible à l'ordinateur.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Maté…",
+          "detail": "Signal de veille — IT-Connect.\n\nAnthropic lance Install as app : les artefacts de Claude s'installent comme des applications Mac et Windows, avec un accès complet possible à l'ordinateur.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Web » Claude : les artefacts peuvent désormais être installés comme des applications sur Windows et Mac Web Claude : les artefacts peuvent désormais être installés comme des applications sur Windows et Mac 26/11/2026 Florian BURNEL 0 commentaire Claude , IA , Mac , Windows Un outil créé par l'IA d'Anthropic sous forme d'artefact peut désormais être installé comme une véritable application de bureau sur Windows et macOS. Elles sont enregistrées avec leur propre icône et leur propre fenêtre. Avec votre accord, certaines peuvent même obtenir un accès complet à votre ordinateur.\n\nMardi soir, Anthropic a annoncé sur X une nouvelle fonction baptisée Install as app pour l'application Claude. Elle permet de transformer un artefact en application installée sur macOS ou Windows, directement depuis Claude Desktop (version 6.28899.0 ou supérieure). Cette nouveauté est proposée en bêta sur toutes les offres, payantes ou gratuites.\n\nPour rappel, les artefacts sont les pages, tableaux de bord et petits outils interactifs que Claude peut créer au fil d'une conversation. Jusqu'ici, ils s'ouvraient uniquement dans Claude et pouvaient être partagés avec un tiers via un lien.\n\nTout part d'une conversation : on dem",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/11/Claude-install-as-app-novembre-2026.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/claude-artefacts-applications-mac-windows/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/claude-artefacts-applications-mac-windows/",
+          "pubDate": "2026-11-26T08:29:23.000Z"
+        },
+        {
+          "title": "Proxmox 9.3 adds production snapshots for SAN-backed VMs",
+          "cve": null,
+          "severity": "high",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Help Net Security.\n\nProxmox Virtual Environment 9.3 adds production support for snapshots on shared LVM storage over iSCSI and Fibre Channel SANs. The open-source virtualization platform also gives each guest an identity that survives migration, backup and restore. If your VMs sit on a SAN, you can now snapshot them before a risky change in a setup the vendor supports for production.",
+          "detail": "Signal de veille — Help Net Security.\n\nProxmox Virtual Environment 9.3 adds production support for snapshots on shared LVM storage over iSCSI and Fibre Channel SANs. The open-source virtualization platform also gives each guest an identity that survives migration, backup and restore. If your VMs sit on a SAN, you can now snapshot them before a risky change in a setup the vendor supports for production. The snapshots work as volume chains on thick-provisioned LVM, the layer that carves SAN disks into &#8230; More &#8594; The post Proxmox 9.3 adds production snapshots for SAN-backed VMs appeared first on Help Net Security .",
+          "action": null,
+          "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/11/26070602/proxmox-93-1200.webp",
+          "sources": [
+            {
+              "url": "https://www.helpnetsecurity.com/2026/11/26/proxmox-9-3-adds-production-snapshots-for-san-backed-vms/",
+              "label": "Help Net Security"
+            }
+          ],
+          "url": "https://www.helpnetsecurity.com/2026/11/26/proxmox-9-3-adds-production-snapshots-for-san-backed-vms/",
+          "pubDate": "2026-11-26T06:07:23.000Z"
+        },
+        {
+          "title": "Signature NTLM : les mises à jour de novembre 2026 perturbent l’authentification sur Windows",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nDepuis les mises à jour Windows de novembre 2026, l'authentification NTLM peut échouer dans certains cas, notamment avec les proxys et certains SSO.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Ré…",
+          "detail": "Signal de veille — IT-Connect.\n\nDepuis les mises à jour Windows de novembre 2026, l'authentification NTLM peut échouer dans certains cas, notamment avec les proxys et certains SSO.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Actu Cybersécurité » Signature NTLM : les mises à jour de novembre 2026 perturbent l’authentification sur Windows Actu Cybersécurité Signature NTLM : les mises à jour de novembre 2026 perturbent l’authentification sur Windows 26/11/2026 Florian BURNEL 0 commentaire Microsoft , Mise à jour , NTLM , Windows Depuis l'installation des mises à jour Windows de novembre 2026, l'authentification peut échouer sur certains postes. Microsoft a confirmé un nouveau problème lié au durcissement de la signature NTLM. Qui est réellement concerné ? Voici ce qu'il faut savoir !\n\nIl y a quelques jours, Microsoft a ajouté un nouveau problème connu à sa documentation intitulée \"Améliorations de la sécurité de la signature NTLM dans Windows\" , ce qui fait écho à la mise à jour de sécurité du 10 novembre 2026. Une fois cette mise à jour installée, un poste Windows peut ne plus réussir à s'authentifier via certains produits tiers qui utilisent NTLM. Microsoft cite d'ailleurs trois familles de produits : les serveurs proxy d'authentification, les solutions SSO et les solutions de packaging d'applications.\n\nPour rappel, ces mises à jour marquent la première phase d'un durcissement de NTLM : un poste Windows propose désormais l",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/11/echec-authentification-ntlm-proxy-sso.png",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/windows-novembre-2026-echec-authentification-ntlm-proxy-sso/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/windows-novembre-2026-echec-authentification-ntlm-proxy-sso/",
+          "pubDate": "2026-11-26T05:17:49.000Z"
+        }
+      ]
+    }
+  ]
+}
