@@ -1,0 +1,953 @@
+{
+  "id": "daily-2026-12-06",
+  "type": "daily",
+  "date": "2026-12-06",
+  "title": "Rapport quotidien - dimanche 6 décembre 2026",
+  "summary": "Sur les dernières 24 heures, la veille recense 17 vulnérabilités critiques, 17 incidents ou compromissions et 10 signaux de fond. Acteurs et produits les plus exposés : Microsoft, Google et Office.",
+  "generatedAt": "2026-12-06T05:01:12.529Z",
+  "sections": [
+    {
+      "id": "vulns",
+      "items": [
+        {
+          "title": "CVE-2026-142685 — The Essential Widgets plugin for WordPress is vulnerable to Privilege Escalation via Admin…",
+          "cve": "CVE-2026-142685",
+          "severity": "critical",
+          "score": 74,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-142685 (score CVSS 9.8).\n\nThe Essential Widgets plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 3.2.1 This is due to the `ew_tags_render_shortcode()` function in `includes/ew-block/blocks/ew-tags/index.php` copying the attacker-supplied `topic_count_scale_callback` shortcode attribute directly into the argument array passed to `wp_tag_cloud()` without any `function_exists()`, `is_callable()`, or all…",
+          "detail": "Vulnérabilité critique CVE-2026-142685 (score CVSS 9.8).\n\nThe Essential Widgets plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 3.2.1 This is due to the `ew_tags_render_shortcode()` function in `includes/ew-block/blocks/ew-tags/index.php` copying the attacker-supplied `topic_count_scale_callback` shortcode attribute directly into the argument array passed to `wp_tag_cloud()` without any `function_exists()`, `is_callable()`, or allowlist check — a validation step that is present in the widget's own `update()` method in `class-ew-tags.php` but was omitted from the shortcode handler. WordPress core's `wp_generate_tag_cloud()` then executes `call_user_func($args['topic_count_scale_callback'], $tag->count)`, invoking any named PHP function with a taxonomy term's post count as the first integer argument. This makes it possible for unauthenticated attackers to supply `topic_count_scale_callback=wp_set_auth_cookie` and arrange for a taxonomy term whose count matches a target user's ID — such as user ID 1 for the default administrator — causing WordPress to mint and set valid authentication cookies for that account, granting the attacker full administrative access. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-269",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142685",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-142685/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142685",
+          "pubDate": "2026-12-05T10:17:34.993Z"
+        },
+        {
+          "title": "CVE-2026-145672 — BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106…",
+          "cve": "CVE-2026-145672",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-145672 (score CVSS 10).\n\nBerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file path that the proxy reads and sends to an attacker-chosen URL.",
+          "detail": "Vulnérabilité critique CVE-2026-145672 (score CVSS 10).\n\nBerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file path that the proxy reads and sends to an attacker-chosen URL. Remote attackers can exfiltrate /proc/self/environ to obtain LITELLM_MASTER_KEY and provider API keys, gaining full admin access to the proxy.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-73",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-145672/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
+          "pubDate": "2026-12-06T01:18:30.943Z"
+        },
+        {
+          "title": "CVE-2026-145659 — ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-…",
+          "cve": "CVE-2026-145659",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-145659 (score CVSS 9.8).\n\nARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach unapproved addresses.",
+          "detail": "Vulnérabilité critique CVE-2026-145659 (score CVSS 9.8).\n\nARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach unapproved addresses.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-918",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-145659/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
+          "pubDate": "2026-12-06T01:18:28.877Z"
+        },
+        {
+          "title": "CVE-2026-145650 — pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malici…",
+          "cve": "CVE-2026-145650",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-145650 (score CVSS 10).\n\npnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, letting attackers overwrite files such as git hooks for code execution.",
+          "detail": "Vulnérabilité critique CVE-2026-145650 (score CVSS 10).\n\npnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, letting attackers overwrite files such as git hooks for code execution.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-22",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-145650/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650",
+          "pubDate": "2026-12-06T01:18:27.100Z"
+        },
+        {
+          "title": "CVE-2026-144994 — A security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected b…",
+          "cve": "CVE-2026-144994",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-144994 (score CVSS 10).\n\nA security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.",
+          "detail": "Vulnérabilité critique CVE-2026-144994 (score CVSS 10).\n\nA security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-77, CWE-78",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144994",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-144994/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144994",
+          "pubDate": "2026-12-05T18:17:13.453Z"
+        },
+        {
+          "title": "CVE-2026-144993 — A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by thi…",
+          "cve": "CVE-2026-144993",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-144993 (score CVSS 9.9).\n\nA vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used.",
+          "detail": "Vulnérabilité critique CVE-2026-144993 (score CVSS 9.9).\n\nA vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used.\n\nScore CVSS : 9.9\n\nType de faiblesse (CWE) : CWE-77, CWE-78",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144993",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-144993/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144993",
+          "pubDate": "2026-12-05T17:17:25.827Z"
+        },
+        {
+          "title": "CVE-2026-144991 — A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the…",
+          "cve": "CVE-2026-144991",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-144991 (score CVSS 9.9).\n\nA vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized.",
+          "detail": "Vulnérabilité critique CVE-2026-144991 (score CVSS 9.9).\n\nA vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized.\n\nScore CVSS : 9.9\n\nType de faiblesse (CWE) : CWE-77, CWE-78",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144991",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-144991/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144991",
+          "pubDate": "2026-12-05T17:17:25.487Z"
+        },
+        {
+          "title": "CVE-2026-144990 — A vulnerability was found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This impacts the fun…",
+          "cve": "CVE-2026-144990",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-144990 (score CVSS 10).\n\nA vulnerability was found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This impacts the function NTPSyncWithHost in the library lib/cste_modules/system.so. The manipulation of the argument hostTime results in os command injection. The attack can be executed remotely. The exploit has been made public and could be used.",
+          "detail": "Vulnérabilité critique CVE-2026-144990 (score CVSS 10).\n\nA vulnerability was found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This impacts the function NTPSyncWithHost in the library lib/cste_modules/system.so. The manipulation of the argument hostTime results in os command injection. The attack can be executed remotely. The exploit has been made public and could be used.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-77, CWE-78",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144990",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-144990/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144990",
+          "pubDate": "2026-12-05T16:18:28.053Z"
+        },
+        {
+          "title": "CVE-2026-144988 — A vulnerability has been found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This affects th…",
+          "cve": "CVE-2026-144988",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-144988 (score CVSS 10).\n\nA vulnerability has been found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This affects the function Form_Login of the file /bin/lighttpd. The manipulation of the argument authCode leads to improper authentication. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used.",
+          "detail": "Vulnérabilité critique CVE-2026-144988 (score CVSS 10).\n\nA vulnerability has been found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This affects the function Form_Login of the file /bin/lighttpd. The manipulation of the argument authCode leads to improper authentication. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used.\n\nScore CVSS : 10\n\nType de faiblesse (CWE) : CWE-287",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144988",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-144988/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144988",
+          "pubDate": "2026-12-05T16:18:27.787Z"
+        },
+        {
+          "title": "CVE-2026-144937 — A vulnerability has been found in Tenda AC5 03.03.14.11. Affected is the function app_set_…",
+          "cve": "CVE-2026-144937",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-144937 (score CVSS 9.9).\n\nA vulnerability has been found in Tenda AC5 03.03.14.11. Affected is the function app_set_ucloud_info_manage_en of the component ucloud. Such manipulation leads to stack-based buffer overflow. The attack can be executed remotely.",
+          "detail": "Vulnérabilité critique CVE-2026-144937 (score CVSS 9.9).\n\nA vulnerability has been found in Tenda AC5 03.03.14.11. Affected is the function app_set_ucloud_info_manage_en of the component ucloud. Such manipulation leads to stack-based buffer overflow. The attack can be executed remotely.\n\nScore CVSS : 9.9\n\nType de faiblesse (CWE) : CWE-119, CWE-121",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144937",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-144937/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144937",
+          "pubDate": "2026-12-05T15:17:33.103Z"
+        },
+        {
+          "title": "CVE-2026-142640 — The FireBox – WooCommerce Popup Builder, Exit Intent Popup, Email Optin & Cart Abandonment…",
+          "cve": "CVE-2026-142640",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-142640 (score CVSS 9.8).\n\nThe FireBox – WooCommerce Popup Builder, Exit Intent Popup, Email Optin & Cart Abandonment plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 3.1.17 This is due to the `[fboxNavigationMenu]` and `[firebox.navigationMenu]` shortcode handler, `Shortcodes::NavigationMenu()`, applying only `sanitize_text_field()` to the attacker-supplied `fallback_cb` attribute — which strips HTML…",
+          "detail": "Vulnérabilité critique CVE-2026-142640 (score CVSS 9.8).\n\nThe FireBox – WooCommerce Popup Builder, Exit Intent Popup, Email Optin & Cart Abandonment plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 3.1.17 This is due to the `[fboxNavigationMenu]` and `[firebox.navigationMenu]` shortcode handler, `Shortcodes::NavigationMenu()`, applying only `sanitize_text_field()` to the attacker-supplied `fallback_cb` attribute — which strips HTML tags but preserves bare WordPress function names — before passing the value directly to `wp_nav_menu()`, which invokes it via `call_user_func()` when no matching menu is found, with no capability check, allowlist, or callable validation applied at any point in the execution path. This makes it possible for unauthenticated attackers to gain control of an Administrator-level account by supplying arbitrary WordPress function names such as `wp_maybe_auto_update` or `edit_user` as the `fallback_cb` attribute value and chaining multiple shortcode invocations to load privileged administrative functions and modify account credentials. Exploitation requires `do_shortcode()` to process attacker-supplied text, which WordPress core does wherever it renders the core Search block: the search term is written into the block's markup before shortcodes in that markup are processed. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account. Exploitation by unauthenticated attackers requires that the core Search block is displayed in a widget area (one of the default widgets on classic themes) or in post or page content. Where no such Search block is displayed, the vulnerability requires attackers with contributor-level access and above, who can place the shortcode in a post.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-269",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142640",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-142640/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142640",
+          "pubDate": "2026-12-05T10:17:34.797Z"
+        },
+        {
+          "title": "CVE-2026-145654 — Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows …",
+          "cve": "CVE-2026-145654",
+          "severity": "critical",
+          "score": 58,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-145654 (score CVSS 9.6).\n\nObot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual server profiles, and API key scopes.",
+          "detail": "Vulnérabilité critique CVE-2026-145654 (score CVSS 9.6).\n\nObot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual server profiles, and API key scopes.\n\nScore CVSS : 9.6\n\nType de faiblesse (CWE) : CWE-863",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-145654/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654",
+          "pubDate": "2026-12-06T01:18:27.903Z"
+        },
+        {
+          "title": "NSA urges immediate transition to PQC amid AI-driven encryption threats",
+          "cve": null,
+          "severity": "critical",
+          "score": 49,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique affectant Office.\n\nThe National Security Agency (NSA) has issued an advisory urging national security system owners, operators and vendors to immediately accelerate their transition to post-quantum cryptography (PQC). In a separate joint statement, the NSA, CISA and Office of the National Cyber Director confirmed that advanced AI models have demonstrated capabilities to solve previously unsolved mathematical problems with implications for encryption.",
+          "detail": "Vulnérabilité critique affectant Office.\n\nThe National Security Agency (NSA) has issued an advisory urging national security system owners, operators and vendors to immediately accelerate their transition to post-quantum cryptography (PQC). In a separate joint statement, the NSA, CISA and Office of the National Cyber Director confirmed that advanced AI models have demonstrated capabilities to solve previously unsolved mathematical problems with implications for encryption. While officials do not believe these advances pose an immediate, widespread threat to existing cryptography, they are calling for accelerated modernization across government and industry. The NSA specifically highlighted firmware signatures and hardware roots of trust as areas of concern, warning that cryptographic protections embedded in devices may be difficult or impossible to update during their operational lifetimes. The agency recommends identifying cryptographic dependencies, verifying vendors' post-quantum readiness and developing migration plans for existing equipment, including hardware replacement where necessary. Experts with Liquibase, Finite State, Black Hills Information Security, Divergent Labs and Secure.com offer perspectives on the matter. Ryan McCurdy, Vice President of Marketing, Liquibase “The joint warning from some of the world's largest technology companies reinforces an important reality: organizations cannot afford to wait",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/nsa-urges-immediate-transition-to-pqc-amid-ai-driven-encryption-threats.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/nsa-urges-immediate-transition-to-pqc-amid-ai-driven-encryption-threats.html",
+          "pubDate": "2026-12-06T05:01:00.763Z"
+        },
+        {
+          "title": "U.S. CISA adds Microsoft Azure API and Ping Identity PingIDM flaws to its Known Exploited Vulnerabilities catalog",
+          "cve": "CVE-2026-80325",
+          "severity": "critical",
+          "score": 49,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-80325 affectant Microsoft.\n\nU.S. Cybersecurity and Infrastructure Security Agency (CISA) adds Microsoft Azure API and Ping Identity PingIDM flaws to its Known Exploited Vulnerabilities catalog. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) added the following Microsoft Azure API and Ping Identity PingIDM flaws to its Known Exploited Vulnerabilities (KEV) catalog .",
+          "detail": "Vulnérabilité critique CVE-2026-80325 affectant Microsoft.\n\nU.S. Cybersecurity and Infrastructure Security Agency (CISA) adds Microsoft Azure API and Ping Identity PingIDM flaws to its Known Exploited Vulnerabilities catalog. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) added the following Microsoft Azure API and Ping Identity PingIDM flaws to its Known Exploited Vulnerabilities (KEV) catalog . CVE-2026-80325 Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability CVE-2026-80326 Ping Identity PingIDM Improper Preservation of Permissions Vulnerability CVE-2026-139934 Microsoft Azure API Management Incorrect Authorization Vulnerability The first flaw, tracked as CVE-2026-80325 (CVSS score of 9.3), is an incorrect permission assignment vulnerability affecting Ping Identity PingIDM, formerly known as ForgeRock Identity Management. The flaw allows an authenticated user with low-level privileges to exploit policy object validation to execute arbitrary scripts on the Identity Management server, potentially gaining unauthorized control over the application. The vulnerability affects several PingIDM releases, including versions 8.1.x, 8.0.x and 7.5.x, as well as older branches. Ping Identity has provided updated releases and configuration guidance to address the issue. However, neither CISA nor Ping Identity has disclosed indicators of compromise, affected victims or information identifying t",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://securityaffairs.com/wp-content/uploads/2020/07/CISA.jpeg",
+          "sources": [
+            {
+              "url": "https://securityaffairs.com/204704/hacking/u-s-cisa-adds-microsoft-azure-api-and-ping-identity-pingidm-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+              "label": "Security Affairs"
+            },
+            {
+              "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://securityaffairs.com/204704/hacking/u-s-cisa-adds-microsoft-azure-api-and-ping-identity-pingidm-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+          "pubDate": "2026-12-05T11:01:05.000Z"
+        },
+        {
+          "title": "Multiples vulnérabilités dans Synacor Zimbra Collaboration (04 décembre 2026)",
+          "cve": null,
+          "severity": "high",
+          "score": 39,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité élevée affectant Linux.\n\nDe multiples vulnérabilités ont été découvertes dans Synacor Zimbra Collaboration. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données. Voir en ligne : https://www.cert.cyber.gouv.fr/avis...",
+          "detail": "Vulnérabilité élevée affectant Linux.\n\nDe multiples vulnérabilités ont été découvertes dans Synacor Zimbra Collaboration. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données. Voir en ligne : https://www.cert.cyber.gouv.fr/avis...",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/multiples-vulnerabilites-dans-spip-04-decembre-2026.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/multiples-vulnerabilites-dans-spip-04-decembre-2026.html",
+          "pubDate": "2026-12-06T05:01:00.763Z"
+        },
+        {
+          "title": "Cybersécurité : l'État mobilise 200 millions d'euros pour renforcer la protection de la Nation et préparer les défis technologiques de demain",
+          "cve": null,
+          "severity": "critical",
+          "score": 34,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Vulnérabilité critique.\n\nParis, le 4 décembre 2026 N°1286 Face à l'augmentation des cyberattaques, le Gouvernement renforce son action pour protéger les données des Français, les services essentiels à leur quotidien et les entreprises. Le premier ministre a présenté un plan gouvernemental de renforcement de la cybersécurité qui s'inscrit dans la continuité de la Stratégie nationale de cybersécurité 2026-2030.",
+          "detail": "Vulnérabilité critique.\n\nParis, le 4 décembre 2026 N°1286 Face à l'augmentation des cyberattaques, le Gouvernement renforce son action pour protéger les données des Français, les services essentiels à leur quotidien et les entreprises. Le premier ministre a présenté un plan gouvernemental de renforcement de la cybersécurité qui s'inscrit dans la continuité de la Stratégie nationale de cybersécurité 2026-2030. Ce plan fixe trois priorités : accélérer la sécurisation des données des Français et des systèmes d'information de l'État ; renforcer la protection des équipements et des services essentiels à la vie quotidienne, et la résilience de l'économie française ; et enfin investir dans les capacités technologiques et industrielles nécessaires à la souveraineté numérique de la France. A cette fin, l'enveloppe supplémentaire de 200 millions d'euros mobilisée dans le cadre de France 2030 a été précisée. Ces investissements s'articulent autour de deux axes principaux. 1. 130 millions pour faire de l'intelligence artificielle un levier majeur de la cybersécurité L'intelligence artificielle transforme profondément la cybersécurité. Si elle permet aux attaquants de conduire des opérations plus rapides et sophistiquées, elle offre aussi de nouveaux moyens pour anticiper les menaces, détecter les vulnérabilités et réagir aux attaques. L'ambition de l'État est de placer la France à la pointe de cette transformation",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://www.globalsecuritymag.fr/local/cache-vignettes/L287xH151/11bc1069318ec06f7af5e8f7849300-5c6fd.jpg",
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/cybersecurite-l-etat-mobilise-200-millions-d-euros-pour-renforcer-la-protection.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/cybersecurite-l-etat-mobilise-200-millions-d-euros-pour-renforcer-la-protection.html",
+          "pubDate": "2026-12-06T05:01:00.762Z"
+        },
+        {
+          "title": "Acronis alerte sur une nouvelle faille de sécurité exploitée par des hackers",
+          "cve": null,
+          "severity": "high",
+          "score": 24,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Vulnérabilité élevée.\n\nAcronis, acteur majeur des solutions de sauvegarde et de protection des données, alerte sur une faille de sécurité activement exploitée par des hackers.\n\nFaille Mis à jour le 5 décembre 2026 à 7h52 Acronis alerte sur une nouvelle faille de sécurité exploitée par des hackers Acronis, acteur majeur des solutions de sauvegarde et de protection des données, alerte sur une faille de sécurité activement exploitée par des hackers.",
+          "detail": "Vulnérabilité élevée.\n\nAcronis, acteur majeur des solutions de sauvegarde et de protection des données, alerte sur une faille de sécurité activement exploitée par des hackers.\n\nFaille Mis à jour le 5 décembre 2026 à 7h52 Acronis alerte sur une nouvelle faille de sécurité exploitée par des hackers Acronis, acteur majeur des solutions de sauvegarde et de protection des données, alerte sur une faille de sécurité activement exploitée par des hackers. Référencée sous l&rsquo;identifiant CVE-2026-87887, cette vulnérabilité touche les extensions Acronis Backup destinées aux interfaces d&rsquo;administration cPanel, WHM et Plesk, largement utilisées dans le secteur de l&rsquo;hébergement web. Elle permet à un attaquant distant d&rsquo;accéder à des informations sensibles sans disposer d&rsquo;un compte ni avoir à s&rsquo;authentifier.\n\nDans un bulletin de sécurité publié le 3 décembre 2026, Acronis confirme avoir détecté l&rsquo;exploitation de cette vulnérabilité dans le cadre d&rsquo;attaques ciblées contre des installations utilisant son extension pour cPanel et WHM. L&rsquo;entreprise n&rsquo;a toutefois pas communiqué le nombre de victimes, l&rsquo;identité des attaquants ou la nature exacte des données compromises.\n\nÉvaluée à 7,5 sur 10 sur l&rsquo;échelle de gravité CVSS, la vulnérabilité résulte d&rsquo;un défaut de contrôle des autorisations. Son exploitation ne nécessite ni identifiants, ni privilèges particuliers, ni interaction avec un utilisateur légitime.\n\nLes extensions concernées permettent aux hébergeurs et aux administrateurs de serveurs de connecter leurs infrastructures à Acronis Cyber Protect Cloud afin de sauvegarder et de restaurer différents éléments :\n\nLa sensibilité de ces outils tient notamment à leur position au sein des infrastructures informatiques",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_4494.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/acronis-faille-cve-2026-87887/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/acronis-faille-cve-2026-87887/",
+          "pubDate": "2026-12-05T06:52:27.000Z"
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "items": [
+        {
+          "title": "SUPERYACHTSCREW — rançongiciel h4x0r LAaB (IO)",
+          "cve": null,
+          "severity": "news",
+          "score": 73,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel h4x0r LAaB. Pays : IO. Secteur : Hospitality. Status: Exposed | Deadline: 2026-11-27 21:46 +0100 | What is exposed (data inventory) Class Volume Sensitivity Notes Candidates (identity) 41 records High (GDPR art.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel h4x0r LAaB.\n\nPays : IO.\n\nSecteur : Hospitality.\n\nStatus: Exposed | Deadline: 2026-11-27 21:46 +0100 | What is exposed (data inventory) Class Volume Sensitivity Notes Candidates (identity) 41 records High (GDPR art. 4, 9) name, email, position, nationality, city, geolocation (IP-derived), status, check-in Candidate direct emails 36 High Personal Gmail/Yahoo/Live + third-party recruiters (e.g., Fraser Yachts, MarineMax) Total unique emails (all datasets) 82 High directly contactable Named yacht owners 41 Critical HNWIs; confidential and highly reputationally sensitive data ↳ with RUSSIA flag 8 Critical e.g., Mordashov, Abramovich, Melnichenko, Skoch, Sechin, Burlakov (summer)… ↳ with flag...",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/U1VQRVJZQUNIVFNDUkVXQGg0eDByIExBYUI=",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/U1VQRVJZQUNIVFNDUkVXQGg0eDByIExBYUI=",
+          "pubDate": "2026-12-05T09:09:21.439Z"
+        },
+        {
+          "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+          "cve": null,
+          "severity": "critical",
+          "score": 72,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Hacker News.\n\nHackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them.",
+          "detail": "Incident de sécurité rapporté par The Hacker News.\n\nHackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiY4OONl7PoCaw_4ZU7ft1xIr3ZQ4e1Xzbw4vigJ9jlY_IVIuqX1R4E2WCwnJdSuL6x4v8rfx9r3OQ7AqXJB1cpPd3LyoGhv2eNbO7oDkgTfUbLtO7DKKloy42hRX36XOIrRfcpfOor86dKMbLA9XL8Hiu4RjBPeMS4dQJ22Db78KSZqy9xOe8eOtINGw4/s1600/fbi-ai.png",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+          "pubDate": "2026-12-05T17:28:53.000Z"
+        },
+        {
+          "title": "BreachForums leak was copied on handover day in August, not stolen in November",
+          "cve": null,
+          "severity": "high",
+          "score": 68,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par Security Affairs.\n\nRansomnews says the bf.st BreachForums dump was copied on 11 August, not in a November breach, as a new admin took over. Check the file, not the claim. The BreachForums database that a rival forum published on 1 December wasn&#8217;t stolen in November. The files say it was copied on 11 August, the day the old administrator handed the site to someone else. Ransomnews went through the package and built a timeline that contradicts the leaker&#8217;s story.",
+          "detail": "Incident de sécurité rapporté par Security Affairs.\n\nRansomnews says the bf.st BreachForums dump was copied on 11 August, not in a November breach, as a new admin took over. Check the file, not the claim. The BreachForums database that a rival forum published on 1 December wasn&#8217;t stolen in November. The files say it was copied on 11 August, the day the old administrator handed the site to someone else. Ransomnews went through the package and built a timeline that contradicts the leaker&#8217;s story. The leaker posts as &#8220;diencracked&#8221; and runs Breached, a competing forum. He wrote that his group broke into bf.st &#8220;in retaliation against the clone forum&#8221; and gave 29 November as the date, according to The Cyber Express, which cited KELA&#8217;s finding that Breached is run by Diencracked with the TeamPCP crew. &#8220;Nothing in the package dates from November.&#8221; The package contains a 319 MB ZIP file with the forum&#8217;s PHP code and a 1.48 GB SQL database. The forum runs MyBB 1.8.40 and uses 37 plugins spread across 2,519 files. The database contains 128 tables, 342,808 user accounts and 1,308,777 posts. These figures match data published by SOCRadar on 2 December. The information is also consistent across the database tables, leading Ransomnews to consider the dump genuine. Interestingly, one plugin turns the forum into a casino. The database records 343 roulette games played using forum credits",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://securityaffairs.com/wp-content/uploads/2026/12/image-8.png",
+          "sources": [
+            {
+              "url": "https://securityaffairs.com/204734/security/breachforums-leak-was-copied-on-handover-day-in-august-not-stolen-in-november.html",
+              "label": "Security Affairs"
+            }
+          ],
+          "url": "https://securityaffairs.com/204734/security/breachforums-leak-was-copied-on-handover-day-in-august-not-stolen-in-november.html",
+          "pubDate": "2026-12-05T14:03:53.000Z"
+        },
+        {
+          "title": "Opération Lotus, anatomie d’une fausse fuite de données",
+          "cve": null,
+          "severity": "news",
+          "score": 68,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nOpération Lotus de ZATAZ révèle comment une fausse fuite de données passe des forums pirates aux alertes sur X.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userloc…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nOpération Lotus de ZATAZ révèle comment une fausse fuite de données passe des forums pirates aux alertes sur X.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > Divers > Opération Lotus, anatomie d’une fausse fuite de données Actualités Divers Internet Clandestin (darknet) Piratage Opération Lotus, anatomie d’une fausse fuite de données dernière mise à jour : 05/12/2026 14:28 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 17 heures Il y a 17 heures Partager 11 minutes de lecture Partager Deux heures après sa publication sur un forum pirate, une base de données inventée par ZATAZ faisait déjà l’objet d’alertes sur X. Quatre heures après, 16 messages étaient envoyés au pot de miel. Certains interlocuteurs voulaient de l’aide à trouver d’autres bases de données ou vendre les prochaines découvertes en exclusivité. Nous avons créé une entreprise fictive, un personnage et une prétendue base de données volée pour suivre le trajet d’une revendication de fuite. Baptisée opération Lotus , l’enquête de zataz s’appuie sur cinq versions d’une même annonce, chacune",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/phipop_dataleak.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/operation-lotus-anatomie-dune-fausse-fuite-de-donnees/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/operation-lotus-anatomie-dune-fausse-fuite-de-donnees/",
+          "pubDate": "2026-12-05T12:28:06.000Z"
+        },
+        {
+          "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+          "cve": null,
+          "severity": "news",
+          "score": 67,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Hacker News.\n\nA previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics",
+          "detail": "Incident de sécurité rapporté par The Hacker News.\n\nA previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3Ij24NZkLaPJ1UFRAK1MPoJWxxMRq3wKSkyEGv14iTp7BwITcBDXPnV_uazWpsc-rMCdxrqHAV60QepErGGJDmBGcIqn9eksw0BeyBBF3mD-w6TOPvemv1XSZgIzFb83IuVptoseaFd_6FlUKMMwfn978yS8uTIa99R5oCVLh3ulSNS0WIPiIQvPvtPmL/s1600/apple-spyware.png",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+          "pubDate": "2026-12-05T05:55:22.000Z"
+        },
+        {
+          "title": "UK to ban ransomware payments by public sector, critical infrastructure operators",
+          "cve": null,
+          "severity": "critical",
+          "score": 64,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par Global Sec Mag.\n\nThe UK government has announced plans to ban ransomware payments by public sector organizations and critical national infrastructure operators, including hospitals, schools, local councils, power stations and transport providers. Organizations that violate the ban could face sanctions or financial penalties. The ban would also cover data extortion attacks in which criminals demand payment without encrypting systems.",
+          "detail": "Incident de sécurité rapporté par Global Sec Mag.\n\nThe UK government has announced plans to ban ransomware payments by public sector organizations and critical national infrastructure operators, including hospitals, schools, local councils, power stations and transport providers. Organizations that violate the ban could face sanctions or financial penalties. The ban would also cover data extortion attacks in which criminals demand payment without encrypting systems. Under the proposed legislation, medium and large organizations would be required to report ransomware incidents within 72 hours of discovery and submit a follow-up report after 28 days. Organizations not covered by the payment ban would be required to notify the government within 24 hours of making a ransom payment. The measures will form part of the government's forthcoming National Cyber Action Plan and National Security Bill. An expert with Black Hills Information Security offers perspective on the matter. John Strand, Owner, Black Hills Information Security “I think this particular bill is well-intentioned but not very well thought out. It's very easy on this side of a breach to say we're never going to pay a ransom, we're never going to pay criminals, and we're never going to pay terrorists.\" ㅤ \"It's a completely different conversation when you have tens of thousands of citizens freezing in the middle of winter because critical infrastructure has been shut down",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/uk-to-ban-ransomware-payments-by-public-sector-critical-infrastructure.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/uk-to-ban-ransomware-payments-by-public-sector-critical-infrastructure.html",
+          "pubDate": "2026-12-06T05:01:00.764Z"
+        },
+        {
+          "title": "GL.iNet admits using reverse shells on routers during breach response",
+          "cve": null,
+          "severity": "news",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par BleepingComputer.\n\nGL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious.\n\nCritical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules\n\nDevice-code phishing campaign plants rogue devices in 305 Entra tenants\n\nDoorDash discloses data breach caused by AI-powered cyberattack\n\nMicrosoft: Recent Windows updates cause…",
+          "detail": "Incident de sécurité rapporté par BleepingComputer.\n\nGL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious.\n\nCritical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules\n\nDevice-code phishing campaign plants rogue devices in 305 Entra tenants\n\nDoorDash discloses data breach caused by AI-powered cyberattack\n\nMicrosoft: Recent Windows updates cause boot issues on some PCs\n\nAnthropic, OpenAI confirm flaws in cryptography securing the internet\n\nGL.iNet admits using reverse shells on routers during breach response",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/22/routers-kvms.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+          "pubDate": "2026-12-05T15:05:15.000Z"
+        },
+        {
+          "title": "Hunza Group — rançongiciel lamashtu (PK)",
+          "cve": null,
+          "severity": "news",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel lamashtu. Pays : PK. Secteur : Other. With more than four and a half decades of experience across a diverse suite of residential and commercial properties under its belt, Hunza Group is trusted by homeowners in the region for its high-quality homes and service excellence. Our outstanding",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel lamashtu.\n\nPays : PK.\n\nSecteur : Other.\n\nWith more than four and a half decades of experience across a diverse suite of residential and commercial properties under its belt, Hunza Group is trusted by homeowners in the region for its high-quality homes and service excellence. Our outstanding",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/victims/7d6177176a5bab25c42b4b0ad9d41a27.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/TXVkYWpheWEgR3JvdXAgQmVyaGFkQGxhbWFzaHR1",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/TXVkYWpheWEgR3JvdXAgQmVyaGFkQGxhbWFzaHR1",
+          "pubDate": "2026-12-05T19:40:12.047Z"
+        },
+        {
+          "title": "Leware Construction Company of Florida — rançongiciel akira (États-Unis)",
+          "cve": null,
+          "severity": "news",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel akira. Pays : États-Unis. Secteur : Manufacturing. Leware Construction Company is a Florida bridge contractor specializing in major bridge constr uction: intermediate bridges, prestressed piling, prestressed beams, pile driving, sheet pilin g installation, heavy civil bridge work, marine construction, repair/rehabilitation, and deck overlays. Here is the access to 30gb of corporate data.",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nVictime revendiquée par le groupe de rançongiciel akira.\n\nPays : États-Unis.\n\nSecteur : Manufacturing.\n\nLeware Construction Company is a Florida bridge contractor specializing in major bridge constr\nuction: intermediate bridges, prestressed piling, prestressed beams, pile driving, sheet pilin\ng installation, heavy civil bridge work, marine construction, repair/rehabilitation, and deck \noverlays.\n\nHere is the access to 30gb of corporate data. Employee personal information (DLs, SSNs), contr\nacts and agreements, client info and so on.\n\nClick the download button.\n\nYou will find several password-free archives. Click on any of them to start the download.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/ransomware.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/VU5LTk9XTiAtIFVuaXRlZCBTdGF0ZXNAVmV4eSBSYW5zb213YXJl",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/VU5LTk9XTiAtIFVuaXRlZCBTdGF0ZXNAVmV4eSBSYW5zb213YXJl",
+          "pubDate": "2026-12-05T16:40:46.000Z"
+        },
+        {
+          "title": "BrixHub, trois mises en examen pour des données volées",
+          "cve": null,
+          "severity": "news",
+          "score": 59,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nAffaire BrixHub : trois mises en examen. Les enquêtes de ZATAZ éclairent les usages des lookups et le risque de doxxing.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Communit…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nAffaire BrixHub : trois mises en examen. Les enquêtes de ZATAZ éclairent les usages des lookups et le risque de doxxing.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Userlock Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > cyber actualité > BrixHub, trois mises en examen pour des données volées Actualités cyber actualité Divers éducation cybersécurité Internet Clandestin (darknet) Piratage BrixHub, trois mises en examen pour des données volées dernière mise à jour : 05/12/2026 10:56 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 20 heures Il y a 20 heures Partager 7 minutes de lecture Partager Quatre hommes de 15 à 21 ans ont été interpellés dans l’enquête sur BrixHub, un moteur de recherche qui rendait consultables des données personnelles issues de cyberattaques. Le parquet de Paris a confirmé les interpellations des 24 et 25 novembre 2026, révélées par France Inter le 4 décembre. Trois suspects majeurs ont été mis en examen, dont un placé en détention provisoire. Selon les éléments du parquet rapportés par la radio, ce Lookup regroupait plus de 9 milliards d’enregistrements issus de plus de 500 fites",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/BrixHub_busted.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/brixhub-trois-mises-en-examen-pour-des-donnees-volees/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/brixhub-trois-mises-en-examen-pour-des-donnees-volees/",
+          "pubDate": "2026-12-05T08:56:13.000Z"
+        },
+        {
+          "title": "Hackers Deploy New PhantomNet Backdoor to Target Government and Enterprise Networks",
+          "cve": null,
+          "severity": "news",
+          "score": 58,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par GBHackers.\n\nHackers deployed an updated PhantomNet backdoor in Russia’s HelloNet espionage campaign, using a WebAssembly loader to maintain access and modular plugins to execute commands and transfer files. Kaspersky researchers Anton Kargin and Konstantin Isakov identified the variant at fewer than ten Russian organizations, all in government, science, or education.",
+          "detail": "Incident de sécurité rapporté par GBHackers.\n\nHackers deployed an updated PhantomNet backdoor in Russia’s HelloNet espionage campaign, using a WebAssembly loader to maintain access and modular plugins to execute commands and transfer files. Kaspersky researchers Anton Kargin and Konstantin Isakov identified the variant at fewer than ten Russian organizations, all in government, science, or education. Enterprise victims were confirmed in the [&#8230;] The post Hackers Deploy New PhantomNet Backdoor to Target Government and Enterprise Networks appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://gbhackers.com/wp-content/uploads/2026/12/hackers-deploy-new-phantomnet-backdoor-to-target-government-and-enterprise-networks1-6b13cf020fc73.webp",
+          "sources": [
+            {
+              "url": "https://gbhackers.com/new-phantomnet-backdoor/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/new-phantomnet-backdoor/",
+          "pubDate": "2026-12-05T08:46:10.000Z"
+        },
+        {
+          "title": "La Boîte à Pizza : 21 000 commandes diffusées par un hacker",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLa Boîte à Pizza, enseigne française de restauration spécialisée dans la livraison de pizzas, fait l'objet d'une importante fuite de données revendiquée\n\nAttaque Mis à jour le 5 décembre 2026 à 18h08 La Boîte à Pizza : 21 000 commandes diffusées par un hacker La Boîte à Pizza, enseigne française de restauration spécialisée dans la livraison de pizzas, fait l&rsquo;objet d&rsquo;une importante fuite de données revendiquée par le hacker Chimera.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLa Boîte à Pizza, enseigne française de restauration spécialisée dans la livraison de pizzas, fait l'objet d'une importante fuite de données revendiquée\n\nAttaque Mis à jour le 5 décembre 2026 à 18h08 La Boîte à Pizza : 21 000 commandes diffusées par un hacker La Boîte à Pizza, enseigne française de restauration spécialisée dans la livraison de pizzas, fait l&rsquo;objet d&rsquo;une importante fuite de données revendiquée par le hacker Chimera. Le 5 décembre 2026, le cybercriminel a diffusé une archive contenant des informations attribuées aux clients de la chaîne. Cyberattaque.org s&rsquo;est procuré les fichiers et a procédé à leur analyse : 21 707 enregistrements, 21 703 adresses email distinctes et des informations concernant 27 restaurants ont été identifiés. Plus inquiétant, certains fichiers contiennent des adresses de livraison accompagnées de codes d&rsquo;accès à des immeubles et de renseignements permettant de localiser précisément les logements.\n\nCréée en 1986, La Boîte à Pizza est une enseigne française de restauration rapide spécialisée dans les pizzas gourmandes, proposées en livraison, à emporter ou sur place. Présente dans plusieurs régions françaises, elle permet notamment aux clients de commander directement depuis son site Internet. Les informations nécessaires au traitement des commandes comprennent les coordonnées des acheteurs et, pour les livraisons, leurs adresses.\n\nLe samedi 5 décembre 2026, à 17 h 45, le hacker Chimera publie une archive intitulée « 21K LABOITEAPIZZA.COM ». Il revendique 21 709 lignes de données, 21 703 adresses email et 21 493 numéros de téléphone.\n\nL&rsquo;examen du fichier CSV obtenu par Cyberattaque.org permet d&rsquo;établir un bilan légèrement différent : 21 707 enregis",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_4506.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/la-boite-a-pizza-21-000-commandes-diffusees-par-un-hacker/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/la-boite-a-pizza-21-000-commandes-diffusees-par-un-hacker/",
+          "pubDate": "2026-12-05T17:05:07.000Z"
+        },
+        {
+          "title": "Xerox : les QR codes de ses imprimantes renvoient vers du porno",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nIl suffisait de scanner le QR code d'une imprimante pour obtenir une assistance technique. Désormais, celui-ci peut conduire vers un site pornographique.\n\ncyberactu Mis à jour le 5 décembre 2026 à 16h34 Xerox : les QR codes de ses imprimantes renvoient vers du porno Il suffisait de scanner le QR code d&rsquo;une imprimante pour obtenir une assistance technique. Désormais, celui-ci peut conduire vers un site pornographique.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nIl suffisait de scanner le QR code d'une imprimante pour obtenir une assistance technique. Désormais, celui-ci peut conduire vers un site pornographique.\n\ncyberactu Mis à jour le 5 décembre 2026 à 16h34 Xerox : les QR codes de ses imprimantes renvoient vers du porno Il suffisait de scanner le QR code d&rsquo;une imprimante pour obtenir une assistance technique. Désormais, celui-ci peut conduire vers un site pornographique. Le géant américain Xerox a confirmé, le 1er décembre 2026, un incident pour le moins embarrassant concernant certaines de ses imprimantes installées au Royaume-Uni. En cause : un ancien nom de domaine laissé à l&rsquo;abandon, récupéré par un tiers, mais toujours référencé sur des équipements professionnels en circulation. Une situation d&rsquo;autant plus préoccupante que le prestataire à l&rsquo;origine de ces étiquettes intervenait notamment dans des établissements scolaires.\n\nFin novembre 2026, plusieurs signalements ont fait état d&rsquo;un comportement inhabituel des QR codes apposés sur certaines imprimantes Xerox au Royaume-Uni. Initialement destinés à faciliter les demandes d&rsquo;assistance technique, ces codes renvoient désormais, selon les témoignages recueillis, vers un site diffusant du contenu pornographique en langue chinoise ( arenagroupservice(.)net ).\n\nUne organisation disposant de plusieurs centaines d&rsquo;imprimantes Xerox aurait notamment été alertée par un technicien de la marque, qui lui aurait recommandé de retirer les autocollants concernés de ses équipements.\n\nLes QR codes n&rsquo;ont pourtant pas besoin d&rsquo;avoir été physiquement modifiés pour que leur destination change. Le problème se situe au niveau du nom de domaine vers lequel ils pointent, dont Xerox ne possè",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/xerox-hack.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/xerox-les-qr-codes-de-ses-imprimantes-renvoient-vers-du-porno/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/xerox-les-qr-codes-de-ses-imprimantes-renvoient-vers-du-porno/",
+          "pubDate": "2026-12-05T15:00:00.000Z"
+        },
+        {
+          "title": "« Une cyberattaque majeure chaque semaine » : Bill Gates annonce des années noires pour la cybersécurité",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nUne cyberattaque majeure chaque semaine, et ce pendant plusieurs années. C&#8217;est le scénario particulièrement inquiétant évoqué par Bill... L’article « Une cyberattaque majeure chaque semaine » : Bill Gates annonce des années noires pour la cybersécurité est apparu en premier sur Cyberattaque.org .",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nUne cyberattaque majeure chaque semaine, et ce pendant plusieurs années. C&#8217;est le scénario particulièrement inquiétant évoqué par Bill... L’article « Une cyberattaque majeure chaque semaine » : Bill Gates annonce des années noires pour la cybersécurité est apparu en premier sur Cyberattaque.org .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/bill-gates-cyberattaque-axios-2.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/une-cyberattaque-majeure-chaque-semaine-bill-gates-annonce-des-annees-noires-pour-la-cybersecurite/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/une-cyberattaque-majeure-chaque-semaine-bill-gates-annonce-des-annees-noires-pour-la-cybersecurite/",
+          "pubDate": "2026-12-05T09:00:47.000Z"
+        },
+        {
+          "title": "Conscio Technologies lance Sensiwave V4",
+          "cve": null,
+          "severity": "high",
+          "score": 49,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Global Sec Mag.\n\nPionnier français de la sensibilisation à la cybersécurité, Conscio Technologies conjugue innovation technologique, expertise pédagogique et accompagnement humain pour transformer la sensibilisation à la cybersécurité. Dans ce contexte, l'éditeur annonce le lancement de Sensiwave V4, une nouvelle génération de sa plateforme SaaS intégrant l'intelligence artificielle au cœur de la conception, du déploiement et du pilotage des campagnes de sensibilisation.",
+          "detail": "Incident de sécurité rapporté par Global Sec Mag.\n\nPionnier français de la sensibilisation à la cybersécurité, Conscio Technologies conjugue innovation technologique, expertise pédagogique et accompagnement humain pour transformer la sensibilisation à la cybersécurité. Dans ce contexte, l'éditeur annonce le lancement de Sensiwave V4, une nouvelle génération de sa plateforme SaaS intégrant l'intelligence artificielle au cœur de la conception, du déploiement et du pilotage des campagnes de sensibilisation. Acteur historique sur le marché, Conscio Technologies revendique une approche différenciante : mettre l'intelligence artificielle au service de 20 ans de savoir-faire en cybersécurité et en pédagogie, nourris par l'expérience de plus de 400 clients. Avec Sensiwave V4, l'éditeur entend faire évoluer la sensibilisation vers une approche davantage pilotée par les résultats, où chaque action contribue à renforcer durablement les comportements de sécurité. L'objectif est de permettre aux entreprises de mener les bonnes actions, auprès des bonnes populations, au bon moment, tout en mesurant leur impact et en simplifiant le travail des équipes de cybersécurité. Cinq innovations pour une sensibilisation plus intelligente et plus efficace Le S.I.A (Sensiwave Intelligent Assistant), l'assistant IA pour piloter la sensibilisation Véritable copilote awareness, SIA accompagne la création, le lancement et l'analyse des campagnes. Grâce à une",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.globalsecuritymag.fr/local/cache-vignettes/L495xH260/c3b777440453845b7d02954e088b8f-817f7.jpg",
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/conscio-technologies-lance-sensiwave-v4.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/conscio-technologies-lance-sensiwave-v4.html",
+          "pubDate": "2026-12-06T05:01:00.761Z"
+        },
+        {
+          "title": "Avis de l'ANSSI sur les publications récentes concernant les avancées permises par l'IA et leur impact sur la cryptographie",
+          "cve": null,
+          "severity": "critical",
+          "score": 45,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Global Sec Mag.\n\nPublié le vendredi 4 décembre 2026 Ces derniers jours, plusieurs publications ([5, 9, 10]) font état d'avancées sur la résolution de problèmes mathématiques qui constituent les fondements de mécanismes cryptographiques déployés ou en cours de déploiement. Elles s'inscrivent dans un contexte général d'avancées spectaculaires réalisées dans le domaine des mathématiques par des modèles d'IA.",
+          "detail": "Incident de sécurité rapporté par Global Sec Mag.\n\nPublié le vendredi 4 décembre 2026 Ces derniers jours, plusieurs publications ([5, 9, 10]) font état d'avancées sur la résolution de problèmes mathématiques qui constituent les fondements de mécanismes cryptographiques déployés ou en cours de déploiement. Elles s'inscrivent dans un contexte général d'avancées spectaculaires réalisées dans le domaine des mathématiques par des modèles d'IA. En l'état actuel de nos connaissances, ces résultats n'auraient pas d'implication pratique immédiate, mais ils incitent à poursuivre la migration post-quantique, en l'accompagnant de mesures de précaution déjà mises en avant par l'ANSSI. Dans cet objectif, l'ANSSI appelle à poursuivre les travaux de recherche académiques sur la sécurité des mécanismes cryptographiques post-quantiques et, d'autre part, à recourir à l'hybridation entre des mécanismes cryptographiques éprouvés et des mécanismes post-quantiques standardisés. En effet, il est probable que certains mécanismes cryptographiques sur lesquels repose la sécurité de nos usages numériques voient leur sécurité être affaiblie, soit au travers de l'apparition d'un ordinateur quantique suffisamment performant, soit par des avancées permises par l'amélioration des modèles d'IA, soit par la poursuite de travaux de recherche académiques, voire une alliance des trois. Dans ce contexte incertain, il est plus important que jamais de développer la cr",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.globalsecuritymag.fr/local/cache-vignettes/L159xH83/3e589079f1a9d96e4f15c3838a74c8-70878.jpg",
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/avis-de-l-anssi-sur-les-publications-recentes-concernant-les-avancees-permises.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/avis-de-l-anssi-sur-les-publications-recentes-concernant-les-avancees-permises.html",
+          "pubDate": "2026-12-06T05:01:00.762Z"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "items": [
+        {
+          "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nAnthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet.\n\nCritical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules\n\nDevice-code phishing campaign plants rogue devices in 305 Entra tenants\n\nDoorDash discloses data breach caused by AI-powered cyberattack\n\nMicrosoft: Recent Windows updates cause boot issues on some PCs\n\nAnthropic, OpenAI con…",
+          "detail": "Signal de veille — BleepingComputer.\n\nAnthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet.\n\nCritical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules\n\nDevice-code phishing campaign plants rogue devices in 305 Entra tenants\n\nDoorDash discloses data breach caused by AI-powered cyberattack\n\nMicrosoft: Recent Windows updates cause boot issues on some PCs\n\nAnthropic, OpenAI confirm flaws in cryptography securing the internet\n\nGL.iNet admits using reverse shells on routers during breach response",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/hl-images/2022/05/12/ai-cybersecurity-hacker.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+              "label": "BleepingComputer"
+            },
+            {
+              "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+          "pubDate": "2026-12-05T19:29:11.000Z"
+        },
+        {
+          "title": "CTM360: Fake Google Play and App Store pages push casino scams",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nCritical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules\n\nDevice-code phishing campaign plants rogue devices in 305 Entra tenants\n\nDoorDash discloses data breach caused by AI-powered cyberattack\n\nMicrosoft: Recent Windows updates cause boot issues on some PCs\n\nAnthropic, OpenAI confirm flaws in cryptography securing the internet\n\nGL.iNet admits using reverse shells on routers during breach response",
+          "detail": "Signal de veille — BleepingComputer.\n\nCritical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules\n\nDevice-code phishing campaign plants rogue devices in 305 Entra tenants\n\nDoorDash discloses data breach caused by AI-powered cyberattack\n\nMicrosoft: Recent Windows updates cause boot issues on some PCs\n\nAnthropic, OpenAI confirm flaws in cryptography securing the internet\n\nGL.iNet admits using reverse shells on routers during breach response",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/posts/2026/12/04/ctm360-famebait.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+          "pubDate": "2026-12-05T14:10:19.000Z"
+        },
+        {
+          "title": "British Spy Chief Warns of AI’s ‘Catastrophic Risks’ and Cyber Disruption Ahead",
+          "cve": null,
+          "severity": "culture",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — SecurityWeek.\n\nBritain’s spy chief warned of “potentially catastrophic risks” surrounding artificial intelligence and said the world should prepare for “broad, complex cyber disruption ahead.”\n\nShe urged developers to open their labs and technologies to testing and keep humans involved in all key decisions.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay…",
+          "detail": "Signal de veille — SecurityWeek.\n\nBritain’s spy chief warned of “potentially catastrophic risks” surrounding artificial intelligence and said the world should prepare for “broad, complex cyber disruption ahead.”\n\nShe urged developers to open their labs and technologies to testing and keep humans involved in all key decisions.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.\n\nSecurityWeek’s Cyber AI & Automation Summit pushes the boundaries of security discussions by exploring the implications and applications of predictive AI, machine learning, and automation in modern cybersecurity programs.\n\nJoin to learn the four levels of architecting security into the agentic SDLC – from securing the code your developers' agents write to running a coordinated system of security agents you've built yourself.\n\nMatthew Martin is Chief Information Security and Privacy Officer at Western Carolina University. (Sravish Sridhar)",
+          "action": null,
+          "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg",
+          "sources": [
+            {
+              "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/",
+              "label": "SecurityWeek"
+            }
+          ],
+          "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/",
+          "pubDate": "2026-12-05T18:48:22.000Z"
+        },
+        {
+          "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+          "cve": null,
+          "severity": "culture",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — The Hacker News.\n\nGoogle Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a",
+          "detail": "Signal de veille — The Hacker News.\n\nGoogle Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a",
+          "action": null,
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgczSftYv401DpiIjdny_9cqjVpNHCO7HH9vfHvW8EJTDYJOSYeYT7qgIZaDTF0HsTdPnNo5CLYtChhjXREwmuSMxGXuvjCW9VvLzqKU22X0Oqt-R9usAVbcE7Y-qTHpzB5YRW-auOj_o_1rwl0HnSSGDQ7YBDUmGaMHBKKXNR2X39EaPBDF1Feq_TknWU/s1600/chrome-tls.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+          "pubDate": "2026-12-05T11:17:01.000Z"
+        },
+        {
+          "title": "Hackers Use 1,075 YouTube Videos to Spread Malicious Chrome Extensions Targeting Roblox Players",
+          "cve": null,
+          "severity": "culture",
+          "score": 53,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — GBHackers.\n\nA newly identified 1,075 YouTube videos promoting malicious Chrome extensions disguised as Roblox utilities. Published across 334 channels, the videos amassed 3.57 million views by November 23, 2026, a measure of campaign reach rather than confirmed infections.",
+          "detail": "Signal de veille — GBHackers.\n\nA newly identified 1,075 YouTube videos promoting malicious Chrome extensions disguised as Roblox utilities. Published across 334 channels, the videos amassed 3.57 million views by November 23, 2026, a measure of campaign reach rather than confirmed infections. In a December 4 report, researcher Alexey Bukhteyev said the videos advertised multi-account managers, shaders, and tools for [&#8230;] The post Hackers Use 1,075 YouTube Videos to Spread Malicious Chrome Extensions Targeting Roblox Players appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": null,
+          "image": "https://gbhackers.com/wp-content/uploads/2026/12/hackers-use-1075-youtube-videos-to-spread-malicious-chrome-extensions-targeting-roblox-players-6b13c4bf6858a.webp",
+          "sources": [
+            {
+              "url": "https://gbhackers.com/1075-youtube-videos-malicious-chrome-extensions/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/1075-youtube-videos-malicious-chrome-extensions/",
+          "pubDate": "2026-12-05T08:08:38.000Z"
+        },
+        {
+          "title": "Microsoft Edge to Introduce Merkle Tree Certificates for Post-Quantum Authentication",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — GBHackers.\n\nMicrosoft plans to introduce Merkle Tree Certificates (MTCs) in Edge in early 2027, bringing post-quantum server authentication to HTTPS. In its December 4 announcement, the Edge team also set a March 15, 2027 deadline to stop trusting certificate chains containing a certification authority (CA) certificate with an ECDSA P-256 public key.",
+          "detail": "Signal de veille — GBHackers.\n\nMicrosoft plans to introduce Merkle Tree Certificates (MTCs) in Edge in early 2027, bringing post-quantum server authentication to HTTPS. In its December 4 announcement, the Edge team also set a March 15, 2027 deadline to stop trusting certificate chains containing a certification authority (CA) certificate with an ECDSA P-256 public key. Edge will display a [&#8230;] The post Microsoft Edge to Introduce Merkle Tree Certificates for Post-Quantum Authentication appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": null,
+          "image": "https://gbhackers.com/wp-content/uploads/2026/12/microsoft-edge-to-introduce-merkle-tree-certificates-for-post-quantum-authentication123-6b13ba0a998a5.webp",
+          "sources": [
+            {
+              "url": "https://gbhackers.com/microsoft-edge-merkle-tree-certificates/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/microsoft-edge-merkle-tree-certificates/",
+          "pubDate": "2026-12-05T07:30:44.000Z"
+        },
+        {
+          "title": "Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nMicrosoft explique pourquoi l'Explorateur de fichiers de Windows 11 se fige et dit avoir éliminé environ 80 % des causes de blocage. Voici l'essentiel à savoir.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS…",
+          "detail": "Signal de veille — IT-Connect.\n\nMicrosoft explique pourquoi l'Explorateur de fichiers de Windows 11 se fige et dit avoir éliminé environ 80 % des causes de blocage. Voici l'essentiel à savoir.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Logiciel - OS » Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive Logiciel - OS Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive 05/12/2026 Florian BURNEL 0 commentaire Microsoft , Windows 11 Vous trouvez que l'Explorateur de fichiers de Windows 11 est lent ? Microsoft le reconnaît et affirme avoir éliminé environ 80 % des causes de blocage. Il s'avère que l'Explorateur de fichiers lançait des vérifications sur le réseau et sur le disque là où il ne fallait pas : dans le thread chargé d'afficher son interface.\n\nLors de l'événement Microsoft Ignite 2026, Ian LeGrow, vice-président de Microsoft en charge du Core OS (les fondations techniques de Windows), a coanimé une session intitulée Raising the Bar for Windows Quality: Built with Your Feedback . Pendant la séance de questions-réponses, un administrateur système l'a interrogé sur l'Explorateur de fichiers, dont la lenteur fait partie, selon lui, des principaux reproches des utilisateurs. Il n'a pas tord... Merci à lui d'avoir posé la question.\n\nPour rappel et pour apporter un peu de contexte : en mars 2026, Microsoft s'est eng",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/windows-11-explorateur-fichiers-lent.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/windows-11-explorateur-fichiers-lent-explication-microsoft/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/windows-11-explorateur-fichiers-lent-explication-microsoft/",
+          "pubDate": "2026-12-05T07:00:00.000Z"
+        },
+        {
+          "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+          "cve": null,
+          "severity": "culture",
+          "score": 41,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Signal de veille — Hacker News.\n\n131 points · 49 commentaires sur Hacker News.",
+          "detail": "Signal de veille — Hacker News.\n\n131 points · 49 commentaires sur Hacker News.\n\nLien : https://journals.sagepub.com/doi/10.1177/10949968261487442",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+              "label": "Hacker News"
+            },
+            {
+              "url": "https://news.ycombinator.com/item?id=50773867",
+              "label": "Discussion HN"
+            }
+          ],
+          "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+          "pubDate": "2026-12-05T14:23:49.000Z"
+        },
+        {
+          "title": "Ask HN: How do I reach a human being at Microsoft to fix a problem?",
+          "cve": null,
+          "severity": "culture",
+          "score": 41,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Signal de veille — Hacker News.\n\n53 points · 31 commentaires sur Hacker News.",
+          "detail": "Signal de veille — Hacker News.\n\n53 points · 31 commentaires sur Hacker News.",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://news.ycombinator.com/item?id=50773852",
+              "label": "Hacker News"
+            },
+            {
+              "url": "https://news.ycombinator.com/item?id=50773852",
+              "label": "Discussion HN"
+            }
+          ],
+          "url": "https://news.ycombinator.com/item?id=50773852",
+          "pubDate": "2026-12-05T14:21:32.000Z"
+        },
+        {
+          "title": "Pipedream Cybersecurity Incident",
+          "cve": null,
+          "severity": "culture",
+          "score": 41,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Signal de veille — Hacker News.\n\nWe have contacted all customers with affected credentials. Pipedream connectors remain disabled.\n\nThird-party Computer connectors unavailable Monitoring We have contacted all customers with affected credentials. Pipedream connectors remain disabled.\n\nWe have contacted all customers with affected credentials.",
+          "detail": "Signal de veille — Hacker News.\n\nWe have contacted all customers with affected credentials. Pipedream connectors remain disabled.\n\nThird-party Computer connectors unavailable Monitoring We have contacted all customers with affected credentials. Pipedream connectors remain disabled.\n\nWe have contacted all customers with affected credentials. Pipedream connectors remain disabled.\n\nFollowing a cybersecurity incident at Pipedream, a third-party provider used for certain connectors in Perplexity Computer, we have disabled Pipedream-powered connectors as a precaution while the incident is investigated. Pipedream has also temporarily disabled its service.\n\nUser data and credentials stored on Perplexity are not compromised. Perplexity on the web and in the Perplexity apps, including core Computer functionality, remains available.\n\nLast night we detected malicious activity from static API keys stored on Pipedream’s platform and promptly notified Pipedream. There is no current indication that user OAuth tokens were affected. As a precaution, users who connected static API keys through Pipedream-powered connectors should rotate those keys immediately.\n\nWe are investigating the full scope, which requires Pipedream’s cooperation. We will notify affected users directly, and will update this page as more information becomes available.",
+          "action": null,
+          "image": "https://status.perplexity.com/og-image.png",
+          "sources": [
+            {
+              "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+              "label": "Hacker News"
+            },
+            {
+              "url": "https://news.ycombinator.com/item?id=50770684",
+              "label": "Discussion HN"
+            }
+          ],
+          "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+          "pubDate": "2026-12-05T05:43:42.000Z"
+        }
+      ]
+    }
+  ]
+}
