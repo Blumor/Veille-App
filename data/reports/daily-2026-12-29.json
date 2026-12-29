@@ -1,0 +1,1209 @@
+{
+  "id": "daily-2026-12-29",
+  "type": "daily",
+  "date": "2026-12-29",
+  "title": "Rapport quotidien - mardi 29 décembre 2026",
+  "summary": "Sur les dernières 24 heures, la veille recense 17 vulnérabilités critiques, 50 incidents ou compromissions et 17 signaux de fond. Acteurs et produits les plus exposés : Microsoft, Windows et PHP.",
+  "generatedAt": "2026-12-29T05:01:18.613Z",
+  "sections": [
+    {
+      "id": "vulns",
+      "items": [
+        {
+          "title": "CVE-2026-161356 — DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability i…",
+          "cve": "CVE-2026-161356",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-161356 (score CVSS 9.8).\n\nDRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /login with a valid username such as admin and no password to obtain an authenticated session for accounts without two-factor authentication.",
+          "detail": "Vulnérabilité critique CVE-2026-161356 (score CVSS 9.8).\n\nDRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /login with a valid username such as admin and no password to obtain an authenticated session for accounts without two-factor authentication.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-288",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161356",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-161356/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161356",
+          "pubDate": "2026-12-29T02:25:34.437Z"
+        },
+        {
+          "title": "CVE-2026-160777 — HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication b…",
+          "cve": "CVE-2026-160777",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-160777 (score CVSS 9.8).\n\nHaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import.",
+          "detail": "Vulnérabilité critique CVE-2026-160777 (score CVSS 9.8).\n\nHaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login, to create an Administrator API application, reset administrator passwords, and delete tickets.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-288",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-160777/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+          "pubDate": "2026-12-28T22:19:27.153Z"
+        },
+        {
+          "title": "CVE-2026-161211 — Validator has remote code execution in the checker service through request-supplied schemas",
+          "cve": "CVE-2026-161211",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-161211 affectant nu.validator:validator (maven) (score CVSS 9.8).\n\nValidator has remote code execution in the checker service through request-supplied schemas\n\nThe service’s schema and preset request parameters took arbitrary schema URLs, data: URLs included, and the checker fetched and compiled any schema named that way.",
+          "detail": "Vulnérabilité critique CVE-2026-161211 affectant nu.validator:validator (maven) (score CVSS 9.8).\n\nValidator has remote code execution in the checker service through request-supplied schemas\n\nThe service’s schema and preset request parameters took arbitrary schema URLs, data: URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled — so XPath expressions in the schema could call any Java method, java.lang.Runtime.exec() included. And calls to unparsed-text() in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs.\n\nThe Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that vnu.jar , vnu.war , the vnu-jar npm package, and the Docker image bundle, or Saxon-PE or Saxon-EE. With the nu.validator:validator Maven artifact and the Saxon-HE version its POM declares, Saxon refuses them — but unparsed-text() still reads local files there.\n\nThe command-line checker ( vnu , or java -jar vnu.jar ) isn’t affected by itself: Its --schema option takes schemas from the person running it. But a service that hands untrusted schema URLs to the CLI, or to SimpleDocumentValidator , is affected the same way.\n\nFixed in 26.12.22. The service now uses only the schemas it preloads at startup (from its presets file, and the built-in checkers), and reports “Only built-in schemas are supported.” for any other schema URL (cf8fa88594). And the bundled jing no longer includes Schematron support at all (d604c23c94), so the CLI’s --schema option no longer takes Schematron schemas either. Saxon itself is no longer bundled, or declared as a dependency (f180e4c48f",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+          "sources": [
+            {
+              "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+              "label": "GitHub Advisory"
+            }
+          ],
+          "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+          "pubDate": "2026-12-28T20:30:37.000Z"
+        },
+        {
+          "title": "CVE-2026-160954 — SOGo 2.0.0 before 5.12.13 contains an sql injection vulnerability in recordForEntryWithID:…",
+          "cve": "CVE-2026-160954",
+          "severity": "critical",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-160954 (score CVSS 9.8).\n\nSOGo 2.0.0 before 5.12.13 contains an sql injection vulnerability in recordForEntryWithID: in GCSSessionsFolder.m that allows unauthenticated attackers to inject SQL through an unescaped session key. Attackers can send a crafted authentication cookie processed by SOGoSession valueForSessionKey: to read or modify the SOGo database and authenticate as existing users.",
+          "detail": "Vulnérabilité critique CVE-2026-160954 (score CVSS 9.8).\n\nSOGo 2.0.0 before 5.12.13 contains an sql injection vulnerability in recordForEntryWithID: in GCSSessionsFolder.m that allows unauthenticated attackers to inject SQL through an unescaped session key. Attackers can send a crafted authentication cookie processed by SOGoSession valueForSessionKey: to read or modify the SOGo database and authenticate as existing users.\n\nScore CVSS : 9.8\n\nType de faiblesse (CWE) : CWE-89",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160954",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-160954/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160954",
+          "pubDate": "2026-12-28T17:25:11.970Z"
+        },
+        {
+          "title": "CVE-2026-161347 — Unmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserI…",
+          "cve": "CVE-2026-161347",
+          "severity": "critical",
+          "score": 57,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-161347 (score CVSS 9.1).\n\nUnmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserInfo() that allows unauthenticated attackers to inject SQL through the user_token parameter. Attackers can read any database data, including private bookmarks and password reset tokens, and use reset tokens to take over accounts.",
+          "detail": "Vulnérabilité critique CVE-2026-161347 (score CVSS 9.1).\n\nUnmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserInfo() that allows unauthenticated attackers to inject SQL through the user_token parameter. Attackers can read any database data, including private bookmarks and password reset tokens, and use reset tokens to take over accounts.\n\nScore CVSS : 9.1\n\nType de faiblesse (CWE) : CWE-89",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161347",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-161347/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161347",
+          "pubDate": "2026-12-29T02:25:32.563Z"
+        },
+        {
+          "title": "CVE-2026-160960 — TranslateBooksWithLLMs before 1.8.2 contains a path traversal vulnerability in CheckpointM…",
+          "cve": "CVE-2026-160960",
+          "severity": "critical",
+          "score": 57,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-160960 (score CVSS 9.1).\n\nTranslateBooksWithLLMs before 1.8.2 contains a path traversal vulnerability in CheckpointManager.delete_checkpoint() that allows remote attackers to delete directories via the translation_id URL segment. Attackers using the API token embedded in the unauthenticated index page can send '..' to delete the job and glossary databases, or Windows paths to delete writable directories.",
+          "detail": "Vulnérabilité critique CVE-2026-160960 (score CVSS 9.1).\n\nTranslateBooksWithLLMs before 1.8.2 contains a path traversal vulnerability in CheckpointManager.delete_checkpoint() that allows remote attackers to delete directories via the translation_id URL segment. Attackers using the API token embedded in the unauthenticated index page can send '..' to delete the job and glossary databases, or Windows paths to delete writable directories.\n\nScore CVSS : 9.1\n\nType de faiblesse (CWE) : CWE-22",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160960",
+              "label": "NVD"
+            },
+            {
+              "url": "https://www.cvedetails.com/cve/CVE-2026-160960/",
+              "label": "CVE Details"
+            }
+          ],
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160960",
+          "pubDate": "2026-12-28T17:25:13.593Z"
+        },
+        {
+          "title": "Hollywood-style cyberattacks became a reality in 2026, thanks to AI",
+          "cve": "CVE-2026-142748",
+          "severity": "critical",
+          "score": 54,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-142748.\n\nLaunched in July 2026, ARTEX has only recently come onto the radar. As of December 2026, the offensive framework and cousins like CAIRN, CyberStrikeAI, HexStrike AI, and PentAGI have struck fear into the hearts of defenders everywhere with their ability to find and exploit vulns with minimal human involvement.",
+          "detail": "Vulnérabilité critique CVE-2026-142748.\n\nLaunched in July 2026, ARTEX has only recently come onto the radar. As of December 2026, the offensive framework and cousins like CAIRN, CyberStrikeAI, HexStrike AI, and PentAGI have struck fear into the hearts of defenders everywhere with their ability to find and exploit vulns with minimal human involvement. This month alone, we saw digital intruders use ARTEX and other tools to run lightning-fast, automated attack chains against thousands of internet-facing Microsoft IIS servers, planting web shells on more than 80 US government servers, stealing credentials and other secrets from enterprises, and deploying ransomware and other malware across the globe. “We're in a period of SI-enabled attacks right now, with minimal human involvement, and ARTEX certainly being the most popular,” Michael Machtinger, deputy assistant director in the FBI's Cyber Division, told The Register. The FBI and the rest of the US federal government have been directed by President Trump to call the tech “super intelligence” and “SI” instead of artificial intelligence and AI. “We had been in a transition space where, a couple years ago, we saw malicious cyber actors, be they nation-state or criminal actors, using SI in the way that the rest of the population uses it: to help them write things, to help research things,” Machtinger said. Then, in September 2025, law enforcement and the rest of the world go",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://image.theregister.com/5318372.jpg?imageId=5318372&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335",
+              "label": "The Register"
+            }
+          ],
+          "url": "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335",
+          "pubDate": "2026-12-28T14:01:00.000Z"
+        },
+        {
+          "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "cve": "CVE-2026-139968",
+          "severity": "critical",
+          "score": 49,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique CVE-2026-139968 affectant SonicWall.\n\nCISA has added three new vulnerabilities to its&nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability These types of v…",
+          "detail": "Vulnérabilité critique CVE-2026-139968 affectant SonicWall.\n\nCISA has added three new vulnerabilities to its&nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied. While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizatio",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+              "label": "CISA Advisories"
+            }
+          ],
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "pubDate": "2026-12-28T12:00:00.000Z"
+        },
+        {
+          "title": "Adminer : cette faille critique permet d’exécuter du code depuis la page de connexion",
+          "cve": null,
+          "severity": "critical",
+          "score": 49,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique affectant PHP.\n\nUne faille critique d'Adminer permet d'exécuter du code sur un serveur web, sans mot de passe. PHP, Docker, Debian : voici comment vous protéger.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Résea…",
+          "detail": "Vulnérabilité critique affectant PHP.\n\nUne faille critique d'Adminer permet d'exécuter du code sur un serveur web, sans mot de passe. PHP, Docker, Debian : voici comment vous protéger.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Actu Cybersécurité » Adminer : cette faille critique permet d’exécuter du code depuis la page de connexion Actu Cybersécurité Adminer : cette faille critique permet d’exécuter du code depuis la page de connexion 28/12/2026 Florian BURNEL 0 commentaire Cybersécurité , Docker , PHP , Vulnérabilité Un fichier adminer.php oublié sur un serveur web, et un attaquant peut y exécuter du code sans même se connecter. En cause : une faille critique dans Adminer, un outil de gestion de bases de données très populaire. L'image Docker officielle est elle aussi concernée. On fait le point !\n\nAdminer 6.3.4 est sorti le 25 décembre 2026, et cette version n'a rien d'un cadeau de Noël. Je dirais même que ce n'est pas une mise à jour à laisser de côté. Jakub Vrána, le créateur de l'outil, a publié en parallèle un bulletin de sécurité au sujet de cette vulnérabilité associée à un score CVSS de 9,8 sur 10. Elle n'a pas d'identifiant CVE pour le moment, donc elle est actuellement suivie via la référence GHSA-ppcf-545x-q33p sur GitHub.\n\nPour rappel, Adminer est une alternative à phpMyAdmin qui tient dans un seul fichier PHP. Il prend en charge MySQL, MariaDB, PostgreSQL, SQLite ou encore SQL Server. Son image Docker offi",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/faille-critique-adminer-6-3-4.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/faille-critique-adminer-6-3-4/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/faille-critique-adminer-6-3-4/",
+          "pubDate": "2026-12-28T10:00:00.000Z"
+        },
+        {
+          "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+          "cve": null,
+          "severity": "critical",
+          "score": 49,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique affectant PHP.\n\nA critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists. The advisory, published yesterday on the Cacti project's GitHub page, lists versions 1.2.0 through 1.2.31 as affected, scores the flaw",
+          "detail": "Vulnérabilité critique affectant PHP.\n\nA critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists. The advisory, published yesterday on the Cacti project's GitHub page, lists versions 1.2.0 through 1.2.31 as affected, scores the flaw",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRu1zZP86zhlG2dHeXK22_wWPaHSYJodepm9rMUsV3hpvjcg7yHKThV1zPjuAF2Z6oIavxrQLJpAgGnG_Xv9UDVVdt8Y8LIC55XHKrSi2i9l512JCcTcC4waFiU6H7P8kzcLkxrYGqBInq0PoaSkfVWv57S-MzyF4BXgufqwM1pAIhulBUhefJyb_hYnkp/s1600/1000133272.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+          "pubDate": "2026-12-28T05:46:55.000Z"
+        },
+        {
+          "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+          "cve": null,
+          "severity": "critical",
+          "score": 46,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Vulnérabilité critique.\n\nHalo confirmed limited exploitation of a HaloPSA zero-day that can give attackers admin access to unpatched, self-hosted servers.\n\nHalo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.\n\n\"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an…",
+          "detail": "Vulnérabilité critique.\n\nHalo confirmed limited exploitation of a HaloPSA zero-day that can give attackers admin access to unpatched, self-hosted servers.\n\nHalo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.\n\n\"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of compromise.\"\n\nAt least one organization is assessed to have been impacted by the flaw as of December 28, 2026, managed security platform Huntress said . The exploitation attempts have originated from the following IP addresses -\n\nThe attack leverages a vulnerability known as Halo2Shell (no CVE) that grants administrator access on HaloPSA servers and gives the ability to run commands on the Windows server.\n\nDetails of the flaw were made public by an independent security researcher Sean Bales, prompting the company to shut down its hosted platform on Sunday to secure customers as a precautionary measure. All hosted instances have since been patched and brought back online.\n\n\"From an unauthenticated perspective, this gets you Admin API keys, resets the Admin Password (so you can login), and gets you a shell elevated up to SYSTEM after abusing SeImpersonate and the McpManagementService COM objref trick,\" Bales said in a post on X.",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPxaUQOIcWFYmMpbAc9xiLug0R7W2zdc10q95I2mjt-6q-r8BS-a_wxUzQU_YbdioReNLph2vwgdR8-G6r1uVz_uXktMS1n1K2cBDvYvy-nar4zqy1ZrTkckk-zsrkSWu5F9vFsp3RKpkQX75PYISRitWvtWUC4i7wad2gJ7KEYweeHNuD3v5cyLxotZqU/s1600/halo2shell.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+              "label": "The Hacker News"
+            },
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "pubDate": "2026-12-29T04:18:04.000Z"
+        },
+        {
+          "title": "CVE-2026-161175 — python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
+          "cve": "CVE-2026-161175",
+          "severity": "high",
+          "score": 46,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité élevée CVE-2026-161175 affectant python-arango-async (pip) (score CVSS 8.8).\n\npython-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match\n\nAffected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4).\n\nStandardCollection._build_filter_conditions in arangoasync/collection.py writes each key of the caller's filters dict into the AQL query text:\n\nAt 1.2.4 every field name i…",
+          "detail": "Vulnérabilité élevée CVE-2026-161175 affectant python-arango-async (pip) (score CVSS 8.8).\n\npython-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match\n\nAffected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4).\n\nStandardCollection._build_filter_conditions in arangoasync/collection.py writes each key of the caller's filters dict into the AQL query text:\n\nAt 1.2.4 every field name is passed as a bind parameter ( doc[@filter_field_N] , and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. Dotted keys still resolve nested attributes.\n\nUpgrade to python-arango-async 1.2.4 or later. Until then, do not pass untrusted input as filter field names.\n\nMarkusReadius published to arangodb/python-arango-async Dec 18, 2026 Published by the National Vulnerability Database Dec 28, 2026 Published to the GitHub Advisory Database Dec 28, 2026 Reviewed Dec 28, 2026 Last updated Dec 28, 2026 Severity High 8.8 CVSS overall score This score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS). / 10 CVSS v3 base metrics Attack vector Network Attack complexity Low Privileges required Low User interaction None Scope Unchanged Confidentiality High Integrity High Availability High Learn more about base metrics CVSS v3 base metrics Attack vector: More severe the more the remote (logically and physically) an attacker can be in order to exploit the vulnerability. Attack complexity: More severe for the least complex attacks. Privileges required: More severe if no privileges are required. User interaction: More severe whe",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+          "sources": [
+            {
+              "url": "https://github.com/advisories/GHSA-x376-cmxx-85c7",
+              "label": "GitHub Advisory"
+            }
+          ],
+          "url": "https://github.com/advisories/GHSA-x376-cmxx-85c7",
+          "pubDate": "2026-12-28T19:07:13.000Z"
+        },
+        {
+          "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+          "cve": null,
+          "severity": "critical",
+          "score": 46,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique.\n\nCover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too.",
+          "detail": "Vulnérabilité critique.\n\nCover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too.",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4SrsNjP4rCrZnMpkiEKSU89zcOqaGUKUCj6zd1vZxVHmqiUkyKnfyMrLgdOh-s6CQusq6TXvpfwmIvAU4naHRLzmyrDIbxeUVDmEPp0SE6AbDJVASDLT5qhF9mMi7bwEg5ocEX0UAcHw27YwtRGAR2J6b43hesCeEO9PYQn1MvIyfavHgLXvtXPiWjIJO/s1600/c-recap.png",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+          "pubDate": "2026-12-28T17:00:39.000Z"
+        },
+        {
+          "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+          "cve": null,
+          "severity": "critical",
+          "score": 46,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité critique affectant PaperCut.\n\nPaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek .",
+          "detail": "Vulnérabilité critique affectant PaperCut.\n\nPaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek .",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg",
+          "sources": [
+            {
+              "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+              "label": "SecurityWeek"
+            }
+          ],
+          "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+          "pubDate": "2026-12-28T07:27:09.000Z"
+        },
+        {
+          "title": "CVE-2026-159117 — Forge: Host name check of forge.http ignores the names in subjectAltName",
+          "cve": "CVE-2026-159117",
+          "severity": "high",
+          "score": 43,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Vulnérabilité élevée CVE-2026-159117 affectant node-forge (npm) (score CVSS 7.4).\n\nForge: Host name check of forge.http ignores the names in subjectAltName\n\nName constraints apply to the CN only if a certificate has no DNS names in subjectAltName. pki.verifyCertificateChain() follows this rule, like OpenSSL. The default verify callback of forge.http.createClient() , which forge.xhr uses too, didn't.",
+          "detail": "Vulnérabilité élevée CVE-2026-159117 affectant node-forge (npm) (score CVSS 7.4).\n\nForge: Host name check of forge.http ignores the names in subjectAltName\n\nName constraints apply to the CN only if a certificate has no DNS names in subjectAltName. pki.verifyCertificateChain() follows this rule, like OpenSSL. The default verify callback of forge.http.createClient() , which forge.xhr uses too, didn't. A certificate with the CN victim.example and the DNS name x.attacker.example , issued by a CA that is constrained to x.attacker.example , was valid and accepted for https://victim.example .\n\nThe forge.tls client example in the README had the same check. Applications that copied it are affected in the same way.\n\nWith the fix, the host is compared with the DNS names in subjectAltName, with support for wildcards, and with the CN only if there are none. IP addresses must be in subjectAltName.\n\nPass a verify callback that checks subjectAltName to forge.http.createClient() , forge.xhr or forge.tls.createConnection() . The README of node-forge 1.5.0 has an example.\n\nAffected are applications that use forge.http or forge.xhr with the default verify callback, and forge.tls clients with the check from the README. forge.http and forge.xhr are not part of require('node-forge') .\n\nAn attacker needs a CA certificate, constrained to other names, from a CA that the application trusts, and must be able to intercept the connection. They could then impersonate any host, and read and change the data.",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png",
+          "sources": [
+            {
+              "url": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
+              "label": "GitHub Advisory"
+            }
+          ],
+          "url": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
+          "pubDate": "2026-12-28T21:48:26.000Z"
+        },
+        {
+          "title": "Halo2Shell : une faille critique contraint Halo à couper sa plateforme",
+          "cve": null,
+          "severity": "critical",
+          "score": 34,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Vulnérabilité critique.\n\nEn pleine période de fêtes, l'éditeur britannique Halo Service Solutions a pris la décision radicale de mettre hors ligne l'intégralité de sa plateforme\n\nFaille Mis à jour le 28 décembre 2026 à 9h51 Halo2Shell : une faille critique contraint Halo à couper sa plateforme En pleine période de fêtes, l&rsquo;éditeur britannique Halo Service Solutions a pris la décision radicale de mettre hors ligne l&rsquo;intégralité de sa plateforme hébergée.",
+          "detail": "Vulnérabilité critique.\n\nEn pleine période de fêtes, l'éditeur britannique Halo Service Solutions a pris la décision radicale de mettre hors ligne l'intégralité de sa plateforme\n\nFaille Mis à jour le 28 décembre 2026 à 9h51 Halo2Shell : une faille critique contraint Halo à couper sa plateforme En pleine période de fêtes, l&rsquo;éditeur britannique Halo Service Solutions a pris la décision radicale de mettre hors ligne l&rsquo;intégralité de sa plateforme hébergée. Dimanche 27 décembre 2026, un chercheur en cybersécurité a rendu publique une méthode d&rsquo;exploitation baptisée Halo2Shell, permettant de prendre le contrôle d&rsquo;un serveur vulnérable sans aucune authentification. À peine deux heures après cette publication, Halo annonçait la mise hors ligne de l&rsquo;ensemble de ses instances hébergées à travers le monde.\n\nHalo développe notamment HaloPSA, une solution utilisée par les prestataires de services informatiques (MSP) pour centraliser la gestion des tickets d&rsquo;assistance, des contrats, de la facturation, des équipements et des interventions auprès de leurs clients. L&rsquo;éditeur commercialise également HaloITSM, destiné à la gestion des services informatiques des organisations.\n\nBaptisée Halo2Shell, cette chaîne d&rsquo;exploitation combine plusieurs faiblesses de sécurité permettant à un attaquant distant d&rsquo;exécuter du code sur un serveur vulnérable et d&rsquo;obtenir les privilèges SYSTEM, soit le niveau de privilèges le plus élevé sous Windows.\n\nL&rsquo;exploitation ne nécessite ni compte utilisateur, ni mot de passe, ni intervention humaine. La version 2.250.112 de HaloPSA a notamment été identifiée comme vulnérable par le chercheur, qui attribue à la faille un score de gravité de 9,8 sur 10. Les autres versions non corrigées ne doivent",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_5266.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/halo2shell-une-faille-critique-contraint-halo-a-couper-sa-plateforme/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/halo2shell-une-faille-critique-contraint-halo-a-couper-sa-plateforme/",
+          "pubDate": "2026-12-28T08:51:08.000Z"
+        },
+        {
+          "title": "ROSENBERGER OSI FRANCE : UNE ANNÉE 2026 DYNAMIQUE, PORTÉE PAR LA TRANSFORMATION DU MARCHÉ DES DATA CENTERS",
+          "cve": null,
+          "severity": "high",
+          "score": 24,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Vulnérabilité élevée.\n\nL'essor de l'intelligence artificielle et la course à la très haute densité fibre ont marqué une année de développement et de nouveaux succès commerciaux. Rosenberger Optical Solutions & Infrastructure ( https://osi.rosenberger.com/fr ), fabricant européen de solutions innovantes de câblage et d'infrastructures fibre optique, clôture l'année 2026 sur un bilan positif en France.",
+          "detail": "Vulnérabilité élevée.\n\nL'essor de l'intelligence artificielle et la course à la très haute densité fibre ont marqué une année de développement et de nouveaux succès commerciaux. Rosenberger Optical Solutions & Infrastructure ( https://osi.rosenberger.com/fr ), fabricant européen de solutions innovantes de câblage et d'infrastructures fibre optique, clôture l'année 2026 sur un bilan positif en France. Dans un marché des data centers en pleine évolution, l'entreprise a poursuivi son développement, consolidé ses partenariats historiques et remporté de nouveaux succès auprès de clients séduits par ses solutions innovantes. Team Rosenberger OSI france Lors du Data Center World Paris 2026 Le chiffre d'affaires 2026 affiche une progression de +19% par rapport à 2025, témoignant d'une dynamique commerciale positive. L'intelligence artificielle, un accélérateur de transformation des infrastructures L'essor de l'intelligence artificielle transforme profondément les architectures des data centers et accélère les besoins en connectivité. La croissance annuelle des data centers dédiés à l'IA serait 13 fois supérieure à celle des data centers traditionnels. Par ailleurs, leurs besoins en fibre optique peuvent être jusqu'à 36 fois supérieurs à ceux des racks de serveurs traditionnels. Face à ces évolutions, l'entreprise a accompagné les clients dans la conception et le déploiement d'infrastructures capables de répo",
+          "action": "Vérifier l'exposition du parc et appliquer le correctif éditeur dès sa disponibilité.",
+          "image": "https://www.globalsecuritymag.fr/local/cache-vignettes/L495xH260/810c4e8dcdea319802334544991491-ef9c3.jpg",
+          "sources": [
+            {
+              "url": "https://www.globalsecuritymag.fr/rosenberger-osi-france-une-annee-2026-dynamique-portee-par-la-transformation-du.html",
+              "label": "Global Sec Mag"
+            }
+          ],
+          "url": "https://www.globalsecuritymag.fr/rosenberger-osi-france-une-annee-2026-dynamique-portee-par-la-transformation-du.html",
+          "pubDate": "2026-12-29T05:01:06.375Z"
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "items": [
+        {
+          "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
+          "cve": null,
+          "severity": "news",
+          "score": 76,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nA prominent French law firm whose clients have included Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware group claimed responsibility for the incident.\n\nA prominent French law firm that has represented Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware gro…",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nA prominent French law firm whose clients have included Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware group claimed responsibility for the incident.\n\nA prominent French law firm that has represented Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware group claimed responsibility for the incident.\n\nIn a cybersecurity notice published Saturday on its website, Paris-based Darrois Villey Maillot Brochier (DVMB) said it was working to resolve the incident.\n\n“Protecting client data and upholding professional confidentiality are the firm's top priorities,” DVMB said.\n\nThe company also warned that individuals had been impersonating its partners in an attempt to obtain information or trick recipients into signing documents.\n\nIn a statement to French media, the firm said it had filed a criminal complaint and was contacting its clients directly but declined to provide further details.\n\nThe ransomware group Anubis claimed responsibility for the attack on Thursday, alleging that it had stolen nearly one terabyte of data, including documents related to criminal proceedings, confidential commercial contracts, financial transactions and mergers and acquisitions. The hackers threatened to release the files on December 29.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/Briefcase_b22e074260.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
+          "pubDate": "2026-12-28T14:45:00.000Z"
+        },
+        {
+          "title": "Coinbase confirms security incident after $84 million stolen on Christmas Day",
+          "cve": null,
+          "severity": "news",
+          "score": 75,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nCoinbase suffered a security incident on Christmas that involved the theft of more than $80 million worth of cryptocurrency.\n\nCompany representatives claimed on social media, in responses to posts about the incident, that customer accounts had not been accessed.",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nCoinbase suffered a security incident on Christmas that involved the theft of more than $80 million worth of cryptocurrency.\n\nCompany representatives claimed on social media, in responses to posts about the incident, that customer accounts had not been accessed. Multiple Coinbase spokespersons directed Recorded Future News to the social media comments and did not respond to other questions.\n\nCoinbase CISO Jeff Lunglhofer said the company had “detected a deposit processing bug that was exploited to take a small amount of [Coinbase’s] corporate cash.” There was no impact to customer funds, he said.\n\n“We've patched the bug. We're now pursuing the individuals responsible, and working to recover the funds,” he said.\n\nCoinbase’s support account replied to another post about the theft with a similar comment, saying “corporate cash was taken through a bug in the platform.” The account said the incident did not impact Coinbase’s operations.\n\nThe vast majority of stolen funds were in the stablecoin USDC before being transferred into Ethereum and spread out across dozens of different wallets.\n\nThe company has been repeatedly targeted by hackers and suffered large incidents in 2023 and 2024. The latter incident involved cybercriminals who bribed overseas support agents allegedly in India with cash payments to steal the customer data of about 70,000 people .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/Coinbase_d8f689fd59.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+          "pubDate": "2026-12-28T16:45:00.000Z"
+        },
+        {
+          "title": "University of Arizona delays classes after cyberattack",
+          "cve": null,
+          "severity": "high",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nA cyberattack forced the University of Arizona to shut down most campus systems and delay winter classes.\n\nA cyberattack on Christmas Eve forced the University of Arizona to shut down most campus systems and delay winter classes.\n\nThe incident began on December 24 when the university removed access to all systems that require school-provided IDs and passwords — including Microsoft 365 and several other platforms.\n\nOn Sunday evening, the Tucson-based univer…",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nA cyberattack forced the University of Arizona to shut down most campus systems and delay winter classes.\n\nA cyberattack on Christmas Eve forced the University of Arizona to shut down most campus systems and delay winter classes.\n\nThe incident began on December 24 when the university removed access to all systems that require school-provided IDs and passwords — including Microsoft 365 and several other platforms.\n\nOn Sunday evening, the Tucson-based university said winter session classes will be delayed and campus WiFi is still down.\n\n“The university has mobilized the Critical Incident Response Team to assess potential impact on its operations, including online education, campus facilities and residence halls, events, health services, research, dining, enrollment, finance and human resources,” the university explained .\n\n“While we cannot provide a definitive timeline, our teams are working around the clock with third-party vendors and cyber experts to restore access to university systems as soon as possible.”\n\nThe university did not respond to requests for comment about the nature of the cyberattack. It is the largest university in Arizona, serving more than 54,000 students.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/U_of_Arizona_5e12a8de27.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/arizona-cyberattack-university-ai",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/arizona-cyberattack-university-ai",
+          "pubDate": "2026-12-28T19:15:00.000Z"
+        },
+        {
+          "title": "Cyberattack disrupts access to hundreds of scientific journals",
+          "cve": null,
+          "severity": "high",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nSpringer Nature, which reportedly hosts more than 13 percent of the world’s scientific papers, said in a Sunday press release that there is no evidence that research records have been affected by the breach.\n\nA vast trove of scientific research remains offline four days after a cyber attack was detected on Christmas Eve and there is no sign for when access will be restored.\n\nSpringer Nature, which reportedly hosts more than 13 percent of the world’s scient…",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nSpringer Nature, which reportedly hosts more than 13 percent of the world’s scientific papers, said in a Sunday press release that there is no evidence that research records have been affected by the breach.\n\nA vast trove of scientific research remains offline four days after a cyber attack was detected on Christmas Eve and there is no sign for when access will be restored.\n\nSpringer Nature, which reportedly hosts more than 13 percent of the world’s scientific papers, said in a Sunday press release that there is no evidence that research records have been affected by the breach.\n\nThe company has hired outside cyber experts to investigate the incident and said that upon learning of the breach it “took immediate action to protect data by proactively shutting down multiple systems and platforms.”\n\nAccess will be restored in a “phased approach” starting this week, the press release said.\n\nIn addition to the elite science journal Nature, Springer also owns the open-access BioMed Central portal. The company publishes well over 500 journals across its properties. Visitors attempting to access the journals receive an error message indicating the “backend is unhealthy.”\n\nA spokesperson did not respond to questions about whether Springer has received a ransom demand.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/brain_1_65ffe32af5.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+          "pubDate": "2026-12-28T18:59:00.000Z"
+        },
+        {
+          "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
+          "cve": null,
+          "severity": "news",
+          "score": 70,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Record.\n\nThe fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees.\n\nOne of Europe’s largest hacker gatherings became the target of a cyberattack after an unidentified attacker hijacked the Chaos Computer Club’s communications system, sending thousands of fake security warnings urging participants to stay away from its annual conference in Hamburg.\n\nThe fraudulent emails,…",
+          "detail": "Incident de sécurité rapporté par The Record.\n\nThe fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees.\n\nOne of Europe’s largest hacker gatherings became the target of a cyberattack after an unidentified attacker hijacked the Chaos Computer Club’s communications system, sending thousands of fake security warnings urging participants to stay away from its annual conference in Hamburg.\n\nThe fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees, according to screenshots shared online by recipients.\n\nSome were instructed not to travel to Hamburg, while those already in the city were urged to leave immediately. The messages also claimed that recipients would be denied entry to the conference and included a slogan calling for Palestinian freedom.\n\nThe German hacker association said the warnings were fabricated and that it had found no evidence of data theft. The four-day conference, which began on Sunday at the Hamburg Messe exhibition center, was expected to draw more than 14,000 participants.\n\n“These emails were not written by us. The claims they contain are false, and the warnings are entirely unfounded,” the Chaos Computer Club (CCC) said in a statement on Saturday.\n\nThe attacker exploited an unsecured access point in a system known as Request Tracker, which the organization uses to coordinate events, communicate with speakers and handle support requests.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://cms.therecord.media/uploads/hamburg_414c6d3f75.jpg",
+          "sources": [
+            {
+              "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+              "label": "The Record"
+            }
+          ],
+          "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+          "pubDate": "2026-12-28T17:15:00.000Z"
+        },
+        {
+          "title": "INTERPOL ‘s Operation HAECHI VII Seizes USD 142 Million, Identifies 5,760 Suspects",
+          "cve": null,
+          "severity": "high",
+          "score": 69,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par Security Affairs.\n\nINTERPOL&#8217;s HAECHI VII operation identified 5,760 suspects and seized $142 million in assets across 48 countries in five months. INTERPOL just put a number on five months of global policing against online scams, and it&#8217;s a big one.",
+          "detail": "Incident de sécurité rapporté par Security Affairs.\n\nINTERPOL&#8217;s HAECHI VII operation identified 5,760 suspects and seized $142 million in assets across 48 countries in five months. INTERPOL just put a number on five months of global policing against online scams, and it&#8217;s a big one. Operation HAECHI VII ran from July through November across 48 countries, going after voice phishing, romance scams , sextortion, investment fraud, illegal gambling money laundering, business email compromise and e-commerce fraud. The provisional tally: thousands of suspects identified and well over a hundred million dollars clawed back. &#8220;According to provisional results, authorities worldwide have identified 5,760 suspects and seized approximately USD 142 million in assets during a five-month law enforcement operation targeting transnational cyber-enabled financial crime.&#8221; reads the press release published by Interpol. &#8220;Operation HAECHI VII (July – November 2026) brought together 48 jurisdictions to focus on detecting and disrupting seven types of cyber-enabled financial crimes: voice phishing, romance scams, online sextortion, investment fraud, money laundering associated with illegal online gambling, Business Email Compromise (BEC) fraud and e-commerce fraud.&#8221; That&#8217;s not a small coordination exercise. That&#8217;s 48 governments agreeing on what to chase and actually chasing it together. The breakdown behind",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://securityaffairs.com/wp-content/uploads/2020/01/Interpol-Goldfish-Alpha-operation.jpg",
+          "sources": [
+            {
+              "url": "https://securityaffairs.com/206725/security/interpol-operation-haechi-vii-seizes-usd-142-million-identifies-5760-suspects.html",
+              "label": "Security Affairs"
+            }
+          ],
+          "url": "https://securityaffairs.com/206725/security/interpol-operation-haechi-vii-seizes-usd-142-million-identifies-5760-suspects.html",
+          "pubDate": "2026-12-28T10:52:06.000Z"
+        },
+        {
+          "title": "Japan suspends some online services after My Number Portal breach",
+          "cve": null,
+          "severity": "news",
+          "score": 68,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par BleepingComputer.\n\nJapan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials…",
+          "detail": "Incident de sécurité rapporté par BleepingComputer.\n\nJapan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials\n\nHow to enable Kernel-mode Hardware-enforced Stack Protection in Windows 11\n\nJapan's Digital Agency on Friday disclosed unauthorized access to application systems linked to its My Number Portal, potentially exposing personal information of about 300,000 people, including the national ID numbers of about 9,000.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/japan.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+          "pubDate": "2026-12-28T22:51:08.000Z"
+        },
+        {
+          "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+          "cve": null,
+          "severity": "news",
+          "score": 64,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Hacker News.\n\nCybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"",
+          "detail": "Incident de sécurité rapporté par The Hacker News.\n\nCybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\"",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhet9U4XF9y-7neLhAkXNmHy_Jc-sHzZZTH95ruVsQ-xeLB6gZyg5Mq1tOWAVkMuJlEBn4WWljxeBTzbwkn_LquWjqqyrArRKapJJFZb5vcPRgyjg_Ct2rPUxfwSVQLIylUY5XKQTtkgg_dPz9fBJc0IHVt8fOqHHYYexvXLPyr_E0ITBJTeqIfSxajpRI_/s1600/llm-keys.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+          "pubDate": "2026-12-28T16:27:40.000Z"
+        },
+        {
+          "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+          "cve": null,
+          "severity": "news",
+          "score": 64,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par The Hacker News.\n\nUnknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH",
+          "detail": "Incident de sécurité rapporté par The Hacker News.\n\nUnknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPfKh3PEynMWNKtqWSwcjWNu1YFrbb0kZbQxl5tAR9CRocBRTPbmMBof6XqfRALBtP0gM5DdrSsLPkOC5cHtzZxG2VCuHoBML_d8xTvn88TOqCmyP7WTLycqvB6TnI5Y3uSGPF1HF5XLLzFpBCoUxFLaZRxMRI6uHzYYLDJzbrAvoCnSkN_8C5CHtNrVAp/s1600/adalflow.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+          "pubDate": "2026-12-28T16:09:24.000Z"
+        },
+        {
+          "title": "Coinbase piraté, 45 millions de données à vendre",
+          "cve": null,
+          "severity": "news",
+          "score": 64,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nCoinbase piraté à Noël. ZATAZ découvre la vente de 109 millions de données revendiquées de Coinbase et Binance.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Réseaux…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nCoinbase piraté à Noël. ZATAZ découvre la vente de 109 millions de données revendiquées de Coinbase et Binance.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > Divers > Coinbase piraté, 45 millions de données à vendre Actualités Divers Internet Clandestin (darknet) Piratage Coinbase piraté, 45 millions de données à vendre dernière mise à jour : 28/12/2026 17:58 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 13 heures Il y a 13 heures Partager 10 minutes de lecture Partager Alors que Coinbase confirmait un vol de cryptomonnaies le jour de Noël, ZATAZ découvrait deux offres de vente de données concernant Coinbase et Binance. Le Père Noël n’était visiblement pas le seul à distribuer des cadeaux ce 25 décembre 2026. La plateforme américaine d’échange de cryptomonnaies Coinbase a confirmé avoir été victime d’une attaque informatique dont le préjudice pourrait atteindre 85,6 millions de dollars (80 millions d’euros). Des pirates ont exploité une vulnérabilité logicielle affectant le traitement des dépôts. Au même moment, le service de veille ZATAZ découvrait, dans les espaces",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/coinbase-binance.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/coinbase-pirate-45-millions-de-donnees-a-vendre/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/coinbase-pirate-45-millions-de-donnees-a-vendre/",
+          "pubDate": "2026-12-28T15:58:04.000Z"
+        },
+        {
+          "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+          "cve": null,
+          "severity": "news",
+          "score": 64,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par SecurityWeek.\n\nRogers is warning internet and TV customers in three provinces that hackers may have accessed their contact details and account numbers.\n\nHackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest t…",
+          "detail": "Incident de sécurité rapporté par SecurityWeek.\n\nRogers is warning internet and TV customers in three provinces that hackers may have accessed their contact details and account numbers.\n\nHackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.\n\nSecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead.\n\nJoin to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies\n\nEnterprise marketing platform Yext has appointed Dan Garcia as CISO.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Rogers.jpeg",
+          "sources": [
+            {
+              "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+              "label": "SecurityWeek"
+            }
+          ],
+          "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+          "pubDate": "2026-12-28T05:41:08.000Z"
+        },
+        {
+          "title": "Blackboard confirms security breach behind global LMS outage",
+          "cve": null,
+          "severity": "news",
+          "score": 63,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par BleepingComputer.\n\nBlackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials\n\nHow to enable Kernel-mode…",
+          "detail": "Incident de sécurité rapporté par BleepingComputer.\n\nBlackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials\n\nHow to enable Kernel-mode Hardware-enforced Stack Protection in Windows 11\n\nBlackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/blackboard.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+              "label": "BleepingComputer"
+            },
+            {
+              "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+              "label": "SecurityWeek"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+          "pubDate": "2026-12-28T21:37:41.000Z"
+        },
+        {
+          "title": "Mistral AI discloses breach, asks users to rotate credentials",
+          "cve": null,
+          "severity": "high",
+          "score": 63,
+          "corroboration": 2,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par SecurityWeek.\n\nMistral AI says a hacker accessed some Vibe sandboxes in November, possibly exposing customer source code, files, and stored secrets.\n\nAn intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest thr…",
+          "detail": "Incident de sécurité rapporté par SecurityWeek.\n\nMistral AI says a hacker accessed some Vibe sandboxes in November, possibly exposing customer source code, files, and stored secrets.\n\nAn intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories.\n\nSubscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.\n\nSubscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.\n\nSecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead.\n\nJoin to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies\n\nEnterprise marketing platform Yext has appointed Dan Garcia as CISO.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Mistral.webp",
+          "sources": [
+            {
+              "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+              "label": "SecurityWeek"
+            },
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+          "pubDate": "2026-12-28T15:45:22.000Z"
+        },
+        {
+          "title": "Academic publishing giant Springer Nature hit by cyberattack",
+          "cve": null,
+          "severity": "news",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par BleepingComputer.\n\nAcademic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials\n\nHow to enable Kernel-mode H…",
+          "detail": "Incident de sécurité rapporté par BleepingComputer.\n\nAcademic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials\n\nHow to enable Kernel-mode Hardware-enforced Stack Protection in Windows 11\n\nAcademic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/Springer-Nature-laptop.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+          "pubDate": "2026-12-28T12:23:41.000Z"
+        },
+        {
+          "title": "KKR — rançongiciel Paradox (États-Unis)",
+          "cve": null,
+          "severity": "news",
+          "score": 61,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Incident de sécurité rapporté par ransomware.live.\n\nRansomware.live discovered on 2026-12-29 that KKR has been claimed by Paradox ransomware group\n\nSponsored by Hudson Rock – Use Hudson Rock's free cybercrime intelligence tools to learn how Infostealer infections are leading to ransomware attacks\n\nSession: 057726c909af65969646b040bbbfa5c4df67f5166a33cbac6cd9e1302b0b3ca148\n\nTox: 50DADDED26D859469371938B793456D8210A5AE02DD3C42979F5E52411BCB648F1CA68A5EDE5",
+          "detail": "Incident de sécurité rapporté par ransomware.live.\n\nRansomware.live discovered on 2026-12-29 that KKR has been claimed by Paradox ransomware group\n\nSponsored by Hudson Rock – Use Hudson Rock's free cybercrime intelligence tools to learn how Infostealer infections are leading to ransomware attacks\n\nSession: 057726c909af65969646b040bbbfa5c4df67f5166a33cbac6cd9e1302b0b3ca148\n\nTox: 50DADDED26D859469371938B793456D8210A5AE02DD3C42979F5E52411BCB648F1CA68A5EDE5",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://images.ransomware.live/victims/8b9216f79600405ac30f13eb43f05fa8.png",
+          "sources": [
+            {
+              "url": "https://www.ransomware.live/id/S0tSQFBhcmFkb3g=",
+              "label": "ransomware.live"
+            }
+          ],
+          "url": "https://www.ransomware.live/id/S0tSQFBhcmFkb3g=",
+          "pubDate": "2026-12-29T00:25:17.793Z"
+        },
+        {
+          "title": "Wasp : un nouveau groupe de rançonneurs entre en scène",
+          "cve": null,
+          "severity": "news",
+          "score": 59,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nWasp, nouveau groupe de rançonneurs, revendique 17 victimes, dont Lausanne, Waterloo et la société XEFI.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Réseaux sociau…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nWasp, nouveau groupe de rançonneurs, revendique 17 victimes, dont Lausanne, Waterloo et la société XEFI.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > cyber actualité > Wasp : un nouveau groupe de rançonneurs entre en scène Actualités cyber actualité Divers Internet Clandestin (darknet) Piratage RGPD Wasp : un nouveau groupe de rançonneurs entre en scène dernière mise à jour : 28/12/2026 19:11 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 12 heures Il y a 12 heures Partager 6 minutes de lecture Partager Apparu dans le dark web le jour du réveillon de Noël, Wasp revendique déjà 17 victimes, dont les villes de Lausanne et de Waterloo ainsi que de la société XEFI. Le 24 décembre 2026, alors qu’une partie du monde s’apprêtait à célébrer Noël, un nouveau groupe de pirates informatiques spécialisés dans le rançonnage baptisé Wasp faisait son apparition dans le dark web. En quelques jours, la guêpe numérique a affiché 17 victimes présumées, parmi lesquelles les municipalités de Lausanne, en Suisse, et de Waterloo, au Canada, ainsi que la société XEFI. Les maîtres chanteurs",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/wasp.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/wasp-un-nouveau-groupe-de-ranconneurs-entre-en-scene/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/wasp-un-nouveau-groupe-de-ranconneurs-entre-en-scene/",
+          "pubDate": "2026-12-28T16:45:14.000Z"
+        },
+        {
+          "title": "Cyberattaque : les aéroports de la Côte d’Azur touchés",
+          "cve": null,
+          "severity": "news",
+          "score": 59,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Zataz.\n\nCyberattaque contre Isoskèle : Aéroports de la Côte d’Azur confirme une violation de données personnelles de clients.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community R…",
+          "detail": "Incident de sécurité rapporté par Zataz.\n\nCyberattaque contre Isoskèle : Aéroports de la Côte d’Azur confirme une violation de données personnelles de clients.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > cyber actualité > Cyberattaque : les aéroports de la Côte d’Azur touchés Actualités cyber actualité Divers Internet Clandestin (darknet) Piratage Cyberattaque : les aéroports de la Côte d’Azur touchés dernière mise à jour : 28/12/2026 17:31 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 14 heures Il y a 14 heures Partager 6 minutes de lecture Partager À la veille de Noël, Aéroports de la Côte d’Azur révèle une violation de données personnelles consécutive au piratage d’Isoskèle, un prestataire du groupe La Poste. Les conséquences de la cyberattaque contre Isoskèle continuent de se préciser. Le 24 décembre 2026, Aéroports de la Côte d’Azur a confirmé être concerné par cette intrusion informatique visant son prestataire externe. Des données personnelles appartenant à certains clients ont fait l’objet d’un accès non autorisé. Identités, dates de naissance, coordonnées téléphoniques et références clients figure",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.zataz.com/wp-content/uploads/Nice_aeroport.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/cyberattaque-les-aeroports-de-la-cote-dazur-touches/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/cyberattaque-les-aeroports-de-la-cote-dazur-touches/",
+          "pubDate": "2026-12-28T15:28:00.000Z"
+        },
+        {
+          "title": "Happy-Compta : une fuite de données menace les salariés de plusieurs comités d’entreprise",
+          "cve": null,
+          "severity": "news",
+          "score": 57,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nHappy-Compta, un éditeur français de logiciels spécialisés dans la gestion et la comptabilité des comités sociaux et économiques (CSE), est visé par une\n\nAttaque Mis à jour le 29 décembre 2026 à 5h53 Happy-Compta : une fuite de données menace les salariés de plusieurs comités d’entreprise Happy-Compta, un éditeur français de logiciels spécialisés dans la gestion et la comptabilité des comités sociaux et économiques (CSE), est visé par une fuite de données…",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nHappy-Compta, un éditeur français de logiciels spécialisés dans la gestion et la comptabilité des comités sociaux et économiques (CSE), est visé par une\n\nAttaque Mis à jour le 29 décembre 2026 à 5h53 Happy-Compta : une fuite de données menace les salariés de plusieurs comités d’entreprise Happy-Compta, un éditeur français de logiciels spécialisés dans la gestion et la comptabilité des comités sociaux et économiques (CSE), est visé par une fuite de données ce mardi 29 décembre 2026. Un hacker opérant sous le pseudonyme ListoFad a mis en ligne une base de données au format CSV, présentée comme contenant près de 39 000 enregistrements associés à la plateforme française.\n\nÉditée par la société Happyou, Happy-Compta propose aux élus des CSE différents outils permettant de gérer leur comptabilité, leurs budgets, leurs activités sociales et culturelles ainsi que les informations personnelles de leurs bénéficiaires. L&rsquo;entreprise revendique plus de 450 CSE clients à travers la France métropolitaine et les territoires d&rsquo;outre-mer.\n\nCyberattaque.org a pu consulter un extrait des données diffusées par le hacker. Notre analyse révèle une structure caractéristique d&rsquo;un fichier de gestion de bénéficiaires, comprenant de nombreuses informations permettant d&rsquo;identifier et de contacter les personnes concernées.\n\nLes 21 enregistrements de l&rsquo;échantillon comportent tous une adresse email. Parmi eux, 19 renseignent également une adresse postale et trois contiennent un numéro de téléphone. Une concentration géographique est observable en Normandie, notamment dans les départements de l&rsquo;Eure et de la Seine-Maritime.\n\nPlusieurs informations sont horodatées de mars et mai 2022, tandis que d&rsquo;autres dates",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_5314.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/happy-compta-une-fuite-de-donnees-menace-les-salaries-de-plusieurs-comites-dentreprise/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/happy-compta-une-fuite-de-donnees-menace-les-salaries-de-plusieurs-comites-dentreprise/",
+          "pubDate": "2026-12-29T04:33:13.000Z"
+        },
+        {
+          "title": "Citrix confirme une cyberattaque : des données clients et des clés d’accès compromises",
+          "cve": null,
+          "severity": "news",
+          "score": 56,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLe géant américain Citrix, spécialisé dans la virtualisation, l&#8217;accès à distance et la sécurisation des environnements informatiques professionnels,... L’article Citrix confirme une cyberattaque : des données clients et des clés d’accès compromises est apparu en premier sur Cyberattaque.org .",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLe géant américain Citrix, spécialisé dans la virtualisation, l&#8217;accès à distance et la sécurisation des environnements informatiques professionnels,... L’article Citrix confirme une cyberattaque : des données clients et des clés d’accès compromises est apparu en premier sur Cyberattaque.org .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_5316.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/citrix-confirme-une-cyberattaque-des-donnees-clients-et-des-cles-dacces-compromises/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/citrix-confirme-une-cyberattaque-des-donnees-clients-et-des-cles-dacces-compromises/",
+          "pubDate": "2026-12-29T04:45:22.000Z"
+        },
+        {
+          "title": "Mr.Bricolage : les habitudes d’achat de ses clients exposées lors d’une cyberattaque",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLe secteur français de la grande distribution continue d’être frappé par les cyberattaques. Mr.Bricolage informe ses clients d’une intrusion informatique\n\nAttaque Mis à jour le 28 décembre 2026 à 23h27 Mr.Bricolage : les habitudes d’achat de ses clients exposées lors d’une cyberattaque Le secteur français de la grande distribution continue d’être frappé par les cyberattaques.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nLe secteur français de la grande distribution continue d’être frappé par les cyberattaques. Mr.Bricolage informe ses clients d’une intrusion informatique\n\nAttaque Mis à jour le 28 décembre 2026 à 23h27 Mr.Bricolage : les habitudes d’achat de ses clients exposées lors d’une cyberattaque Le secteur français de la grande distribution continue d’être frappé par les cyberattaques. Mr.Bricolage informe ses clients d’une intrusion informatique survenue le 18 décembre 2026 chez l’un de ses prestataires. Dans un email dont Cyberattaque.org s’est procuré une copie, l’enseigne confirme qu’un tiers non autorisé a accédé à une base de données contenant des informations personnelles associées aux comptes de ses clients. Les historiques d’achat et les numéros de carte de fidélité figurent notamment parmi les données compromises.\n\nSpécialiste français du bricolage, du jardinage et de l’aménagement de la maison, le groupe Mr.Bricolage trouve ses origines en 1965. Au 30 juin 2026, il fédérait 1 065 points de vente en France et à l’international, en comptabilisant ses différentes enseignes et ses magasins affiliés. Son réseau a généré un volume d’affaires d’environ 2,1 milliards d’euros en 2025.\n\nL’intrusion informatique est survenue chez un prestataire dont Mr.Bricolage ne communique pas l’identité. La base de données compromise regroupait différentes informations permettant d’identifier les consommateurs, mais également de connaître leurs habitudes d’achat.\n\nSelon la notification adressée aux personnes concernées, les données impactées comprennent au minimum :\n\nLa formulation retenue par l’enseigne laisse ouverte la possibilité que d’autres catégories de données soient concernées. Mr.Bricolage précise toutefois que les données bancair",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_5312.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/mr-bricolage-les-habitudes-dachat-de-ses-clients-exposees-lors-dune-cyberattaque/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/mr-bricolage-les-habitudes-dachat-de-ses-clients-exposees-lors-dune-cyberattaque/",
+          "pubDate": "2026-12-29T00:24:00.000Z"
+        },
+        {
+          "title": "Magnolia.fr confirme une cyberattaque : des dossiers d’assurance de prêts immobiliers compromis",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nMagnolia.fr, l’un des principaux courtiers français spécialisés dans l’assurance emprunteur en ligne, informe ses clients d’une cyberattaque détectée... L’article Magnolia.fr confirme une cyberattaque : des dossiers d’assurance de prêts immobiliers compromis est apparu en premier sur Cyberattaque.org .",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nMagnolia.fr, l’un des principaux courtiers français spécialisés dans l’assurance emprunteur en ligne, informe ses clients d’une cyberattaque détectée... L’article Magnolia.fr confirme une cyberattaque : des dossiers d’assurance de prêts immobiliers compromis est apparu en premier sur Cyberattaque.org .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_5306.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/magnolia-fr-confirme-une-cyberattaque-des-dossiers-dassurance-de-prets-immobiliers-compromis/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/magnolia-fr-confirme-une-cyberattaque-des-dossiers-dassurance-de-prets-immobiliers-compromis/",
+          "pubDate": "2026-12-28T22:16:51.000Z"
+        },
+        {
+          "title": "Le quotidien suisse Le Temps confirme une cyberattaque",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nInfo cyberattaque.org. Le Temps, l’un des principaux quotidiens de Suisse romande, a été victime d’une cyberattaque visant son site internet. Dans un\n\nAttaque Mis à jour le 28 décembre 2026 à 13h15 Le quotidien suisse Le Temps confirme une cyberattaque Info cyberattaque.org. Le Temps, l’un des principaux quotidiens de Suisse romande, a été victime d’une cyberattaque visant son site internet.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nInfo cyberattaque.org. Le Temps, l’un des principaux quotidiens de Suisse romande, a été victime d’une cyberattaque visant son site internet. Dans un\n\nAttaque Mis à jour le 28 décembre 2026 à 13h15 Le quotidien suisse Le Temps confirme une cyberattaque Info cyberattaque.org. Le Temps, l’un des principaux quotidiens de Suisse romande, a été victime d’une cyberattaque visant son site internet. Dans un email adressé à ses lecteurs ce lundi 28 décembre 2026, dont Cyberattaque.org s’est procuré une copie, le média confirme que des données personnelles ont été compromises lors d’un incident de sécurité survenu la veille au matin.\n\nFondé en 1998, Le Temps est un quotidien généraliste suisse basé à Genève, reconnu notamment pour sa couverture de l’actualité politique, économique et internationale.\n\nSelon la notification transmise aux personnes concernées, une cyberattaque a affecté le site letemps.ch dans la matinée du dimanche 27 décembre 2026. Plusieurs catégories de données personnelles sont concernées :\n\nLe quotidien indique que ses équipes sont intervenues immédiatement et que la faille de sécurité a été corrigée dès sa découverte. La nature de cette vulnérabilité, les circonstances exactes de l’intrusion et le nombre de personnes impactées n’ont toutefois pas été précisés.\n\nLe Temps alerte désormais ses lecteurs sur le risque de recevoir des messages frauduleux usurpant l’identité du quotidien. Les informations compromises pourraient notamment être exploitées pour mener des campagnes de phishing personnalisées, prétextant un renouvellement d’abonnement, une régularisation de paiement ou une mise à jour des coordonnées personnelles.\n\nLe média recommande de ne cliquer sur aucun lien en cas de doute et invite les personnes",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_5291.jpeg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/le-quotidien-suisse-le-temps-confirme-une-cyberattaque/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/le-quotidien-suisse-le-temps-confirme-une-cyberattaque/",
+          "pubDate": "2026-12-28T12:07:35.000Z"
+        },
+        {
+          "title": "Suisse : la ville de Lausanne visée par une revendication de cyberattaque",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nCapitale du canton de Vaud et quatrième plus grande ville de Suisse, Lausanne est confrontée à d'importantes perturbations informatiques ce lundi 28\n\nAttaque Mis à jour le 28 décembre 2026 à 13h30 Suisse : la ville de Lausanne visée par une revendication de cyberattaque Capitale du canton de Vaud et quatrième plus grande ville de Suisse, Lausanne est confrontée à d&rsquo;importantes perturbations informatiques ce lundi 28 décembre 2026.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nCapitale du canton de Vaud et quatrième plus grande ville de Suisse, Lausanne est confrontée à d'importantes perturbations informatiques ce lundi 28\n\nAttaque Mis à jour le 28 décembre 2026 à 13h30 Suisse : la ville de Lausanne visée par une revendication de cyberattaque Capitale du canton de Vaud et quatrième plus grande ville de Suisse, Lausanne est confrontée à d&rsquo;importantes perturbations informatiques ce lundi 28 décembre 2026. Au lendemain d&rsquo;une revendication du groupe cybercriminel WASP, révélée par cyberattaque.org, le site internet de l&rsquo;administration communale est désormais inaccessible. L&rsquo;incident touche également l&rsquo;ensemble des consignes à vélos Velobox de la municipalité, que les usagers ne parviennent plus à ouvrir.\n\nSituée sur les rives du lac Léman, Lausanne compte environ 150 000 habitants et abrite notamment le siège du Comité international olympique (CIO). Son administration assure de nombreux services publics, allant de la gestion des habitants aux prestations sociales, en passant par les services industriels et la sécurité publique.\n\nDans une communication publiée sur Instagram, la municipalité reconnaît être confrontée à un incident technique et indique que ses équipes travaillent au rétablissement de son site internet. Aucun délai de remise en service n&rsquo;a pour l&rsquo;instant été communiqué.\n\nInterrogée par le quotidien suisse 20 minutes, Amélie Nappey, chargée de communication de la Ville de Lausanne, confirme que les équipes informatiques analysent actuellement la situation. Les perturbations dépassent toutefois le seul site internet municipal puisque les consignes à vélos Velobox sont également hors service. Les usagers concernés ont été prévenus par email.",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/lausanne-cyberattaque-2.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/suisse-la-ville-de-lausanne-visee-par-une-revendication-de-cyberattaque/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/suisse-la-ville-de-lausanne-visee-par-une-revendication-de-cyberattaque/",
+          "pubDate": "2026-12-28T07:10:01.000Z"
+        },
+        {
+          "title": "Le prestataire informatique XEFI dans le viseur d’un nouveau groupe de hackers",
+          "cve": null,
+          "severity": "news",
+          "score": 52,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par Cyberattaque.org.\n\nSpécialisé dans l’infogérance, la cybersécurité et l’hébergement de données des entreprises, le groupe français XEFI est visé par une revendication de\n\nAttaque Mis à jour le 28 décembre 2026 à 8h04 Le prestataire informatique XEFI dans le viseur d’un nouveau groupe de hackers Spécialisé dans l’infogérance, la cybersécurité et l’hébergement de données des entreprises, le groupe français XEFI est visé par une revendication de cyberattaque.",
+          "detail": "Incident de sécurité rapporté par Cyberattaque.org.\n\nSpécialisé dans l’infogérance, la cybersécurité et l’hébergement de données des entreprises, le groupe français XEFI est visé par une revendication de\n\nAttaque Mis à jour le 28 décembre 2026 à 8h04 Le prestataire informatique XEFI dans le viseur d’un nouveau groupe de hackers Spécialisé dans l’infogérance, la cybersécurité et l’hébergement de données des entreprises, le groupe français XEFI est visé par une revendication de cyberattaque. Le 26 décembre 2026, un nouveau groupe cybercriminel baptisé WASP a inscrit la société XEFI Grand Lyon SAS sur son site de divulgation de données, accompagné d’un compte à rebours avant une possible publication.\n\nFondé en 1997 à Lyon par Sacha Rosenthal, XEFI est devenu l’un des principaux acteurs français des services informatiques destinés aux TPE et PME. Le groupe revendique plus de 100 000 clients, près de 200 agences en Europe et un chiffre d’affaires de 413 millions d’euros en 2025. Il dispose également de six datacenters en France, exploités par sa filiale Nexeren.\n\nDans sa revendication, le groupe WASP désigne précisément XEFI Grand Lyon SAS, une société implantée à Rillieux-la-Pape, dans le Rhône, qui a réalisé un chiffre d’affaires de 26,1 millions d’euros en 2025.\n\nLes cybercriminels ont déclenché un compte à rebours laissant un peu moins de treize jours avant une éventuelle publication de données. À ce stade, aucun échantillon, volume de données ou détail technique permettant d&rsquo;authentifier une intrusion n&rsquo;accompagne la revendication examinée par cyberattaque.org.\n\nLa nature des activités de XEFI rend cette revendication particulièrement sensible. Au-delà de la fourniture de matériel informatique, le prestataire intervient dans la maintenance des systèmes d’inf",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/xefi-cyberattaque-2.jpg",
+          "sources": [
+            {
+              "url": "https://www.cyberattaque.org/le-prestataire-informatique-xefi-dans-le-viseur-dun-nouveau-groupe-de-hackers/",
+              "label": "Cyberattaque.org"
+            }
+          ],
+          "url": "https://www.cyberattaque.org/le-prestataire-informatique-xefi-dans-le-viseur-dun-nouveau-groupe-de-hackers/",
+          "pubDate": "2026-12-28T07:04:54.000Z"
+        },
+        {
+          "title": "Internet Lockdown 2027 – Scénario de paralysie",
+          "cve": null,
+          "severity": "high",
+          "score": 45,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Incident de sécurité rapporté par UnderNews.\n\nQuand Internet tombe en panne, l’économie s’arrête. Dans le scénario, des centaines de banques, d’autorités publiques et de grandes entreprises au Royaume-Uni, en France et en Allemagne déconnectent leurs systèmes d’Internet. Auparavant, d’innombrables IA ont attaqué des centres de données et des prestataires de services.",
+          "detail": "Incident de sécurité rapporté par UnderNews.\n\nQuand Internet tombe en panne, l’économie s’arrête. Dans le scénario, des centaines de banques, d’autorités publiques et de grandes entreprises au Royaume-Uni, en France et en Allemagne déconnectent leurs systèmes d’Internet. Auparavant, d’innombrables IA ont attaqué des centres de données et des prestataires de services. Chacun se déconnecte de son côté, parce que cela semble [&#8230;] The post Internet Lockdown 2027 – Scénario de paralysie first appeared on UnderNews .",
+          "action": "Surveiller les indicateurs de compromission associés et contrôler les actifs exposés.",
+          "image": "https://www.undernews.fr/wp-content/uploads/2023/10/mondial.jpg",
+          "sources": [
+            {
+              "url": "https://www.undernews.fr/reseau-securite/internet-lockdown-2027-scenario-de-paralysie.html",
+              "label": "UnderNews"
+            }
+          ],
+          "url": "https://www.undernews.fr/reseau-securite/internet-lockdown-2027-scenario-de-paralysie.html",
+          "pubDate": "2026-12-28T11:03:22.000Z"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "items": [
+        {
+          "title": "Avantages Jeunes : 1,8 million de fiches revendiquées",
+          "cve": null,
+          "severity": "culture",
+          "score": 64,
+          "corroboration": 1,
+          "region": "fr",
+          "body": "Signal de veille — Zataz.\n\nAvantages Jeunes : un pirate revendique 1,8 million de fiches contenant notamment des données de mineurs.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Réseaux socia…",
+          "detail": "Signal de veille — Zataz.\n\nAvantages Jeunes : un pirate revendique 1,8 million de fiches contenant notamment des données de mineurs.\n\nFont Resizer Aa Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites Actus cyber Justice Sécurité réseaux sociaux Vie privée OSINT News Darkweb Fuite de données Codes malveillants Espionnage Sécurité Ransomwares Piratage / Hack infiltration Intelligence Artificielle ZATAZ Community Réseaux sociaux ZATAZ News Letter ZATAZ – Chaque vendredi midi PROTOCOLE D&rsquo;ALERTE ZATAZ Logiciels Vidéos Vidéos Youtube ZATAZ Émission ZATAZ sur Twitch Moteurs de recherche de fuites Follow US Actus cyber Darkweb Intelligence Artificielle ZATAZ Community Logiciels Vidéos Moteurs de recherche de fuites ZATAZ.COM > Actualités > Actualités > Divers > Avantages Jeunes : 1,8 million de fiches revendiquées Actualités Divers Internet Clandestin (darknet) Piratage RGPD Social Engineering (SE) zataz watch Avantages Jeunes : 1,8 million de fiches revendiquées dernière mise à jour : 28/12/2026 19:03 Par Damien Bancal - Chercheur / Journaliste / Conférencier / Enseignant Il y a 12 heures Il y a 12 heures Partager 7 minutes de lecture Partager Un pirate informatique annonce la diffusion de plus de 1,8 million de fiches attribuées à Avantages Jeunes. Parmi les informations exposées figureraient des données concernant des enfants. Le 28 décembre 2026, un internaute a annoncé sur un forum du dark Web le partage d’une base de données présentée comme provenant d’Avantages Jeunes. Le fichier contiendrait précisément 1 828 681 enregistrements pour un volume de 369 Mo. Les extraits consultés par ZATAZ révèlent des identités, des dates de naissance, des adresses électroniques, des numéros de téléphone et des adresses pos",
+          "action": null,
+          "image": "https://www.zataz.com/wp-content/uploads/jeunes_fuite_leak.jpg",
+          "sources": [
+            {
+              "url": "https://www.zataz.com/avantages-jeunes-18-million-de-fiches-revendiquees/",
+              "label": "Zataz"
+            }
+          ],
+          "url": "https://www.zataz.com/avantages-jeunes-18-million-de-fiches-revendiquees/",
+          "pubDate": "2026-12-28T17:02:42.000Z"
+        },
+        {
+          "title": "Anthropic removes Claude app system scanner after privacy backlash",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 3,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nUmber Finch, un module chiffré de Claude Desktop, pouvait inspecter votre ordinateur. Anthropic l'a retiré de son application : voici ce que l'on sait.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel…",
+          "detail": "Signal de veille — IT-Connect.\n\nUmber Finch, un module chiffré de Claude Desktop, pouvait inspecter votre ordinateur. Anthropic l'a retiré de son application : voici ce que l'on sait.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Actu Cybersécurité » Claude Desktop cachait un module capable de scanner votre PC, Anthropic le retire Actu Cybersécurité Claude Desktop cachait un module capable de scanner votre PC, Anthropic le retire 28/12/2026 Florian BURNEL 0 commentaire Claude , Confidentialité , Cybersécurité , IA Umber Finch, c'est le nom d'un module intégré discrètement à Claude Desktop, et capable d'inspecter votre ordinateur en détail. Anthropic évoque un test destiné à repérer les fermes de comptes. Désactivé après les révélations d'un développeur, le module a désormais disparu des dernières versions de l'application. Alors, faut-il parler de logiciel espion ?\n\nLe 27 décembre 2026, Addy Osmani, membre de l'équipe Claude Code chez Anthropic, a confirmé sur X l'existence d'un dispositif surnommé Umber Finch. S'il s'est exprimé, c'est parce que l'information a rapidement pris de l'ampleur sur les réseaux sociaux, notamment sur X.\n\n\"Il s'agissait d'un test mené sur certains comptes Claude Desktop, pour nous aider à repérer les fermes de comptes et les personnes qui revendent l'accès à Claude, ce qui est contraire à nos règles.\" , explique-t-il. Il assure aussi que les conversations n'étaient pas lues et que le test est dès",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/claude-desktop-umber-finch-module.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/claude-desktop-umber-finch-module-cache/",
+              "label": "IT-Connect"
+            },
+            {
+              "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+              "label": "BleepingComputer"
+            },
+            {
+              "url": "https://www.numerama.com/tech/2408639-cetait-un-test-un-ingenieur-danthropic-admet-que-claude-desktop-inspectait-en-douce-le-pc-de-certains-utilisateurs.html",
+              "label": "Numerama"
+            }
+          ],
+          "url": "https://www.it-connect.fr/claude-desktop-umber-finch-module-cache/",
+          "pubDate": "2026-12-28T22:54:00.000Z"
+        },
+        {
+          "title": "Microsoft Teams now lets admins block custom file extensions",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 2,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nMicrosoft Teams laisse enfin les administrateurs choisir les extensions de fichiers à bloquer dans les messages. Voici ce qu'il faut savoir avant d'y toucher.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS M…",
+          "detail": "Signal de veille — IT-Connect.\n\nMicrosoft Teams laisse enfin les administrateurs choisir les extensions de fichiers à bloquer dans les messages. Voici ce qu'il faut savoir avant d'y toucher.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Actu Cybersécurité » Microsoft Teams : vous pouvez enfin choisir les extensions de fichiers à bloquer Actu Cybersécurité Microsoft Teams : vous pouvez enfin choisir les extensions de fichiers à bloquer 28/12/2026 Florian BURNEL 0 commentaire Cybersécurité , Microsoft , Teams Jusqu'ici, la liste des fichiers bloqués dans les conversations Microsoft Teams était imposée par Microsoft. Ce n'est plus le cas : les administrateurs peuvent désormais ajouter ou retirer des extensions, en fonction des besoins de leur organisation. Mais voici ce qu'il faut savoir avant de toucher à cette liste.\n\nCette nouveauté concerne Weaponizable File Protection , une fonction de Teams qui bloque les messages contenant un type de fichier potentiellement dangereux, dans les chats et les canaux. La bonne nouvelle, c'est que la feuille de route Microsoft 365 indique que la personnalisation de cette liste est passée au statut « Lancé » en décembre 2026.\n\nPour rappel, cette protection est activée par défaut depuis le 12 janvier 2026 , au même titre que la détection des liens malveillants . Ce qui change, c'est le fait de pouvoir personnaliser la configuration, ce qui offre plus de maîtrise.\n\nEt quand Teams bloque un fich",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/microsoft-teams-extensions-fichiers-bloquees.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/microsoft-teams-extensions-fichiers-bloquees/",
+              "label": "IT-Connect"
+            },
+            {
+              "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.it-connect.fr/microsoft-teams-extensions-fichiers-bloquees/",
+          "pubDate": "2026-12-28T15:36:00.000Z"
+        },
+        {
+          "title": "Microsoft to disable Exchange Online basic auth by default in January",
+          "cve": null,
+          "severity": "culture",
+          "score": 63,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — BleepingComputer.\n\nMicrosoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials\n\nHow to enable Kernel-mode Hardware-enforced St…",
+          "detail": "Signal de veille — BleepingComputer.\n\nMicrosoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027.\n\nGoogle finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux\n\nJapan suspends some online services after My Number Portal breach\n\nHaloPSA urges self-hosted users to go offline amid zero-day attacks\n\nMistral AI discloses breach, asks users to rotate credentials\n\nHow to enable Kernel-mode Hardware-enforced Stack Protection in Windows 11\n\nMicrosoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027.",
+          "action": null,
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/28/Exchange-Online.jpg",
+          "sources": [
+            {
+              "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+              "label": "BleepingComputer"
+            }
+          ],
+          "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+          "pubDate": "2026-12-28T14:39:18.000Z"
+        },
+        {
+          "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+          "cve": null,
+          "severity": "culture",
+          "score": 59,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — The Hacker News.\n\nGoogle on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security",
+          "detail": "Signal de veille — The Hacker News.\n\nGoogle on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security",
+          "action": null,
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjrZV0kXOC6IN1QHBt83yfa_Q6ham0RGvNjPy7oyIB86qqz6LUqKgFJlAdFJWWVmiheamWU_PBNC0YrpsDou5BsbBrcO5AJT560vrRjbJPDpy-52jH3vXKpTjbO7SYA0aeqzTyE3S7ThXLDjGCSGfAsW_aV1W_eIGnVcpQmNcD9sgwEPHrbOW5xpThr2ksv/s1600/gemini-ai.jpg",
+          "sources": [
+            {
+              "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+              "label": "The Hacker News"
+            }
+          ],
+          "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+          "pubDate": "2026-12-28T15:47:05.000Z"
+        },
+        {
+          "title": "Anthropic under fire for hoovering up metadata on Claude users",
+          "cve": null,
+          "severity": "high",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — The Register.\n\nIf you use Claude Desktop or the Claude Code CLI, Anthropic might have collected a treasure trove of metadata about your system. A company employee has acknowledged that some of the data collection was part of a test. It is not unusual for large software developers to collect anonymized metadata from users' computers – the keyword here being anonymized.",
+          "detail": "Signal de veille — The Register.\n\nIf you use Claude Desktop or the Claude Code CLI, Anthropic might have collected a treasure trove of metadata about your system. A company employee has acknowledged that some of the data collection was part of a test. It is not unusual for large software developers to collect anonymized metadata from users' computers – the keyword here being anonymized. But the volume of data Anthropic's applications were reportedly capable of collecting could be enough to build a detailed profile of a customer, including their username, regional settings, activity, and system configuration. Posting to the social network formerly known as Twitter, a Chinese-language user with the handle @WildVariable01 highlighted reports of a device inspection module called Umber Finch in Claude Desktop and a separate data collection mechanism in the Claude Code CLI. The user listed 128 data points and checks across the two apps, including: Regional and language settings Unique device identifiers Computer hardware information Network and proxy information User activity Windows system and security status Virtual machine and cloud server environments Client and runtime environment Account and Git repository information from the Claude Code CLI The post also linked to a GitHub repo detailing the findings. In response to the post, Addy Osmani, a member of Anthropic's technical staff who works on Claude Code, wrote",
+          "action": null,
+          "image": "https://image.theregister.com/5318509.jpg?imageId=5318509&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+          "sources": [
+            {
+              "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+              "label": "The Register"
+            }
+          ],
+          "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+          "pubDate": "2026-12-28T22:03:09.000Z"
+        },
+        {
+          "title": "A Tour of Hacktivism in the United States",
+          "cve": null,
+          "severity": "culture",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Dark Reading.\n\nDark Reading Confidential Episode 24: Threat landscape experts offer an overview of hacktivism in the US, including what is and isn't hacktivism, and who needs to care about it.",
+          "detail": "Signal de veille — Dark Reading.\n\nDark Reading Confidential Episode 24: Threat landscape experts offer an overview of hacktivism in the US, including what is and isn't hacktivism, and who needs to care about it.",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states",
+              "label": "Dark Reading"
+            }
+          ],
+          "url": "https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states",
+          "pubDate": "2026-12-28T14:30:00.000Z"
+        },
+        {
+          "title": "Re-Evaluating the Cyber Crystal Ball: Did 2026 Live Up to Expectations?",
+          "cve": null,
+          "severity": "culture",
+          "score": 55,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — Dark Reading.\n\nA year after Dark Reading’s 2026 prediction roundup, the results show which cybersecurity trends accelerated, which stalled, and where AI changed the story without rewriting the fundamentals.",
+          "detail": "Signal de veille — Dark Reading.\n\nA year after Dark Reading’s 2026 prediction roundup, the results show which cybersecurity trends accelerated, which stalled, and where AI changed the story without rewriting the fundamentals.",
+          "action": null,
+          "image": null,
+          "sources": [
+            {
+              "url": "https://www.darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation",
+              "label": "Dark Reading"
+            }
+          ],
+          "url": "https://www.darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation",
+          "pubDate": "2026-12-28T14:00:00.000Z"
+        },
+        {
+          "title": "Choosing a Healthcare WAF in 2027: 10 Top Solutions",
+          "cve": null,
+          "severity": "culture",
+          "score": 52,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — GBHackers.\n\nHealthcare has quietly become a web-and-API business. Patient portals, telehealth platforms, appointment and billing systems, and the FHIR APIs that stitch records between providers all face the internet, and every one of them is a door to protected health information that HIPAA guards and criminals prize.",
+          "detail": "Signal de veille — GBHackers.\n\nHealthcare has quietly become a web-and-API business. Patient portals, telehealth platforms, appointment and billing systems, and the FHIR APIs that stitch records between providers all face the internet, and every one of them is a door to protected health information that HIPAA guards and criminals prize. A web application firewall for this world has to [&#8230;] The post Choosing a Healthcare WAF in 2027: 10 Top Solutions appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": null,
+          "image": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261224-e177cc03c8-WAF-for-healthcare.webp/Featuredimage",
+          "sources": [
+            {
+              "url": "https://gbhackers.com/waf-for-healthcare/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/waf-for-healthcare/",
+          "pubDate": "2026-12-28T07:26:19.000Z"
+        },
+        {
+          "title": "Proxmox Backup Server (PBS) : le guide complet pour sauvegarder Proxmox VE",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nTutoriel complet Proxmox Backup Server : installez PBS en LXC ou sur Debian, connectez Proxmox VE, chiffrez vos sauvegardes et testez la restauration.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel…",
+          "detail": "Signal de veille — IT-Connect.\n\nTutoriel complet Proxmox Backup Server : installez PBS en LXC ou sur Debian, connectez Proxmox VE, chiffrez vos sauvegardes et testez la restauration.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Cours - Tutoriels » Virtualisation, Conteneurs & DevOps » Proxmox VE » Proxmox Backup Server (PBS) : le guide complet pour sauvegarder Proxmox VE Proxmox VE Proxmox Backup Server (PBS) : le guide complet pour sauvegarder Proxmox VE 28/12/2026 Florian BURNEL 0 commentaire Proxmox , Virtualisation Avec Proxmox Backup Server, Proxmox propose une solution de sauvegarde open source pensée pour Proxmox VE et capable de protéger aussi bien les machines virtuelles que les conteneurs LXC. Cette solution est adaptée pour la production, tout comme elle peut être utile dans un Home Lab. Au-delà de la sauvegarde, elle permet de restaurer les données le jour où un disque lâche, où une mise à jour tourne mal ou qu'un ransomware chiffre le serveur.\n\nQue vous administriez quelques serveurs Proxmox VE en entreprise ou un serveur unique à la maison, la sauvegarde native de Proxmox VE (c'est-à-dire vzdump vers un répertoire) montre vite ses limites : chaque sauvegarde est une copie complète, la rétention consomme beaucoup d'espace et rien n'empêche un hôte compromis d'effacer l'historique. Proxmox Backup Server répond à ces problèmes avec la déduplication, la vérification d'intégrité, le chiffrement côté client et une gestion fine",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/tuto-proxmox-backup-server.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/tuto-proxmox-backup-server/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/tuto-proxmox-backup-server/",
+          "pubDate": "2026-12-28T17:00:00.000Z"
+        },
+        {
+          "title": "CachyOS Server Edition est disponible : des images prêtes à l’emploi pour Proxmox et le cloud",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nCachyOS Server Edition est disponible : images pour Proxmox VE, le cloud et les conteneurs, noyau dédié, pare-feu à activer. Voici une démo sur Proxmox VE.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Maté…",
+          "detail": "Signal de veille — IT-Connect.\n\nCachyOS Server Edition est disponible : images pour Proxmox VE, le cloud et les conteneurs, noyau dédié, pare-feu à activer. Voici une démo sur Proxmox VE.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Logiciel - OS » CachyOS Server Edition est disponible : des images prêtes à l’emploi pour Proxmox et le cloud Logiciel - OS CachyOS Server Edition est disponible : des images prêtes à l’emploi pour Proxmox et le cloud 28/12/2026 Florian BURNEL 0 commentaire Linux , Open Source , Proxmox , Virtualisation CachyOS ne veut plus se limiter aux PC. Cette distribution Linux a désormais une édition pour les serveurs, avec un noyau dédié et des images à déployer sur Proxmox VE ou dans le cloud. Voici l'essentiel à savoir à propos de cette nouveauté.\n\nAvant de parler serveur, un petit rappel s'impose : CachyOS est une distribution Linux, basée sur Arch Linux et axée sur les performances. Ses paquets sont compilés pour tirer parti des processeurs récents, et elle embarque son propre noyau, linux-cachyos , optimisé pour rendre le système plus réactif. Sur un PC, elle laisse le choix entre plus de 17 environnements de bureau, dont KDE Plasma et GNOME. Elle fait d'ailleurs partie des distributions validées par Epic pour jouer à Fortnite sous Linux .\n\nL'édition serveur, elle, était promise depuis un an, et l'équipe de CachyOS a confirmé son arrivée dans un article correspondant à son bilan de l'année 2026 , p",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/cachyos-server-edition-proxmox.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/cachyos-server-edition-images-proxmox-cloud/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/cachyos-server-edition-images-proxmox-cloud/",
+          "pubDate": "2026-12-28T14:57:16.000Z"
+        },
+        {
+          "title": "Cryptography Consulting Releases Guide to Help Organizations Migrate to Post-Quantum Cryptography",
+          "cve": null,
+          "severity": "high",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — GBHackers.\n\nNew York, United States, December 27th, 2026, CyberNewswire Cryptography Consulting LLC today released the Post-Quantum Transition Guide, a free resource to help organizations plan their migration to post-quantum cryptography. The guide includes a read-only audit prompt and a companion skill for artificial intelligence (AI) coding agents.",
+          "detail": "Signal de veille — GBHackers.\n\nNew York, United States, December 27th, 2026, CyberNewswire Cryptography Consulting LLC today released the Post-Quantum Transition Guide, a free resource to help organizations plan their migration to post-quantum cryptography. The guide includes a read-only audit prompt and a companion skill for artificial intelligence (AI) coding agents. &#8220;What are we sending over the wire today that [&#8230;] The post Cryptography Consulting Releases Guide to Help Organizations Migrate to Post-Quantum Cryptography appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": null,
+          "image": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261228-ac2b96e0d4-Post-Quantum-Cryptography.webp/Featuredimage",
+          "sources": [
+            {
+              "url": "https://gbhackers.com/post-quantum-cryptography-migration-guide/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/post-quantum-cryptography-migration-guide/",
+          "pubDate": "2026-12-28T12:54:58.000Z"
+        },
+        {
+          "title": "Calendrier de l’Avent 2026 : le récap’ des 24 outils open source à découvrir",
+          "cve": null,
+          "severity": "high",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nSysadmin, cybersécurité, auto-hébergement : retrouvez les 24 outils open source présentés dans mon calendrier de l'Avent 2026, avec les liens utiles.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel R…",
+          "detail": "Signal de veille — IT-Connect.\n\nSysadmin, cybersécurité, auto-hébergement : retrouvez les 24 outils open source présentés dans mon calendrier de l'Avent 2026, avec les liens utiles.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Logiciel - OS » Calendrier de l’Avent 2026 : le récap’ des 24 outils open source à découvrir Logiciel - OS Calendrier de l’Avent 2026 : le récap’ des 24 outils open source à découvrir 28/12/2026 Florian BURNEL 0 commentaire Open Source Du 1er au 24 décembre 2026, j'ai présenté chaque jour un outil open source sur LinkedIn : administration système, cybersécurité, auto-hébergement, productivité, il y en a pour tous les goûts. Si vous avez manqué une ou plusieurs cases, voici le récapitulatif complet du calendrier de l'Avent open source édition 2026 !\n\nLe principe est le même que pour l'édition 2025 : un jour, un outil. Par contre, cette année, j'ai aussi fait appel à vous. Quelques semaines avant l'ouverture de la première case, j'ai proposé aux développeurs de projets open source de me soumettre leur outil par l'intermédiaire d'un formulaire.\n\nEnviron la moitié des cases correspondent à des outils que certains d'entre vous m'ont proposés. Certains outils sont matures et maintenus depuis plus de dix ans, d'autres sont tout jeunes. Voici la synthèse des 24 outils, dans leur ordre de publication.\n\nSi vous souhaitez que je présente certains outils plus en détail dans un article et/ou une vidéo, n'hésitez",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/calendrier-avent-2026-outils-open-source.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/calendrier-avent-2026-24-outils-open-source/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/calendrier-avent-2026-24-outils-open-source/",
+          "pubDate": "2026-12-28T08:00:00.000Z"
+        },
+        {
+          "title": "10 WAF Solutions Startups Should Shortlist in 2027",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — GBHackers.\n\nA startup’s web application firewall has to solve a puzzle the startup itself embodies: protect a product that is changing weekly, built largely on APIs, hosted in the cloud, and watched over by engineers who would much rather ship features than tune security rules.",
+          "detail": "Signal de veille — GBHackers.\n\nA startup’s web application firewall has to solve a puzzle the startup itself embodies: protect a product that is changing weekly, built largely on APIs, hosted in the cloud, and watched over by engineers who would much rather ship features than tune security rules. The WAF cannot be a drag on velocity, it cannot demand [&#8230;] The post 10 WAF Solutions Startups Should Shortlist in 2027 appeared first on GBHackers Security | #1 Globally Trusted Cyber Security News Platform .",
+          "action": null,
+          "image": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261224-7a652c9085-WAF-Solutions-Startups.webp/Featuredimage",
+          "sources": [
+            {
+              "url": "https://gbhackers.com/waf-for-startups/",
+              "label": "GBHackers"
+            }
+          ],
+          "url": "https://gbhackers.com/waf-for-startups/",
+          "pubDate": "2026-12-28T07:24:24.000Z"
+        },
+        {
+          "title": "Home Assistant Installer : l’outil officiel pour créer votre serveur domotique",
+          "cve": null,
+          "severity": "culture",
+          "score": 48,
+          "corroboration": 1,
+          "region": "intl",
+          "body": "Signal de veille — IT-Connect.\n\nHome Assistant Installer 1.0 est disponible pour Windows, macOS et Linux. Raspberry Pi, mini PC, VM sur Proxmox VE : voici l'essentiel à savoir.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseau…",
+          "detail": "Signal de veille — IT-Connect.\n\nHome Assistant Installer 1.0 est disponible pour Windows, macOS et Linux. Raspberry Pi, mini PC, VM sur Proxmox VE : voici l'essentiel à savoir.\n\nActualités IT & Tech, tutoriels en administration système, réseau et cybersécurité.\n\nArchitecture Réseau Cybersécurité Linux & Logiciels Libres Microsoft (On-Premise) Microsoft 365 & Azure Self-Hosting & Open Source Stockage & NAS Cours IT Actualités Entreprise Actu Cybersécurité Web Logiciel – OS Matériel Réseaux sociaux Mobile Bons Plans Tests Débutants Livres Vidéos IT-Connect » Actualités » Logiciel - OS » Home Assistant Installer : l’outil officiel pour créer votre serveur domotique Logiciel - OS Home Assistant Installer : l’outil officiel pour créer votre serveur domotique 28/12/2026 Florian BURNEL 1 commentaire Open Source , Proxmox , Smart Home Home Assistant Installer, c'est le nom de la nouvelle application officielle pour installer Home Assistant sans se prendre la tête. Elle prend en charge le Raspberry Pi et les mini-PC, mais aussi Proxmox VE : dans ce cas, c'est elle qui crée la machine virtuelle. Voici ce qu'il faut retenir.\n\nLe 21 décembre 2026, Franck Nijhof, développeur de Home Assistant, a annoncé la sortie de la version 1.0 de Home Assistant Installer. Il s'agit d'une application gratuite et open source, disponible pour Windows, macOS et Linux. Son rôle : préparer Home Assistant OS, le système d'exploitation dédié à la plateforme domotique, pour l'appareil de votre choix.\n\nAu-delà de Proxmox VE, sur lequel je reviens juste après, voici les autres cibles possibles :\n\nSi vous avez un homelab, cette partie devrait vous plaire. L'application s'installe directement sur votre ordinateur et elle dialogue ensuite avec l'API de Proxmox VE. De quoi se passer d'un script tiers, comme ce",
+          "action": null,
+          "image": "https://www.it-connect.fr/wp-content-itc/uploads/2026/12/home-assistant-installer-proxmox.jpg",
+          "sources": [
+            {
+              "url": "https://www.it-connect.fr/home-assistant-installer-application-officielle/",
+              "label": "IT-Connect"
+            }
+          ],
+          "url": "https://www.it-connect.fr/home-assistant-installer-application-officielle/",
+          "pubDate": "2026-12-28T06:15:00.000Z"
+        }
+      ]
+    }
+  ]
+}
